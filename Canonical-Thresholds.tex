@@ -105,7 +105,10 @@ with up to $E$ arbitrary errors, the full divisor
 distribution is consistently estimable at every start
 if and only if $\liminf\log(n/(E+1))/\log Y\ge1/2$.
 The number of retained bits can diverge arbitrarily
-slowly.
+slowly. Finally a time change estimated from a
+single record at an interior exponent gives a
+Brownian limit for the empirical distribution of
+paths, uniformly over starting points.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -5999,6 +6002,248 @@ formula on $20\,298$ steps and the description by
 deletions on five finite examples. Neither check
 covers the probabilistic limit arguments.
 
+\section{A Brownian law calibrated by the same record}\label{wiener}
+
+Can one observe the entire path limit of
+Section~\ref{clocksection} without drawing a fresh
+starting point or supplying the divisor distribution?
+We construct paths at overlapping positions of one
+record and use their second moments to set the time
+scale. For the classical self-normalized Donsker
+theorem for independent observations see, for example,
+Parczewski \cite{parczewski}. Here both the distribution
+over positions and the time scale are empirical.
+The distribution of the paths converges in quadratic
+Wasserstein distance for the supremum norm.
+
+Let $n=Y^{a+o(1)}$ for fixed $0<a<1$. Given $2n$
+consecutive indicators beginning at any $U$, compute
+$\widehat p,\widehat s$ on the first $n$ entries as
+in Theorem~\ref{allstarts}. Let $C(i)$ be the sum of
+the first $i$ entries, including $C(0)=0$. At each
+$x=0,\ldots,n-1$ form a path on the knots
+$t_j=\log j/\log n$, $j=1,\ldots,n$,
+\begin{equation}\label{pathdata}
+    Z_x(t_j)=\frac{1}{j\widehat s}
+       \sum_{h=0}^{j-1}\big(h\widehat p-C(x+h)+C(x)\big).
+\end{equation}
+Use zero paths if $\widehat s=0$. Interpolate linearly.
+With $V_j=n^{-1}\sum_x Z_x(t_j)^2$, define a strictly
+increasing piecewise linear map by
+\begin{equation}\label{empclock}
+   T(t_j)=\frac{\max_{i\le j} V_i+t_j/\log n}
+                        {\max_{i\le n} V_i+1/\log n}.
+\end{equation}
+It fixes both endpoints. In particular the following
+output uses neither $a$ nor $Y$.
+
+\begin{theorem}\label{pathdataresult}
+Write $\mathcal W$ for standard Brownian law on $C[0,1]$.
+In probability over $m$,
+\begin{align}
+  \sup_U\left\|T-\frac{F_m(a\,\cdot)}{F_m(a)}\right\|_\infty
+      &\longrightarrow0,\label{empclockgoal}\\
+  \sup_U W_2\left(\frac1n\sum_{x=0}^{n-1}
+             \delta_{Z_x\circ T^{-1}},\,\mathcal W\right)
+      &\longrightarrow0.\label{empwiener}
+\end{align}
+\end{theorem}
+
+For example, the fraction of these paths whose maximum
+exceeds a fixed $b>0$ tends to $2(1-\Phi_{\rm G}(b))$,
+by the Brownian reflection principle. The running maximum
+in \eqref{empclock} accommodates nonmonotone data. The
+limiting time change can have intervals of constancy,
+so convergence of the inverse maps is not assumed.
+
+\subsection{The spectral mass in the observed range}
+
+\begin{proof}
+We give the argument along subsequences with the
+prime-list coupling from Section~\ref{clocksection}.
+Put $N=\log Y$ and
+\[
+             R_*(t)=F_Q(at)/F_Q(a),\qquad 0\le t\le1 .
+\]
+This is continuous, starts at zero and ends at one.
+Along further subsequences we may impose almost sure
+convergence for the probabilistic estimates used below.
+In particular, by the compact subset-sum argument
+of Section~\ref{every}, almost surely there is eventually
+a gap \eqref{divgap} at $n$ for some positive rational
+$\gamma$ depending on the limiting list. There are also
+such gaps at $n^t$ for all rational $0<t<1$, simultaneously
+in the sense of an eventual gap for each fixed $t$.
+For Lemma~\ref{nearrel} take a diagonal subsequence
+for all fixed orders and positive rational losses.
+We will obtain bounds independent of $U$ on these
+sequences.
+
+Use $W$ from Section~\ref{every} with cutoff $n$ and
+truncate its individual summands at $H=\lceil N^{30}\rceil$
+to get $W_0$. Write its combined Fourier coefficients
+after division by $s$ as $a_\xi$ in $(-1/2,1/2]$
+and set
+\[
+          \lambda_\xi=-\frac{\log(2\pi|\xi|)}{\log n}.
+\]
+The measures $\sum_\xi |a_\xi|^2\delta_{\lambda_\xi}$
+converge weakly to the probability measure with
+distribution function $R_*$ on $[0,1]$. Their total
+masses tend to one by \eqref{wvariance}. To see the
+assertion at rational $0<t<1$, the gap at $n^t$
+ensures that each retained term $h/d$ has
+$\lambda_{h/d}\le t$ precisely for $d\le n^t$,
+since $\log H=o(\log Y)$. Thus even when frequencies
+coincide the mass up to $t$ is the normalized
+complete-period second moment of the truncated sum
+for $d\le n^t$. By \eqref{wvariance} at that cutoff,
+and the same mean square truncation bound, this is
+\[
+          D_m^*(\lfloor n^t\rfloor)/D_m^*(n)+o(1)
+                              \longrightarrow R_*(t).
+\]
+Continuity and the endpoint values suffice.
+
+\paragraph{A path before fitting.}
+For each position put $z=U+x-1$ and define
+\[
+   P_x(t)=\frac1s\left(W_0(z)-
+      \frac1{n^t}\int_0^{n^t}W_0(z+\lfloor y\rfloor)\,\dd y\right).
+\]
+In the law uniform over $x$ we claim
+\begin{equation}\label{prewiener}
+           W_2\left(\mathcal L_x(P_x),
+                    \mathcal L(B\circ R_*)\right)\to0
+                       \quad\text{uniformly in }U,
+\end{equation}
+where $B$ has law $\mathcal W$ with the limiting
+prime list held fixed. The multiplier is
+$1-f_\xi(n^t)$ from Section~\ref{clocksection}.
+By \eqref{filter} and the preceding spectral limit
+the full-period covariance tends to $R_*(\min(t,u))$.
+For fixed linear combinations of evaluations the
+complete-period normal moment argument of
+Section~\ref{every} applies, since the multipliers
+are bounded by two. The same proof transfers any
+fixed moment to the average over $x$ with error
+$O_k(Y^{-\gamma}N^{O_k(1)})$ for bounded coefficients
+and a fixed number of evaluations. This bound is
+uniform in the evaluation times and the starting point.
+It follows by taking the sum of absolute coefficients
+before applying Lemma~\ref{nearrel}. This gives the
+finite-dimensional limits by the method of moments.
+
+\paragraph{Tightness and uniform second moments.}
+We record the additional bounds needed for $W_2$
+on paths. Make the time substitution $u=J(t)/J(1)$
+with
+\[
+   J(t)=t+\sum_\xi |a_\xi|^2
+                 \int_{2\pi|\xi|}^{2\pi|\xi|n^t}
+                              \frac{\dd v}{(1+v)^2}.
+\]
+It converges uniformly before normalization to
+$t+R_*(t)$ by the spectral limit and monotonicity,
+as in Section~\ref{clocksection}. The inverse has
+bounded Lipschitz constant. The same integral
+increment bound as in that section gives full-period
+increment variance $O(|u-v|)$ in the new parameter.
+The normalized groups in the moment separation
+argument have increments bounded by
+$g=N^{-(\log 2)/2+o(1)}$. Thus, writing $\Delta P$
+for an increment in this parameter, independence
+through order four followed by the short-average
+comparison gives
+\[
+          \E_x|\Delta P|^4\ll
+            |u-v|^2+g^2|u-v|+Y^{-\gamma/2}.
+\]
+The bound is uniform over starts. The paths in
+either parameter have Lipschitz constant at most
+$N^4$ eventually, by \eqref{filter} and
+$\sum|a_\xi|\ll D\log(2H)/s$. For the maximum
+adjacent increment on the dyadic grid of level $j$,
+the fourth root of its fourth moment is therefore
+\[
+          O(2^{-j/4}+g^{1/2}+2^{j/4}Y^{-\gamma/8}).
+\]
+Sum these bounds by Minkowski from level $j_0$
+through $\lceil 7\log_2 N\rceil$ and use the Lipschitz
+bound beyond. The sum is $O(2^{-j_0/4})+o(1)$, which
+controls the modulus of continuity by dyadic chaining.
+Starting at level zero and using $P_x(0)=0$ gives
+a uniform fourth moment bound for the supremum.
+Equicontinuity of the forward time substitutions
+returns tightness to the original parameter. The
+fourth moment bound gives uniform integrability of
+the squared supremum, proving \eqref{prewiener}.
+Equivalently the argument applies along every
+sequence of choices of $U$, including a worst one.
+
+\paragraph{Returning to the record.}
+Replacing $W_0$ by $W$ in $P_x$ costs $o(1)$ in
+root mean square over $x$ for the supremum norm.
+At any fixed $t$ the squared cost is
+$O(D^2/(Hs^2))$ by the shifted interval truncation
+bound of Section~\ref{every} and Jensen's inequality.
+Both paths have Lipschitz constants at most $N^4$
+eventually, using $\|W\|_\infty\le D$ and differentiation
+of the endpoint average. A mesh of width $N^{-6}$
+therefore suffices with the chosen $H$. Next,
+\eqref{shortpart} for every starting position and
+every width gives a uniform $o(1)$ error after
+division by $s$ for replacing the differences of
+$W$ by the corresponding centered counts. Here
+the bound in probability divided by $s$ tends to
+zero, so include this convergence in the subsequence
+choice. The error in replacing $\pi_m$ by
+$\widehat p$ is at most $n|\pi_m-\widehat p|/s=o(1)$.
+Also $\widehat s/s\to1$ uniformly by
+Theorem~\ref{allstarts}. Finally interpolation in
+\eqref{pathdata} instead of the continuous endpoint
+average costs $O(1/\widehat s)$, since extending an
+average of cumulative discrepancies from length
+$j$ to any length in $[j,j+1]$ changes it by at
+most a constant when the increments are bounded.
+Thus \eqref{prewiener} holds with $Z_x$ in place
+of $P_x$.
+
+\paragraph{Calibration without inverting the limit.}
+Couple a uniform empirical path $Z_x$ with $B\circ R_*$
+so that the mean squared supremum difference tends
+to zero. One may attach $B$ by conditioning on
+$B\circ R_*$, or use $B(v)=(B\circ R_*)(t)$ for
+any $t$ with $R_*(t)=v$. By Cauchy--Schwarz,
+$\max_j|V_j-R_*(t_j)|\to0$. Running maxima preserve
+the error bound since $R_*$ is nondecreasing. The
+mesh tends to zero and $R_*(1)=1$, so $T\to R_*$
+uniformly. This proves \eqref{empclockgoal} along
+the coupling. Although $R_*$ need not be strictly
+increasing,
+\[
+           \|R_*\circ T^{-1}-\id\|_\infty
+                        \le\|R_*-T\|_\infty .
+\]
+Consequently the coupled supremum difference after
+changing time is bounded by the previous difference
+plus the Brownian modulus of continuity at
+$\|R_*-T\|_\infty$. The latter tends to zero in mean
+square by continuity and the finite second moment
+of the Brownian maximum in absolute value. This
+proves \eqref{empwiener} and completes the subsequence
+argument.
+\end{proof}
+
+The reference implementation \texttt{path\_clock.py}
+checks $59\,454$ path values against direct sums, as
+well as invariance of the clock under complementing
+the word. At $n=12$, among $324$ words, $28$ have
+zero fitted variance and $256$ have a decrease
+in the raw second moments. The empirical law gives
+equal weight to positions, without asserting that
+overlapping paths are independent.
+
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
 numerical results are in the
@@ -6103,6 +6348,10 @@ and \emph{Dependence and Time Reversal in Pooled Cosine Signs on a Haar Subtorus
 \bibitem{ford} K. Ford,
 \href{https://annals.math.princeton.edu/2008/168-2/p01}{The distribution of integers with a divisor in a given interval},
 \emph{Ann. of Math.} \textbf{168} (2008), 367--433.
+\bibitem{parczewski} P. Parczewski,
+\href{https://doi.org/10.15559/17-VMSTA82}{The self-normalized Donsker theorem revisited},
+\emph{Modern Stochastics: Theory and Applications}
+\textbf{4} (2017), 189--198.
 \bibitem{ddt} G. Tenenbaum,
 \href{https://numdam.org/item/AST_1979__61__205_0/}{Lois de répartition des diviseurs},
 \emph{Astérisque} \textbf{61} (1979), 205--212.

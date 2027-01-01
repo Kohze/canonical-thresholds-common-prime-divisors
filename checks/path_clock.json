@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "n": 4,
+      "words": 324,
+      "zero_fit": 99,
+      "nonmonotone_moments": 109,
+      "checked_contrasts": 3600
+    },
+    {
+      "n": 7,
+      "words": 324,
+      "zero_fit": 54,
+      "nonmonotone_moments": 218,
+      "checked_contrasts": 13230
+    },
+    {
+      "n": 12,
+      "words": 324,
+      "zero_fit": 28,
+      "nonmonotone_moments": 256,
+      "checked_contrasts": 42624
+    }
+  ]
+}
