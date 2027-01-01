@@ -105,7 +105,11 @@ Across logarithmic interval scales the averaged error
 converges to Brownian motion run on a random time
 scale determined by the divisors. For uniform integer
 moduli this time change is singular and its measure
-has Hausdorff dimension $\log 2$.
+has Hausdorff dimension $\log 2$. For a single
+interval of length $\lfloor c m^t\rfloor$ there is an
+additional independent normal term conditional on the
+time change. The square-root scale gives a standard
+normal limit with an explicit normalization.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -260,6 +264,9 @@ in Section~\ref{growth}. Section~\ref{tails} obtains
 quantitative bounds by separating a growing number
 of moments. Section~\ref{clocksection} passes from
 a single observation to a continuous path.
+Section~\ref{unsmoothed} gives the law at prescribed
+interval lengths and shows why removing the averaging
+destroys tightness.
 
 \subsection{Two points and one logarithm}\label{points}
 
@@ -3972,6 +3979,343 @@ and the covariance with the endpoint is $553/828$,
 while $F_m(t)=9/16$. The asymptotic Brownian
 description does not give an exact finite identity.
 
+\section{Intervals of a prescribed power length}\label{unsmoothed}
+
+We now remove the averaging over lengths in
+\eqref{path}, for ordinary integer moduli. Take $m$
+uniform up to $Y$ and $U$ uniform modulo $m$ given
+$m$. For fixed $0<t<1$ and $c>0$ put
+$h=\lfloor c m^t\rfloor$ and
+\begin{equation}\label{rawcount}
+  W_m(t,c)=\frac{h/a_m-
+     \#\{U\le l<U+h:\gcd(l,m)=1\}}{s_m}
+        =\frac{G_R(U)-G_R(U+h)}{\sigma_R}.
+\end{equation}
+Use integral $l$ and any integral representative of
+$U$. The denominator $s_m$ is the single-endpoint
+standard deviation of Corollary~\ref{ordinarynormal}.
+The question concerns a fixed length for each modulus.
+No averaging in $c$ or $t$ is needed.
+
+\begin{theorem}\label{rawlimit}
+Fix finitely many distinct pairs $(t_i,c_i)$ as above.
+Use the same starting point for all intervals.
+Let $Z_i$ be independent standard normals independent
+of $B,Q$. With $F_Q$ as in ensemble (i),
+\begin{equation}\label{rawjoint}
+ \big(\widetilde F_m,X_m,(W_m(t_i,c_i))_i\big)
+ \ \Longrightarrow\
+ \left(F_Q,B\circ F_Q,
+        \big(B(F_Q(t_i))+\sqrt{F_Q(t_i)}\,Z_i\big)_i\right).
+\end{equation}
+More precisely, conditional on $m$, the bounded Lipschitz
+distance of the law of the path and the counts to the
+corresponding Brownian and normal law with $F_Q$
+replaced by $\widetilde F_m$ tends to zero in probability.
+The conditional variance of $W_m(t,c)$ is
+$2F_m(t)+o(1)$ in probability.
+\end{theorem}
+
+In particular each fixed positive multiple of
+$\sqrt m$ gives the same normal law after rounding
+the length down. More explicitly, for every $\epsilon>0$
+\[
+ \frac1Y\#\left\{2\le m\le Y:
+ \sup_x|\Prob_U(W_m(1/2,c)\le x)-\Phi_{\rm G}(x)|
+                                      >\epsilon\right\}\to0 .
+\]
+Distinct multiples have limiting pairwise correlation
+$1/2$. This uses the symmetry $F_Q(1/2)=1/2$.
+For other interior exponents the limit of one count
+after also averaging over $m$ has random variance
+$2F_Q(t)$. The interval normalization, including the
+factor two, differs from that of the averaged process.
+Theorems~\ref{moddev} and \ref{rawlimit} also give
+\eqref{relativeG} for a fixed pair after division by
+the \emph{actual} conditional standard deviation of
+$W_m(t,c)$, with relative errors tending to zero in
+probability. Indeed $F_Q(t)>0$ almost surely for
+$t>0$, by fixing enough initial bits to zero. First
+restrict to a variance bounded below, then let that
+bound go to zero.
+
+\subsection{Cancellation at a deterministic shift}
+
+The main issue is the covariance of two endpoints.
+Retain $\xi=h'/d$, $w_\xi$ and $b_\xi$ from
+Section~\ref{clocksection}, and write $e(z)=\exp(2\pi i z)$.
+We use representatives in $(-1/2,1/2]$ throughout.
+
+\begin{lemma}\label{detshift}
+Let $P(x)$ be a fixed finite sum of real multiples
+of distinct powers $x^s$, $0<s<1$, with largest
+nonzero exponent $t$. Let $H_m$ be any integer with
+$H_m=P(m)+O(1)$. Then, in probability over $m$,
+\begin{equation}\label{truncshift}
+  \sup_{0\le z\le1}\left|
+      \sum_{b_\xi\le z} w_\xi e(H_m\xi)
+             -\big(F_m(z)-F_m(t)\big)_+\right|\longrightarrow0 .
+\end{equation}
+In particular the normalized covariance of $G_R(U)$
+and $G_R(U+H_m)$ differs from $1-F_m(t)$ by a
+quantity tending to zero in probability.
+\end{lemma}
+
+\begin{proof}
+We work on $Y/2<m\le Y$. Convergence in probability
+of the estimates on dyadic intervals implies the
+same up to $Y$ by first keeping a fixed number of
+intervals. Any exceptional sets of vanishing
+proportion up to $Y$ still have vanishing proportion
+on the top interval. Use
+\[
+            b'_\xi=-\log|\xi|/\log Y .
+\]
+This differs uniformly from $b_\xi$ by $O(1/\log Y)$
+on our interval, since $d\le m$. The spectral laws of
+$b'_\xi$ have the following property:
+\begin{equation}\label{diffuse}
+ \lim_{\delta\downarrow0}\limsup_{Y\to\infty}
+    \E_m\sup_x\sum_{|b'_\xi-x|\le\delta}w_\xi=0.
+\end{equation}
+Indeed on the coupled subsequences of
+Section~\ref{clocksection} the distribution functions
+converge uniformly to a continuous function. This
+also shows that the spectral distribution functions
+differ from $F_m$ by $o(1)$ in probability.
+
+At $b'_\xi>t+\epsilon$ the character is $1+O(Y^{-\epsilon})$.
+The bands near zero and $t$ can be discarded by
+\eqref{diffuse}. It suffices to show for every fixed
+interval $I\subset[\epsilon,t-\epsilon]$ that
+\begin{equation}\label{fouriergoal}
+    \E_m\left|\sum_{b'_\xi\in I}w_\xi e(P(m)\xi)\right|^2
+                         \longrightarrow0 .
+\end{equation}
+Indeed rounding changes each term on this band by
+$O(Y^{-\epsilon})$ before weighting. A finite grid
+in $z$ and \eqref{diffuse} then give uniformity, by
+bounding each intermediate increment by its spectral
+mass. There are no $b_\xi>1$.
+
+\paragraph{Keeping the normalizing weight.}
+Put $c_\xi=|\widehat G_R(\xi)|^2$ for a reduced
+nonzero frequency of squarefree denominator $d$.
+By \eqref{freqcoef} this quantity depends only on
+$\xi$, provided $d\mid m$. Extend it by the same
+formula to all such frequencies. Put
+\[
+          f(m)=4^{-\omega(m)}a_m^{-2}.
+\]
+In the squared sum replace $w_\xi w_{\xi'}$ by
+$144 c_\xi c_{\xi'} f(m)$ on the admissible
+denominators. This multiplies all pair weights by
+$(1-1/(2^{\omega(m)}a_m))^2$, which is at most one
+and tends to one in probability. The resulting total
+unsigned mass for each $m$ is at most one. Discard
+pairs with $1/2\le|\xi/\xi'|\le2$. Their total mass
+is $o(1)$ on average by \eqref{diffuse}. For each
+other pair write $r=\operatorname{lcm}(d,d')$,
+$\theta=\xi-\xi'$ and $m=rn$. Thus
+\[
+      |\theta|Y^t\gg Y^\epsilon,\qquad
+      |\theta|Y^t\ll Y,\qquad
+      f(rn)=f(r) f_r(n),
+\]
+where $f_r$ is strongly multiplicative, with
+$f_r(p)=1$ for $p\mid r$ and $f_r(p)=(1-1/p)^2/4$
+otherwise. Strong multiplicativity here means
+$f_r(p^j)=f_r(p)$ for every positive $j$.
+
+For $n>1$ use the nonnegative decomposition
+\begin{equation}\label{positivevon}
+    f_r(n)=\frac1{\log n}\sum_{uv=n} L_r(u) f_r(v),
+    \qquad L_r(p^l)=\big(1-(1-f_r(p))^l\big)\log p ,
+\end{equation}
+where $L_r$ is supported on positive prime powers.
+This follows by logarithmic differentiation of
+$(1-(1-f_r(p))z)/(1-z)$ at the formal local factor,
+or by direct geometric summation. The positivity is
+needed to separate the two short ranges.
+
+\paragraph{Why both variables can be taken large.}
+Consider the full probability experiment of choosing
+$m$ and two independent spectral frequencies at $m$.
+As $\rho\downarrow0$, with probability tending to one
+in the successive limits $Y\to\infty$ then
+$\rho\downarrow0$, at least two distinct primes above
+$Y^\rho$ divide $m$ but not $r$. To verify this,
+fix a large number $J$ of leading prime factors.
+By the $\ell^1$ limit in (i) they are distinct and
+above $Y^\rho$ with probability tending to one in
+these limits. On these factors the two denominator
+selections converge to independent arrays of fair
+bits, including after conditioning the denominators
+to exceed one. The number missed by both thus has
+limiting binomial law with parameters $J,1/4$.
+Now let $J$ increase. In particular failure of the
+two-prime event has arbitrarily small average cost
+also for the reduced weights.
+
+For $0<\delta<\rho$, discard $n<Y^\rho$ and terms
+of \eqref{positivevon} with $v<Y^\delta$.
+Both possibilities force failure of the two-prime
+event, since $u$ is a prime power. For $n\ge Y^\rho$
+the relative mass at $u<Y^\delta$ is bounded by
+\[
+       \frac1{\rho\log Y}
+        \sum_{\substack{p\mid m\\p<Y^\delta}}v_p(m)\log p .
+\]
+Indeed grouping all powers of a given prime in
+\eqref{positivevon} gives exactly its share of $\log n$.
+The average is $O(\delta/\rho)+o(1)$ by counting
+multiples and using $\sum_{p\le x}(\log p)/p\ll\log(2x)$.
+Only these short terms are discarded. No condition on
+the individual missing primes is imposed on the
+remaining bilinear sum.
+
+\paragraph{Oscillation in the remaining product.}
+For each pair and fixed $\delta,\rho,\epsilon$ the
+remaining sum over $n$ has a power saving over $Y/r$.
+Here are details. In dyadic rectangles $u\asymp A$,
+$v\asymp D$ one has $A,D\gg Y^\delta$, $rAD\asymp Y$.
+The interval restrictions on $uv$ remain valid, and
+$1/\log(uv)$ can be restored by partial summation.
+The coefficients $L_r(u), f_r(v)$ are bounded by
+$\log Y$ and one. Apply Cauchy--Schwarz in $v$ and
+expand in $u,u'$, as in Lemma~\ref{phase}. Pairs
+with $|u-u'|\le A Y^{-\epsilon/2}$ save a power
+by their number, including the diagonal.
+Otherwise the phase in $v$ is
+\[
+        \theta\big(P(ruv)-P(ru'v)\big).
+\]
+Its scale $M=|\theta|Y^t |u-u'|/A$ lies between
+a constant times $Y^{\epsilon/2}$ and $O(Y)$.
+For each fixed derivative order $j\ge2$ its derivative
+has constant sign and magnitude comparable to
+$M D^{-j}$ for large $Y$. Indeed the leading term
+has this property by the mean value theorem on
+$u^t-{u'}^t$ and $0<t<1$. Every smaller power
+$s$ costs a relative $O_{P,j}(Y^{s-t})$, uniformly
+even for nearby $u,u'$. The $v$ range after expansion
+is an interval. Taking $j=\lfloor\log M/\log D\rfloor+2$
+gives a bounded set of orders and the same power
+saving as in the derivative estimate of
+Lemma~\ref{phase}. Thus for some $\kappa>0$ the sum
+including all the rectangles is $O((Y/r)Y^{-\kappa})$.
+
+After division by the number of moduli the cost
+of summing these errors is bounded by a constant times
+\[
+ Y^{-\kappa}\sum_{d,d'}\frac{f(r)}r
+       \bigg(\sum_{\operatorname{den}(\xi)=d}c_\xi\bigg)
+       \bigg(\sum_{\operatorname{den}(\xi')=d'}c_{\xi'}\bigg)
+           \ll Y^{-\kappa}(\log(2Y))^{O(1)} ,
+\]
+where $r\le Y$ and both denominators are squarefree.
+Indeed the inner sum at $d>1$ is
+$\tfrac1{12}\prod_{p\mid d}(p+1)/(p-1)$ by
+Theorem~\ref{randommod}, and summing over the three
+possible presences at each prime gives factors
+$1+O(1/p)$ up to $Y$. Let $Y$ tend to infinity,
+then $\delta\downarrow0$ and finally $\rho\downarrow0$.
+This proves \eqref{fouriergoal} and hence the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rawlimit}]
+Write $h_i=\lfloor c_i m^{t_i}\rfloor$. For $i\ne j$
+the shift $h_i-h_j$ has leading exponent
+$\max(t_i,t_j)$ since the pairs are distinct.
+Lemma~\ref{detshift} applied to each $h_i$ and to
+their pairwise differences gives
+\[
+  \E_U W_m(t_i,c_i)W_m(t_j,c_j)
+      =F_m(\min(t_i,t_j))
+          +\mathbf1_{\{i=j\}}F_m(t_i)+o_{\Prob}(1).
+\]
+Here $o_{\Prob}(1)$ denotes convergence to zero in
+probability over $m$. In fact for $i\ne j$ expand
+the product. The four terms are $1$, the negatives
+of the two individual endpoint covariances, and
+the covariance at the difference. For $i=j$ the
+last covariance is one.
+
+Likewise the covariance with $X_m(s)$ is
+$F_m(\min(s,t_i))+o_{\Prob}(1)$. Indeed the multiplier
+in \eqref{path} may be replaced in mean square by
+$\mathbf1_{\{b_\xi\le s\}}$ as in
+Theorem~\ref{clocktheorem}, and the truncated
+character sum is exactly the one in \eqref{truncshift}.
+These are the covariances of the asserted conditional
+Gaussian model up to vanishing errors. On the coupled
+subsequences used for the path limit we can take all
+these errors to zero almost surely at rational $s$
+and the finitely many indicated shifts, passing to
+a further subsequence. Each finite linear combination
+of counts and path observations at these times is a
+linear combination of translates with bounded total
+absolute coefficient after normalization by $\sigma_R$.
+For positive limiting variance use \eqref{rateG},
+taking a countable sequence of lower bounds on the
+standard deviation. For zero limiting variance use
+the second moment. Tightness of the path is already
+proved and the finitely many extra variables have
+bounded second moments. This gives the conditional
+and joint assertions by the same subsequence argument.
+\end{proof}
+
+Averaging over the length was essential for
+\emph{path} convergence. At fixed $c>0$, the paths
+$t\mapsto W_m(t,c)$ are not tight in the Skorokhod
+$J_1$ topology on any nontrivial compact subinterval
+of $(0,1)$. Otherwise a subsequential limit would
+have a dense set of deterministic times of almost
+sure continuity. Take one such time $t$ in the
+interior and others decreasing to it. At these times
+the pairwise limiting laws must be those of
+\eqref{rawjoint}. The difference from the value at
+$t$ has a law tending to a centered Gaussian mixture
+of variance parameter $2F_Q(t)>0$, by independence
+of the extra normals and continuity of $F_Q$. This
+contradicts right continuity of the limit.
+
+\paragraph{Finite checks at square-root length.}
+For $j\ge1$ put $b_j=h\bmod j$. Summing the nonzero
+Fourier frequencies modulo $j$ with weights
+$|1-e(k/j)|^{-2}$ and phase $e(kh/j)$ gives
+\[
+                  (j^2-1)/12-b_j(j-b_j)/2 .
+\]
+This follows by taking the autocorrelation of the
+centered sawtooth $u/j$ on $0\le u<j$, as in
+Theorem~\ref{randommod}. The mean squared displacement
+of that sawtooth is $b_j(j-b_j)/j^2$.
+The file \texttt{random\_intervals.py} inverts the
+sum over divisors, inserts the primitive weights
+of \eqref{freqcoef} and compares two variances and
+their covariance with direct interval counts at
+2,004 moduli. Here are values for $t=1/2$, $c=1,2$,
+rounded to five decimal places.
+\[
+ \begin{array}{rccc}
+ \toprule
+ m&\operatorname{Var}_U W_m(1/2,1)&
+ \operatorname{Var}_U W_m(1/2,2)&\text{covariance}\\ \midrule
+ 2310&1.57463&1.92953&0.96477\\
+ 510510&1.35778&1.52440&0.76220\\
+ 524288&0&0&0\\
+ 1000003&0.01199&0.02395&0.01198\\
+ \bottomrule
+ \end{array}
+\]
+The two last rows illustrate why the limiting values
+$1,1,1/2$ cannot be asserted along arbitrary sequences.
+For powers of two the two counts are deterministic
+when both lengths are even. For prime moduli the
+variance of the count at length $h<m$ is
+$(h/m)(1-h/m)$, since there is just one forbidden
+residue.
 
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
