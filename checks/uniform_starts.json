@@ -1,0 +1,29 @@
+{
+  "moduli": 239,
+  "runs": [
+    {
+      "n": 3,
+      "prefixes": 62463,
+      "nontrivial_groups": 109,
+      "largest_absolute_correction": 2
+    },
+    {
+      "n": 7,
+      "prefixes": 145747,
+      "nontrivial_groups": 102,
+      "largest_absolute_correction": 3
+    },
+    {
+      "n": 17,
+      "prefixes": 353957,
+      "nontrivial_groups": 80,
+      "largest_absolute_correction": 3
+    },
+    {
+      "n": 45,
+      "prefixes": 936945,
+      "nontrivial_groups": 43,
+      "largest_absolute_correction": 2
+    }
+  ]
+}

@@ -94,7 +94,11 @@ We give a joint normal approximation at any fixed
 number of such lengths. On one record, fitting the
 cumulative counts by a line gives asymptotically
 standard normal studentized residuals and estimates
-half the terminal variance. From one binary record
+half the terminal variance. At any fixed length
+exponent strictly between zero and one, the residual
+law holds uniformly over every start. At start one
+the centered counts themselves satisfy a temporal
+normal law. From one binary record
 of coprimality indicators, the whole divisor distribution
 is consistently estimable precisely at length exponent
 at least $1/2$. An arbitrarily slowly diverging number
@@ -5282,6 +5286,273 @@ $2294$ the quarter masses are $1/2$ and $1/4$,
 while the length-eight word laws have total variation
 distance $256788/1171087$.
 
+\section{A temporal limit uniform in the starting point}\label{every}
+
+At a fixed positive length exponent strictly below one,
+the temporal law can dispense with randomizing the
+start altogether. We give a separate proof. In particular
+this section does not depend on the deterministic-shift
+estimates in Sections~\ref{unsmoothed} and \ref{commonlength}.
+
+\begin{theorem}\label{allstarts}
+Let $0<t<1$ and let $n=Y^{t+o(1)}$ be a prescribed
+integer. Use every prefix as in Section~\ref{temporal},
+and write $\mathcal U$ for uniform measure on $[0,1]$.
+In probability over $m$ alone,
+\begin{equation}\label{uniformfit}
+ \sup_{U\bmod m}\left(
+   \frac{n|\widehat p-\pi_m|}s+
+   \left|\frac{\widehat s^2}{s^2}-1\right|+
+ W_2\left(\frac1n\sum_{h=1}^n\delta_{(h/n,r_h/\widehat s)},
+                            \mathcal U\otimes\mathcal N\right)
+                    \right)\longrightarrow0,
+\end{equation}
+where $s^2=\pi_m D_m^*(n)/12$. Moreover the ordinary
+count from $1$ needs no fit. In probability over $m$,
+\begin{equation}\label{origin}
+ W_2\left(\frac1n\sum_{h=1}^n
+       \delta_{(h/n,D_m(h)/s)},\mathcal U\otimes\mathcal N\right)
+                                      \longrightarrow0
+\end{equation}
+with $D_m(h)$ as in Corollary~\ref{ordinarynormal}.
+\end{theorem}
+
+The exceptional moduli may depend on the prescribed
+length. The supremum over starts includes starts chosen
+after observing the modulus. The result below about
+small nonzero sums allows us to transfer moments on a
+complete period to a much shorter sample.
+
+\begin{lemma}\label{nearrel}
+Fix $k\ge1$, $C>0$ and $\eta>0$. With probability
+tending to one, simultaneously for $l\le k$,
+$d_i\mid\rad(m)$ and integers $|h_i|\le(\log Y)^C$,
+\[
+    \sum_{i=1}^l h_i/d_i=0
+       \quad\text{or}\quad
+    \left|\sum_{i=1}^l h_i/d_i\right|
+                    \ge Y^{-\eta}/\max_i d_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on $k$, the one-term assertion being immediate.
+Impose the assertion for shorter sums with $\eta/2$
+in place of $\eta$. For a fixed small $\delta>0$ let
+$B$ be the product of primes dividing $m$ at most
+$Y^\delta$. We can impose $B\le Y^{\eta/2}$ at a
+cost $O(\delta/\eta)+o(1)$ in probability by summing
+$(\log p)/p$. If the sets of primes above $Y^\delta$
+in the denominators are identical, the least common
+multiple is at most $B\max_i d_i$, which suffices.
+
+Otherwise split at a prime $p>Y^\delta$ occurring
+in some but not all denominators. Write the sum as
+$A/p+D$, removing $p$ from the denominators of the
+first group. Put $M=\max_i d_i$. Each nonzero one
+of $A/p,D$ has modulus at least $Y^{-\eta/2}/M$
+by the induction hypothesis. For the first group
+use the bound $M/p$ on its stripped denominators.
+A violation thus needs both terms nonzero and
+\[
+                       |1+pD/A|<Y^{-\eta/2}.
+\]
+Fix the stripped tuple and the membership of the
+groups. The candidate primes then lie in an interval
+of relative length $O(Y^{-\eta/2})$. The sum of
+their reciprocals is $O(Y^{-\eta/2}+Y^{-\delta})$
+by counting integers. If $r$ is the least common
+multiple after stripping, $rp\mid m$, so each prime
+costs at most $1/(rp)$ in probability. For fixed
+squarefree $r$ there are
+$O_k((1+(\log Y)^C)^k 2^{k\omega(r)})$ tuples and
+memberships. Summing with weight $1/r$ costs only
+a power of $\log Y$, by the Euler product in the
+proof of Corollary~\ref{ordinarynormal}. The resulting
+bound tends to zero for fixed $\delta$. Now let
+$\delta\downarrow0$.
+\end{proof}
+
+\subsection{Which divisors can contribute?}
+
+Write $R=\rad(m)$, $\mathcal D=\{d\mid R:d\le n\}$
+and $D=|\mathcal D|$. With arbitrarily high limiting
+probability we have, for sufficiently small fixed
+$\gamma>0$,
+\begin{equation}\label{divgap}
+    d\mid R\quad\Longrightarrow\quad
+     d\le nY^{-2\gamma}\quad\text{or}\quad d>nY^{2\gamma}.
+\end{equation}
+For quantitative results on integers with a divisor
+in an interval see Ford \cite{ford}. Here is the
+qualitative argument needed here. Under the coupling
+of Section~\ref{clocksection} the set of logarithmic
+divisor locations, divided by $\log Y$, converges
+in Hausdorff distance to the subset sums of the
+limiting stick lengths. Indeed using the same bits
+for two lists gives an error at most their $\ell^1$
+distance, and repeated primes are allowed in the
+full list. The limiting compact set has Lebesgue
+measure zero by the covering argument of
+Theorem~\ref{geometryQ}. For the first uniform
+stick variable $V$, that set is the union of
+$V K$ and $1-V+V K$, with $K$ the independent
+normalized tail set. Conditional on $K$, the event
+$t\in V K$ requires $V=t/x$ with $x\in K\cap[t,1]$,
+a null set of possible values. The other part
+follows by reflection. Thus the fixed $t$ is at
+positive distance almost surely, proving
+\eqref{divgap} in the stated iterated sense.
+
+In particular $D/2^{\omega(m)}$ converges under the
+coupling to $F_Q(t)>0$, by the same leading-factor
+argument as for \eqref{allscale}, independent of the
+variance assertion there. We use $D=(\log Y)^{\log2+o_{\Prob}(1)}$,
+$\pi_m^{-1}=O_{\Prob}(1)$ and $s\to\infty$ in probability.
+As in Lemma~\ref{nearrel}, take $\delta>0$ so small
+that $B\le Y^\gamma$ with arbitrarily high limiting
+probability. Also $B>1$ with probability tending to
+one by the first two count moments for primes up to
+$Y^\delta$.
+
+Define a centered periodic function
+\[
+    W(z)=\sum_{d\in\mathcal D}\mu(d)w_d(z),\qquad
+    w_d(z)=\frac{d-1}{2d}-\{z/d\}.
+\]
+Uniformly in integer $U$ and $1\le h\le n$,
+\begin{equation}\label{shortpart}
+ C_m(h)-\pi_m h =
+      W(U+h-1)-W(U-1)+O_{\Prob}(1),
+                 \qquad W(0)=O_{\Prob}(1).
+\end{equation}
+Indeed inclusion-exclusion for $\mathcal D$ gives
+this difference and a line with slope
+$\sum_{d\in\mathcal D}\mu(d)/d$. The cost of replacing
+its slope by $\pi_m$ over the whole record is at most
+$2^{\omega(m)}Y^{-2\gamma}$. For a divisor $b\mid R/B$,
+either all $be$ with $e\mid B$ belong to $\mathcal D$
+or all are outside, by \eqref{divgap}. In the latter
+case $b>n$, so it has at most one multiple in the
+record. At that multiple $z$ the group contributes
+just $\mu(b)\mathbf1_{\{\gcd(z,B)=1\}}$. This holds
+even for $z=0$. There are at most $2^{1/\delta}$
+groups. In the former case the group has zero
+Möbius sum since $B>1$, so $W(0)$ is minus half
+the truncated slope. For any prescribed error
+probability we first fix $\gamma$ and then $\delta$,
+which justifies the boundedness in probability
+uniformly in the start.
+
+\subsection{Comparison with the complete period}
+
+For uniform $z\bmod R$,
+\begin{equation}\label{wvariance}
+ 12\E_z W(z)^2
+    =\sum_{d,e\in\mathcal D}\mu(d)\mu(e)
+                     \frac{\gcd(d,e)^2-1}{de}
+    =\pi_m D+o_{\Prob}(D).
+\end{equation}
+For the identity condition on $z$ modulo $g=\gcd(d,e)$.
+The two residues are then independent and the conditional
+means of $w_d,w_e$ are $(g/d)w_g,(g/e)w_g$. The part
+from $-1$ is bounded in absolute value by
+$\prod_{p\mid R}(1+1/p)^2=O_{\Prob}(1)$.
+For fixed $d$ the sum of the terms with $\gcd(d,e)^2$
+over \emph{all} $e\mid R$ is exactly $\pi_m$.
+Each prime whose membership differs between the two
+divisors contributes $-1/p$, and all others contribute
+one. The terms omitted for $e>n$ have absolute value
+at most $d/e\le Y^{-4\gamma}$ on \eqref{divgap},
+so their total is negligible.
+
+\begin{proof}[Proof of Theorem~\ref{allstarts}]
+Truncate the discrete Fourier series of each $w_d$
+to nonzero numerators $|h|\le H=\lceil(\log Y)^{10}\rceil$
+in $(-d/2,d/2]$. Denote the resulting sum over
+$\mathcal D$ by $W_0$. Each coefficient is $O(1/|h|)$
+by the geometric sum formula, so the discarded part
+of one $w_d$ has mean square $O(1/H)$ on a period.
+On any $n$ consecutive points its mean square is at
+most twice that bound, since $d\le n$. By the triangle
+inequality the root mean square error for $W$ is
+$O(D/\sqrt H)=o_{\Prob}(s)$ both on the complete
+period and on every such interval.
+
+First take the complete period. For each fixed moment
+order $k$ use the exact separation in the proof of
+Corollary~\ref{ordinarynormal} with $T=\exp((\log\log Y)^2)$.
+The same proof applies to the present numerators,
+since $H^k$ is a power of $\log Y$. Reduction of
+fractions does not remove any prime greater than $T$.
+Group terms by the product of those primes in $d$
+which exceed $T$. The moments through order $k$
+agree with those of independent copies of the
+centered groups. Each group has supremum
+\[
+ O\left(2^{\omega(\gcd(R,P_T))}\log(2H)\right)
+                   =(\log Y)^{o_{\Prob}(1)}=o_{\Prob}(s)
+\]
+by the small-prime estimate in Section~\ref{growth}.
+The groups have disjoint frequency supports and
+their variances sum to $(1+o_{\Prob}(1))s^2$
+by \eqref{wvariance}. Expanding independent moments
+as in Theorem~\ref{randommod} gives convergence of
+all fixed moments of $W_0/s$ to the normal moments,
+in probability.
+
+Now average over $z=U+h-1$ with $1\le h\le n$.
+In the $k$th power each frequency is a sum of at
+most $k$ fractions. Include the negative of its
+nearest integer as one further term of denominator
+one. By Lemma~\ref{nearrel} with $\eta=\gamma$
+and \eqref{divgap}, every nonintegral frequency
+has distance at least $Y^\gamma/n$ from the
+integers. Its normalized exponential sum on any
+subinterval of these $n$ points, dividing by $n$,
+is $O(Y^{-\gamma})$ uniformly in $U$. The sum
+of absolute coefficients for the power of $W_0/s$
+is at most $(O(D\log(2H)/s))^k$, a power of $\log Y$
+with probability tending to one. Integral frequencies
+give exactly the full-period moment times the
+relative subinterval length. Thus for every fixed
+interval $I\subset[0,1]$,
+\[
+ \sup_U\left|\frac1n\sum_{h/n\in I}
+      (W_0(U+h-1)/s)^k-|I|\int x^k\,\dd\mathcal N(x)\right|
+                    \longrightarrow0
+                    \quad\text{in probability},
+\]
+where $1\le h\le n$. The gap event suffices since
+its limiting failure probability can be made
+arbitrarily small before taking the limit.
+
+These moment statements imply convergence to
+$\mathcal U\otimes\mathcal N$ in $W_2$, uniformly
+in $U$. Indeed extract almost sure convergence on
+a subsequence for all fixed orders and intervals
+with rational endpoints. For any sequence of starts,
+normal moment determinacy on each positive-length
+interval gives weak convergence there. The second
+moments also converge. Choosing a worst start on
+each finite period gives the uniform conclusion.
+The mean square truncation bound transfers this
+to $W/s$. In \eqref{shortpart} the constant
+$-W(U-1)/s$ is absorbed exactly by the intercept,
+regardless of its size. The remaining uniform error
+is $o_{\Prob}(1)$ after division by $s$. Apply the
+least squares continuity argument of
+Section~\ref{temporal} to conclude \eqref{uniformfit}.
+At $U=1$ the constant is itself $o_{\Prob}(1)$,
+giving \eqref{origin}.
+\end{proof}
+
+The check \texttt{uniform\_starts.py} uses $239$ moduli
+and four lengths. It verifies the grouped contribution
+of large divisors at $1\,499\,112$ prefixes, the
+exact covariance in \eqref{wvariance} and the local
+product giving $\pi_m$.
+
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
 numerical results are in the
@@ -5383,6 +5654,9 @@ version 0.224.0, January 2027, chapters
 \emph{One-Bit Recovery of Zeros and Prime-Square Poles from One Block}
 and \emph{Dependence and Time Reversal in Pooled Cosine Signs on a Haar Subtorus},
 \href{https://doi.org/10.5281/zenodo.25574602}{doi:10.5281/zenodo.25574602} (collection).
+\bibitem{ford} K. Ford,
+\href{https://annals.math.princeton.edu/2008/168-2/p01}{The distribution of integers with a divisor in a given interval},
+\emph{Ann. of Math.} \textbf{168} (2008), 367--433.
 \bibitem{ddt} G. Tenenbaum,
 \href{https://numdam.org/item/AST_1979__61__205_0/}{Lois de répartition des diviseurs},
 \emph{Astérisque} \textbf{61} (1979), 205--212.

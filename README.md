@@ -2,7 +2,7 @@
 
 Robin Gounder (Vaionex Corporation) and Samuel Schmidt (Vaionex Corporation and Cornell University). Correspondence to robin@vaionex.com.
 
-[Paper](Canonical-Thresholds.pdf) · [LaTeX source](Canonical-Thresholds.tex) · [Release and checksums](https://github.com/Kohze/canonical-thresholds-common-prime-divisors/releases/tag/v1.6.0) · [BibTeX](CITATION.bib)
+[Paper](Canonical-Thresholds.pdf) · [LaTeX source](Canonical-Thresholds.tex) · [Release and checksums](https://github.com/Kohze/canonical-thresholds-common-prime-divisors/releases/tag/v1.7.0) · [BibTeX](CITATION.bib)
 
 Given several polynomial gcds at the same integer point, how accurately can independent local data reproduce the gcds and a residue of that point? The proposed theorems identify an exponent and a logarithmic multiplicity from a simultaneous log resolution. For one gcd at natural precision the exponent before truncation is the canonical threshold. For a cube the paper gives periodic corrections to the law. With one additional digit at each selected prime it gives an equivalent for the remaining error, including an additional logarithm at integral thresholds. It also treats smooth sampling. At the first integral threshold in codimension at least three the paper also treats the gcd at natural precision. It characterizes equality in a lower bound for the normalized coefficient. Already for squared gcds of three affine linear forms its proposed closed range is the full half-line from that bound to infinity. A normal limit for reduced residues with a random modulus leads to a growth law for the coefficient along primorials.
 
@@ -10,7 +10,7 @@ For the squared gcd of three coordinates, the paper gives a proposed asymptotic 
 
 ## Recent results
 
-Prove a sharp observation threshold for recovering the divisor distribution from one binary record.
+Establish a temporal normal law simultaneously at every starting point for typical moduli.
 
 ## Review status
 
