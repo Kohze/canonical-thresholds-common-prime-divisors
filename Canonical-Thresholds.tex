@@ -101,6 +101,11 @@ We also obtain a Gaussian limit for the counting error
 of reduced residues for almost all integer moduli,
 with relative tail estimates uniform over translates
 and their linear combinations of controlled variance.
+Across logarithmic interval scales the averaged error
+converges to Brownian motion run on a random time
+scale determined by the divisors. For uniform integer
+moduli this time change is singular and its measure
+has Hausdorff dimension $\log 2$.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -253,7 +258,8 @@ central limit theorem for reduced residues with a
 random modulus gives a growth law for the coefficient
 in Section~\ref{growth}. Section~\ref{tails} obtains
 quantitative bounds by separating a growing number
-of moments.
+of moments. Section~\ref{clocksection} passes from
+a single observation to a continuous path.
 
 \subsection{Two points and one logarithm}\label{points}
 
@@ -3533,7 +3539,438 @@ the fourth counts are $6141$ and $6045$. Thus even
 a successful third-order test need not license the
 fourth-order comparison.
 
+\section{A Brownian limit on the divisor scale}\label{clocksection}
 
+Averaging the counting error over a range of lengths
+gives a continuous path in the exponent of the length.
+We show that its limiting time parameter is the
+distribution function of the logarithms of the divisors.
+This function depends on the individual modulus.
+
+For $m\ge2$ let $R=\rad(m)$ and take one uniform
+residue $U$ modulo $R$ for the whole path. Define
+\begin{equation}\label{path}
+ X_m(t)=\frac1{\sigma_R}\left(G_R(U)-
+       \frac1{m^t}\int_0^{m^t}G_R(U+\lfloor y\rfloor)\,\dd y\right),
+               \qquad 0\le t\le1 .
+\end{equation}
+Thus $X_m(0)=0$ and $X_m(1)=G_R(U)/\sigma_R$.
+By the difference equation of Section~\ref{growth}
+this is a normalized average of the deficits of
+reduced-residue counts in intervals with common
+starting point. The minus sign puts the final value
+in the convention of Theorem~\ref{randommod}.
+
+Let $F_m$ denote the distribution function on $[0,1]$
+of $\log d/\log m$ for a uniform positive divisor $d$
+of $m$. Let $\widetilde F_m$ interpolate the values
+of $F_m$ linearly between consecutive divisor locations.
+For a positive summable sequence $q=(q_i)$ of sum
+one, set
+\begin{equation}\label{clockdef}
+ F_q(t)=\Prob\left(\sum_{i\ge1} q_i E_i\le t\ \bigg|\ q\right),
+\end{equation}
+where the $E_i$ are independent fair bits independent
+of $q$. A permutation of $q$ has no effect. We use two
+ensembles of moduli.
+\begin{enumerate}
+\item[(i)] Take $m$ uniform up to $Y$. Let $Q$ have
+the Poisson--Dirichlet law of parameter one. Equivalently
+use the decreasing rearrangement of the stick lengths
+$(1-U_i)\prod_{j<i}U_j$ for independent uniform
+$U_i$ on $(0,1)$.
+\item[(ii)] Take $m=R$ as in Theorem~\ref{randommod}
+with parameter $\lambda>0$. For independent exponential
+variables of rate $\lambda$ write $S_i$ for their
+partial sums. Set $Q_i=\exp(-S_i)/\sum_{j\ge1}\exp(-S_j)$.
+\end{enumerate}
+Values at $m=1$ may be assigned arbitrarily since its
+probability tends to zero. Write $B$ for a standard
+Brownian motion independent of the moduli and the
+limiting sequences. On probability laws on $C[0,1]$
+use the bounded Lipschitz distance $d_{\rm BL}$ for
+the supremum norm, testing against functions bounded
+by one with Lipschitz constant at most one.
+
+\begin{theorem}\label{clocktheorem}
+In each ensemble,
+\begin{equation}\label{quenched}
+ d_{\rm BL}\big(\mathcal L(X_m\mid m),
+                \mathcal L(B\circ\widetilde F_m\mid m)\big)
+                   \longrightarrow0\quad\text{in probability}.
+\end{equation}
+In particular there is joint weak convergence in
+$C[0,1]^2$,
+\begin{equation}\label{jointpath}
+       (\widetilde F_m,X_m)\ \Longrightarrow\
+                         (F_Q,B\circ F_Q).
+\end{equation}
+\end{theorem}
+
+The conditional statement \eqref{quenched} uses the
+actual divisor distribution of the given modulus.
+The joint limit retains its randomness. In particular,
+in (i) the average of $F_Q$ is the classical arcsine
+distribution function. Replacing $F_Q$ in
+\eqref{jointpath} by that average changes the law.
+
+\subsection{The limiting divisor distribution}
+
+Let $q(m)$ list the logarithms of the prime factors
+of $m$, with multiplicity, in decreasing order, divided
+by $\log m$ and padded with zeros. In (i) the convergence
+$q(m)\Rightarrow Q$ is Billingsley's theorem
+\cite{ak,hk}. The normalization by $\log m$ instead
+of $\log Y$ gives the same limit since the ratio tends
+to one in probability. Convergence of any fixed set of
+leading coordinates upgrades to convergence in $\ell^1$
+because the sums are one and the limiting sum is one.
+
+In (ii), the point process of $\log p/\log Y$ for
+selected primes converges on $(0,1]$ to the Poisson
+process with intensity $\lambda\,\dd x/x$. Indeed on
+any fixed interval $(a,b]\subset(0,1]$ the probability
+sum tends to $\lambda\log(b/a)$ by the prime harmonic
+sum and the maximal probability tends to zero.
+Counts on disjoint intervals are independent.
+The expected sum of the points up to $\epsilon$ is
+$O_\lambda(\epsilon)+o(1)$ for fixed $\epsilon>0$
+by $\sum_{p\le z}(\log p)/p=O(\log(2z))$, with the
+summable errors contributing $o(1)$. Truncation then
+gives convergence in $\ell^1$ before normalization.
+The limiting points are $\exp(-S_i)$ and their sum
+is positive and finite almost surely. Division by
+the sum gives the required convergence. In particular
+$\log m/\log Y$ is tight and bounded away from zero
+in probability, in the sense that the limiting
+probability of a ratio below $\epsilon$ tends to zero
+as $\epsilon\downarrow0$.
+
+For either sequence $Q$ the positive coordinates are
+almost surely distinct and infinite in number. For
+any such decreasing limit $q$, the measure of
+\eqref{clockdef} has no atoms. Indeed condition on
+all but the first $j$ bits. Equal subset sums form
+an antichain since all weights are positive. Counting
+against a uniform maximal chain bounds the conditional
+mass by $2^{-j}\binom j{\lfloor j/2\rfloor}\to0$.
+Along any deterministic sequence $m\to\infty$ with
+$q(m)\to q$ in $\ell^1$, each fixed number of leading
+prime factors is eventually distinct and occurs to
+the first power, by the strict gaps of the limit.
+For a uniform divisor these primes are independent
+fair selections. The remaining logarithmic contribution
+is at most the tail sum of $q(m)$. Thus $F_m$ and
+$\widetilde F_m$ converge uniformly to $F_q$, by
+continuity and the vanishing maximal atom.
+
+There is also a spectral divisor law. Let
+$\xi=h/d$ run over the nonzero frequencies of
+\eqref{freqcoef} in the indicated representatives,
+and put
+\[
+  w_\xi=\frac{|\widehat G_R(\xi)|^2}{\sigma_R^2},\qquad
+  \sum_\xi w_\xi=1 .
+\]
+Under these weights the denominator $d$ is obtained
+by including each $p\mid R$ independently with probability
+$(p+1)/(2p)$, conditional on $d>1$. This follows from
+the variance calculation of Theorem~\ref{randommod}.
+The conditioning costs $o(1)$ as $\omega(R)\to\infty$.
+Along the deterministic sequences above, the leading
+prime factors tend to infinity. Therefore the weighted
+law of $\log d/\log m$ also tends to $F_q$. The same
+is true of
+\begin{equation}\label{location}
+                   b_\xi=-\frac{\log(2\pi|\xi|)}{\log m}
+\end{equation}
+when $\log A_R=o(\log m)$, by the numerator tail
+bound $O(A_R/H)$ of \eqref{cuterror}, taking
+$H=m^\epsilon$ for any fixed $\epsilon>0$.
+
+\subsection{Proof of the path limit}
+
+\begin{proof}[Proof of Theorem~\ref{clocktheorem}]
+Write $N=\log Y$, $L=\log N$ and put $\lambda=1$
+for (i). We first work along deterministic sequences
+with the preceding $\ell^1$ convergence, $\log m$ between
+two fixed positive multiples of $N$, and the following
+properties holding.
+\begin{align*}
+ &\omega(R)=(\lambda+o(1))L,\qquad
+ \omega(\gcd(R,P_T))=o(L),\qquad \log A_R=o(L),\\
+ &T=\exp(L^4),\qquad H=\lceil\exp(L^2)\rceil .
+\end{align*}
+Require also the separation of \eqref{relation} with
+these cutoffs eventually for each fixed order. These
+conditions on the counts and the separation hold in
+probability in both ensembles. Indeed the expected
+small-prime count is $O(\log L)$, and for fixed order
+$k$ the bounds of Section~\ref{growth} give failure
+probability at most $\exp(-L^4+O_k(L^2))$.
+The auxiliary bounds on $\log m/N$ can be imposed
+with arbitrarily high probability. Equivalently, on
+any subsequence couple $q(m)$ and $\log m/N$ to
+converge almost surely to their joint limit by the
+Skorokhod representation theorem, drawing the moduli
+conditionally if necessary. Pass to a further
+subsequence for the conditions in probability, using
+a diagonal argument. The limiting ratio is almost
+surely positive and finite. The deterministic proof
+then gives \eqref{quenched}, since $B\circ\widetilde F_m$
+converges under the same Brownian motion uniformly
+almost surely to $B\circ F_q$. Integrating the
+conditional limits gives \eqref{jointpath}.
+
+For $D\ge1$ put
+\[
+   f_\xi(D)=D^{-1}\int_0^D
+                  \exp(2\pi i\xi\lfloor y\rfloor)\,\dd y .
+\]
+The multiplier for $X_m(t)$ is $1-f_\xi(m^t)$.
+Set $z=2\pi|\xi|D$. Then
+\begin{equation}\label{filter}
+ |f_\xi(D)|\ll(1+z)^{-1},\qquad
+ |1-f_\xi(D)|\ll\min(1,z),\qquad
+ \left|\frac{\dd f_\xi}{\dd z}\right|\ll(1+z)^{-1}
+                  \quad\text{a.e.}
+\end{equation}
+The first bound follows by summing a geometric
+progression and the second by the phase difference
+from one. For the third, at a noninteger endpoint
+differentiate the average. Its derivative in $z$ is
+the difference between the last integrand and the
+average divided by $z$, with numerator $O(\min(1,z))$.
+
+For fixed $t$, outside $|t-b_\xi|\le\epsilon$ the
+multiplier differs from $\mathbf1_{\{b_\xi<t\}}$
+by $O(m^{-\epsilon})$. The weighted mass of the
+exceptional band tends to zero in the successive
+limits $Y\to\infty$, $\epsilon\downarrow0$ by
+\eqref{location}. Hence the covariances converge to
+$F_q(\min(s,t))$. For finite-dimensional convergence,
+truncate to $|h|\le H$. The error in squared mean
+is $O(A_R/H)$ at each time. Any fixed real linear
+combination of these variables has the same moments
+through each fixed order eventually as the corresponding
+sum of independent groups, by separation. The groups
+after normalization are bounded by
+$N^{-\lambda(\log 2)/2+o(1)}$, by the denominator
+bound in Section~\ref{tails}. The pairing argument
+of Theorem~\ref{randommod} gives a centered Gaussian
+limit with the asserted covariance, including
+degenerate combinations by the variance estimate.
+
+
+\paragraph{Tightness.}
+The derivative bound in \eqref{filter} gives
+$O(\log m)$ as a Lipschitz bound in $t$ for each
+multiplier. The sum of the absolute normalized
+Fourier coefficients is at most
+$O(2^{\omega(R)} A_R\log(2R)/\sigma_R)$ by
+\eqref{freqcoef}. Thus the paths and their truncations
+have a deterministic Lipschitz bound $N^C$ for some
+fixed $C$ depending on $\lambda$. The omitted part is
+$o(1)$ in probability in the uniform norm, by the
+pointwise second moment estimate on a mesh of width
+$N^{-C-2}$ and this Lipschitz bound.
+
+For $s<t$ the squared increment of $f_\xi$ between
+the corresponding values $z_1,z_2$ of $z$ is at most
+\[
+                  C_1\int_{z_1}^{z_2}\frac{\dd z}{(1+z)^2}.
+\]
+Indeed for $z_2-z_1\le1$ use Cauchy--Schwarz and
+the derivative bound. For a longer interval use the
+first bound in \eqref{filter} and the integral over
+its first unit. Introduce the increasing function
+\[
+   J_m(t)=t+\sum_\xi w_\xi
+       \int_{2\pi|\xi|}^{2\pi|\xi|m^t}\frac{\dd z}{(1+z)^2}.
+\]
+It converges uniformly to $t+F_q(t)$ by the same
+band argument, since the subtracted lower-end term
+averages to $o(1)$ by \eqref{location} and $F_q(0)=0$.
+Set $u=J_m(t)/J_m(1)$. The inverse is Lipschitz of
+constant at most two, and the forward transformations
+are equicontinuous along the sequence.
+
+In this new parameter let $Y_m$ denote the truncated
+path. The second moment of any increment over $[u,v]$
+is $O(v-u)$ by orthogonality and the integral bound.
+By separation through order four, its fourth moment
+is the one for the independent groups. With
+$g=N^{-\lambda(\log 2)/2+o(1)}$ an upper bound on the
+size of a group increment, this gives
+\[
+    \E_U|Y_m(v)-Y_m(u)|^4\ll(v-u)^2+g^2(v-u).
+\]
+Thus the expected largest adjacent increment on
+the dyadic mesh of level $j$ is
+$O(2^{-j/4}+g^{1/2})$, by summing fourth moments.
+Stop at level $\lceil(C+3)\log_2 N\rceil$, beyond
+which the deterministic Lipschitz bound costs $o(1)$.
+Approximating each endpoint by successive dyadic
+ancestors bounds the expected modulus of continuity
+at scale $2^{-j_0}$ by a constant times
+$2^{-j_0/4}+g^{1/2}\log N+o(1)$ for fixed $j_0$.
+This proves tightness, also in the original parameter
+by equicontinuity. Together with the finite-dimensional
+limits this completes the proof.
+\end{proof}
+
+\subsection{The geometry of the limiting time change}
+
+For a probability measure its Hausdorff dimension
+here is the infimum of the dimensions of full-measure
+Borel sets. Denote by $\nu_Q$ the probability measure
+with distribution function $F_Q$. The results on
+random iterated function systems with multiplicative
+errors of Peres, Simon and Solomyak \cite{pss} are
+particularly relevant in (ii). After an overall
+rescaling the series there has the form of a random
+Bernoulli convolution with independent contraction
+ratios. Their entropy versus Lyapunov exponent
+criterion gives the familiar threshold away from
+equality. See also Baker, Koivusalo, Troscheit and
+Zhang \cite{bktz} on Fourier regularity for uniform
+ratios. We give the calculation for the time changes
+here, including the boundary and the different
+stick lengths in (i).
+
+\begin{theorem}\label{geometryQ}
+In (i) the measure $\nu_Q$ and its support both have
+Hausdorff dimension $\log 2$ almost surely. Its mean
+measure is the arcsine law. In (ii) both dimensions
+are almost surely $\min(1,\lambda\log 2)$. The
+measure is singular for $\lambda\log 2\le1$, including
+at equality, and has an $L^2$ density for
+$\lambda\log 2>1$.
+\end{theorem}
+
+\begin{proof}
+Ignore permutations and any single positive finite
+rescaling, which preserve the dimensional and regularity
+assertions. In (i) write $r_i=U_i$ and in (ii)
+$r_i=\exp(-(S_i-S_{i-1}))$, $S_0=0$.
+In each case put $P_j'=\prod_{i\le j}r_i$, $P_0'=1$.
+The unscaled coefficients are $P_{i-1}'(1-r_i)$
+in (i) and $P_i'$ in (ii). The independent ratios
+have density $\lambda r^{\lambda-1}$, with $\lambda=1$
+in (i). Thus $\log P_j'=-j/\lambda+o(j)$ almost surely.
+At depth $j$ the support lies in $2^j$ intervals of
+length at most the sum of the remaining coefficients,
+which is $\exp(-j/\lambda+o(j))$ by the geometric
+bounds from this limit. This gives the upper bounds.
+
+At equality in (ii), the lengths are
+$P_j' W_j$ with $W_j=\sum_{i>j}P_i'/P_j'$ having
+finite mean independent of $j$, by $\E r_i<1$.
+Hence $W_j\le j^2$ eventually almost surely by
+Markov and Borel--Cantelli. At $\lambda\log 2=1$,
+$\log(2^j P_j')$ is a centered random walk with
+independent identically distributed increments of
+finite positive variance. By the law of the iterated
+logarithm it is below $-\sqrt j$ infinitely often.
+The covering lengths then have total tending to
+zero on a subsequence, proving nullity of the support.
+
+Take two independent bit sequences with the same
+environment. The first difference is at $i$ with
+probability $2^{-i}$. After sign choice their difference
+of unscaled sums has the form
+\[
+            P_{i-1}'(1+r_i W)\quad\text{in (i)},\qquad
+            P_i'(1+r_{i+1}W)\quad\text{in (ii)},
+\]
+where $W$ uses only bits and the later ratios, independent
+of the displayed ratio and the prefactor. For every
+fixed real $w$,
+\[
+            \Prob(|1+r w|\le x)\ll_\lambda x,\qquad x>0.
+\]
+Indeed for $0<x<1/2$ the allowed positive ratios
+are in an interval of endpoint ratio at most
+$(1+x)/(1-x)$, and the density of $\log r$ is
+bounded. In particular every negative moment of
+order $0<s<1$ is uniformly bounded for $|1+r w|$.
+
+For $s<\min(1,\lambda\log2)$ positive, let $C_i$
+denote the conditional bit average of $|1+rW|^{-s}$
+in the $i$th term given the environment and first
+difference there. It has bounded expectation, so
+$C_i\le i^2$ eventually almost surely. The sum of
+$2^{-i} C_i$ times the corresponding prefactor to
+power $-s$ is finite almost surely. This is finite
+$s$-energy for the unscaled measure, giving the lower
+dimension bound by the energy criterion. Indeed
+restrict to sets where the potential is bounded
+and use the resulting ball mass bound.
+
+If $\lambda\log 2>1$ in (ii), restrict to the event
+$P_i'\ge c e^{-a i}$ for all $i$, with
+$1/\lambda<a<\log 2$ and $c>0$. The union of these
+events for $c=1/l$, $l\in\N$, has full probability.
+To bound the expected conditional probability that
+the two sums differ by at most $x$ on this event,
+keep just the bound on $P_i'$ in term $i$. It is
+independent of the next ratio and the remaining tail.
+The small interval estimate gives an upper bound
+\[
+                 \ll_\lambda x c^{-1}
+                           \sum_{i\ge1}2^{-i}e^{a i}.
+\]
+The squared $L^2$ norm of the measure smoothed by
+uniform measure on $[0,x]$ is bounded by the conditional
+close-pair probability divided by $x$. Fatou's lemma
+along $x=1/j$ and weak compactness in $L^2$ give
+the asserted density on each event.
+
+Finally, in (i) the unconditional bit sum has the
+law of $(1-U)E+U Z$ with $U$ uniform, $E$ a fair
+bit, and $Z$ an independent copy of the sum.
+This recursion has a unique law on $[0,1]$ by
+contraction in mean. For a density $f$ its transform is
+\[
+       \frac12\int_x^1 f(z)\frac{\dd z}z+
+       \frac12\int_0^x f(z)\frac{\dd z}{1-z}.
+\]
+Substitution of $f(x)=1/(\pi\sqrt{x(1-x)})$ gives
+$f$ again. This recovers the classical averaged
+divisor law of Deshouillers, Dress and Tenenbaum,
+as discussed in \cite{ddt}.
+\end{proof}
+
+In particular the limit path in (i) is constant on
+every complementary interval of a random closed null
+set of dimension $\log 2$. Nevertheless its endpoint
+is standard normal. At $t=1/2$ the conditional variance
+is always $1/2$ by symmetry and absence of atoms.
+For any other fixed interior time the unconditional
+one-time limit in (i) is a nontrivial Gaussian variance
+mixture. Indeed for $0<t<1/2$ a first stick of length
+greater than $1-t$ gives $F_Q(t)=1/2$ with positive
+probability. There is also positive probability of
+arbitrarily small maximal stick length, by prescribing
+a finite number of nearly equal small lengths leaving
+a small remainder. The conditional bit sum then has
+mean $1/2$ and variance at most $\max Q_i/4$, so
+$F_Q(t)$ can be arbitrarily small. Use symmetry for
+$t>1/2$. The fourth moment $3\E F_Q(t)^2$ is then
+strictly larger than the fourth moment of the
+Gaussian with the same variance.
+
+\paragraph{Finite comparison.}
+The check \texttt{divisor\_clock.py} projects by
+averaging in congruence classes and inverts over
+divisors to check the spectral masses without
+floating point Fourier calculations. It checks
+439 nontrivial denominator masses and the averaged
+paths at 731 lengths on 123 moduli. For instance at
+$m=210$ and $m^t=15$ the actual variance is $469/621$
+and the covariance with the endpoint is $553/828$,
+while $F_m(t)=9/16$. The asymptotic Brownian
+description does not give an exact finite identity.
 
 
 \paragraph{Data and code.}
@@ -3551,6 +3988,12 @@ require independent review.
 
 \clearpage
 \begin{thebibliography}{99}\small\raggedright
+\bibitem{ak} R. Arratia and F. Kochman,
+\href{https://arxiv.org/abs/1401.1553}{A simple direct proof of Billingsley's theorem},
+arXiv:1401.1553.
+\bibitem{bktz} S. Baker, H. Koivusalo, S. Troscheit and X. Zhang,
+\href{https://arxiv.org/abs/2507.21605}{On the Fourier transform of random Bernoulli convolutions},
+arXiv:2507.21605.
 \bibitem{bhargava} M. Bhargava,
 \href{https://arxiv.org/abs/1402.0031}{The geometric
 sieve and the density of squarefree values of invariant
@@ -3577,6 +4020,9 @@ preprint, 2027, Theorem 15.
 \bibitem{height} R. Gounder and S. Schmidt,
 \href{https://github.com/Kohze/height-threshold-common-prime-divisors/releases/tag/v1.0.0}{A height threshold for common prime divisors},
 companion manuscript, 2027.
+\bibitem{hk} T. Haddad and D. Koukoulopoulos,
+\href{https://arxiv.org/abs/2406.09360}{On Arratia's coupling and the Dirichlet law for the factors of a random integer},
+arXiv:2406.09360.
 \bibitem{hb} D. R. Heath-Brown,
 \href{https://arxiv.org/abs/1601.04493v3}{A new $k$-th
 derivative estimate for exponential sums via Vinogradov's
@@ -3603,6 +4049,12 @@ Nombres de Bordeaux} \textbf{3} (1991), 311--335.
 \bibitem{pst} B. Poonen and M. Stoll,
 \href{https://math.mit.edu/~poonen/papers/pennstate.pdf}{A local-global principle for densities},
 Lemmas 1--2.
+\bibitem{pss} Y. Peres, K. Simon and B. Solomyak,
+\href{https://arxiv.org/abs/math/0502200}{Absolute continuity for random iterated function systems with overlaps},
+arXiv:math/0502200.
+\bibitem{ddt} G. Tenenbaum,
+\href{https://numdam.org/item/AST_1979__61__205_0/}{Lois de répartition des diviseurs},
+\emph{Astérisque} \textbf{61} (1979), 205--212.
 \bibitem{veys} W. Veys and W. A. Zúñiga-Galindo,
 \href{https://arxiv.org/abs/math/0601336}{Zeta functions for
 analytic mappings, log-principalization of ideals, and

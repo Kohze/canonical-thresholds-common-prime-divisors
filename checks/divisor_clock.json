@@ -1,0 +1,135 @@
+{
+  "moduli": 123,
+  "bins": 439,
+  "lengths": 731,
+  "examples": [
+    {
+      "m": 210,
+      "R": 210,
+      "denominators": 15,
+      "lengths": 17,
+      "values": [
+        {
+          "length": "1",
+          "var": "0",
+          "cov_endpoint": "0",
+          "F": "1/16"
+        },
+        {
+          "length": "3/2",
+          "var": "3/46",
+          "cov_endpoint": "9/92",
+          "F": "1/16"
+        },
+        {
+          "length": "15",
+          "var": "469/621",
+          "cov_endpoint": "553/828",
+          "F": "9/16"
+        },
+        {
+          "length": "210",
+          "var": "1",
+          "cov_endpoint": "1",
+          "F": "1"
+        }
+      ]
+    },
+    {
+      "m": 2310,
+      "R": 2310,
+      "denominators": 31,
+      "lengths": 33,
+      "values": [
+        {
+          "length": "1",
+          "var": "0",
+          "cov_endpoint": "0",
+          "F": "1/32"
+        },
+        {
+          "length": "3/2",
+          "var": "61/1836",
+          "cov_endpoint": "61/1224",
+          "F": "1/32"
+        },
+        {
+          "length": "55",
+          "var": "3299963/4488000",
+          "cov_endpoint": "106601/163200",
+          "F": "17/32"
+        },
+        {
+          "length": "2310",
+          "var": "1",
+          "cov_endpoint": "1",
+          "F": "1"
+        }
+      ]
+    },
+    {
+      "m": 30030,
+      "R": 30030,
+      "denominators": 63,
+      "lengths": 65,
+      "values": [
+        {
+          "length": "1",
+          "var": "0",
+          "cov_endpoint": "0",
+          "F": "1/64"
+        },
+        {
+          "length": "3/2",
+          "var": "809/47904",
+          "cov_endpoint": "809/31936",
+          "F": "1/64"
+        },
+        {
+          "length": "182",
+          "var": "32553541/46498816",
+          "cov_endpoint": "1581547/2554880",
+          "F": "33/64"
+        },
+        {
+          "length": "30030",
+          "var": "1",
+          "cov_endpoint": "1",
+          "F": "1"
+        }
+      ]
+    },
+    {
+      "m": 65536,
+      "R": 2,
+      "denominators": 1,
+      "lengths": 4,
+      "values": [
+        {
+          "length": "1",
+          "var": "0",
+          "cov_endpoint": "0",
+          "F": "1/17"
+        },
+        {
+          "length": "3/2",
+          "var": "4/9",
+          "cov_endpoint": "2/3",
+          "F": "1/17"
+        },
+        {
+          "length": "2",
+          "var": "1",
+          "cov_endpoint": "1",
+          "F": "2/17"
+        },
+        {
+          "length": "65536",
+          "var": "1",
+          "cov_endpoint": "1",
+          "F": "1"
+        }
+      ]
+    }
+  ]
+}
