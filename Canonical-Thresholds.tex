@@ -97,8 +97,10 @@ standard normal studentized residuals and estimates
 half the terminal variance. At any fixed length
 exponent strictly between zero and one, the residual
 law holds uniformly over every start. At start one
-the centered counts themselves satisfy a temporal
-normal law. From one binary record of length $n$
+we prove a temporal normal law at every prescribed
+length tending to infinity. A Gaussian transition
+describes failure at the worst start for short
+records. From one binary record of length $n$
 with up to $E$ arbitrary errors, the full divisor
 distribution is consistently estimable at every start
 if and only if $\liminf\log(n/(E+1))/\log Y\ge1/2$.
@@ -5683,6 +5685,319 @@ round trips through the path code and tests $13\,905$
 single flips. The error budget is for entries of
 the input word. The binary path code itself is
 assumed to arrive intact.
+
+\section{The transition for short records}\label{shorttransition}
+
+How short can a record be if the starting point is
+chosen after the modulus? The answer differs from
+that at the fixed origin. We give the transition
+probability, including its window, and compute the
+leading excess residual variance in the sparse case.
+
+Take any prescribed integers $n=n(Y)\to\infty$.
+Keep $s^2=\pi_m D_m^*(n)/12$ and denote the whole
+left side of \eqref{uniformfit} by $\Delta_{m,n}$.
+Set
+\[
+ X=\min(n,Y),\quad L=\log\log X,\quad
+ M=\log\log Y-L,\quad c=\frac{\log 2}{2},\quad
+ z_Y=\frac{\log(1+M)-c L}{c\sqrt L}.
+\]
+Write $K=\#\{p\mid m:p>n,\ p\text{ prime}\}$.
+
+\begin{theorem}\label{phasefit}
+For every such sequence of lengths the temporal
+normal law \eqref{origin} holds from start one.
+For each fixed $x>0$,
+\begin{align}
+  \Prob_m\{\Delta_{m,n}>x\}
+     &=\Phi_{\rm G}(z_Y)+o(1),\label{phaseprob}\\
+  \Prob_m\{\max_U\widehat s^2/s^2>1+x\}
+     &=\Phi_{\rm G}(z_Y)+o(1).\label{phasevar}
+\end{align}
+Thus the fit works simultaneously at all starts in
+probability exactly when $z_Y\to-\infty$.
+If $M=o(n)$, there is also the expansion
+\begin{equation}\label{stepexcess}
+        \max_U\widehat s^2
+             =s^2+\frac{K^2}{12}+o_{\Prob}(s^2+K^2).
+\end{equation}
+\end{theorem}
+
+For example, if $\log n=(\log\log Y)^\lambda$ with
+$\lambda>0$ fixed, allowing rounding of $n$, the
+failure probabilities tend to zero above
+$\lambda=2/\log 2$, to one below it, and to one half
+at equality. The scale of failure in
+\eqref{phaseprob} is fixed but otherwise arbitrary.
+
+\subsection{The record with primes above the length removed}
+
+Let $R_X=\prod_{p\le X,\ p\mid m}p$ as in
+Section~\ref{commonlength}. In the next lemma replace
+the modulus in the record by $R_X$, keeping $n$ and
+the sampling of $m$ unchanged. Its density is
+$\pi_{R_X}$, and write $s_X^2=\pi_{R_X}D_m^*(n)/12$.
+There is no change in the small divisor count. We have
+\begin{equation}\label{densitycut}
+        n|\pi_{R_X}-\pi_m|\le
+           \sum_{p\mid m,\ p>n}n/p=o_{\Prob}(1)
+\end{equation}
+by the prime tail estimate in Section~\ref{commonlength}.
+In particular $s_X/s\to1$ in probability.
+
+\begin{lemma}\label{cuttemporal}
+For $R_X$ the two conclusions of Theorem~\ref{allstarts}
+hold at every prescribed $n\to\infty$, with
+$\pi_{R_X},s_X$ in place of $\pi_m,s$.
+\end{lemma}
+
+\begin{proof}
+We detail how to use the argument of
+Section~\ref{every} at the two ends of the exponent
+range. Pass to a subsequence on which $\log n/\log Y$
+has a limit in $[0,\infty]$. At interior limits in
+$(0,1)$ the same proof works with $R_X$. In fact
+there are only a bounded number of primes larger
+than $n$ dividing $m$, each of which can change
+at most one entry, and \eqref{densitycut} applies.
+
+\paragraph{Lengths of exponent zero.}
+Now $X=n$. For primes up to $n$ use the Poisson
+limit of Section~\ref{commonlength} in units of
+$\log n$. The subset sums of the limiting list
+almost surely miss 1. Indeed the largest entry is
+uniform on $(0,1)$, independently of the remaining
+list rescaled by that entry, by the exponential
+spacing representation in Section~\ref{clocksection}.
+The subset sums of the rescaled tail have measure zero
+by the covering proof of Theorem~\ref{geometryQ}
+with parameter one in ensemble (ii). Adjoining 1
+as one more weight preserves nullity. Multiplication
+by the independent uniform variable thus gives the
+claim, by the same reciprocal argument as before.
+Consequently \eqref{divgap} holds with $Y$ replaced
+by $n$ for $d\mid R_X$. The normalized divisor count
+$D_m^*(n)/2^{\omega(R_X)}$ converges under the coupling
+to a strictly positive limit, by \eqref{partialD}.
+
+In Lemma~\ref{nearrel} use $n$ as scale throughout
+and require the denominators to divide $R_X$. The
+probability bound $1/(rp)$ is unchanged, and the
+Euler product for the stripped tuple is over primes
+at most $n$, hence costs only a power of $\log n$.
+The same applies to the complete-period moment
+separation. The small-prime estimate uses
+$\omega(R_X)\sim\log\log n$ in probability, by
+the first two moments. The number of primes of $m$
+in $(n^\delta,n]$ is bounded in probability since its
+expectation is $O_\delta(1)$. This gives the required
+tight bound on the number of large-divisor groups
+in \eqref{shortpart}. All the estimates from
+\eqref{wvariance} through the end of the proof of
+Theorem~\ref{allstarts} now apply on scale $n$.
+
+\paragraph{Lengths close to or above the modulus scale.}
+Suppose $\lim\log n/\log Y\ge1$. There are at most
+a bounded number of prime divisors above $n$ and
+it suffices again to work with $R=\rad(m)$. Put
+\[
+        b=(\log Y)^{1/3},\qquad v=\log(Y/n).
+\]
+We use the following refinement of Lemma~\ref{nearrel}.
+For $b\le w\le\log Y$, the factor $Y^{-\eta}$ can be
+replaced by $\exp(-\eta w)$, for any deterministic
+$w$ in that range. In the induction use the cutoff
+$\exp(\delta w)$, so that the exceptional cost for
+the small-prime product is $O(\delta/\eta)+o(1)$.
+The candidate-prime sum is now
+$O(\exp(-\eta w/2)+\exp(-\delta w))$, which still
+beats any power of $\log Y$. This proves the refinement.
+
+If $v\le b$, discard all $d\mid R$ with $d>Y e^{-2b}$
+from the full sawtooth sum. Their complementary
+divisors $R/d$ are at most $e^{2b}$, so their number
+is at most
+\[
+     2^{\omega(R_{\exp(2b)})}
+           =(\log Y)^{(\log 2)/3+o_{\Prob}(1)}
+           =o_{\Prob}(2^{\omega(m)/2}).
+\]
+The count estimate follows by the same first two
+moments. Thus $D_m^*(n)\sim 2^{\omega(m)}$ in
+probability and dropping these bounded summands
+costs $o_{\Prob}(s)$ uniformly. Use the complete
+sawtooth identity before dropping them, with exact
+slope $\pi_m$, full variance $(2^{\omega(m)}\pi_m-
+\pi_m^2)/12$ by the product calculation of
+\eqref{wvariance}, and value $-\pi_m/2$ at zero
+for $R>1$. The retained denominators are at most
+$n e^{-b}$. The refined separation with $w=b$
+and $\eta=1/2$ therefore saves a factor $e^{-b/2}$
+in short averages. The same complete-period and
+short-interval moment proof works for the retained
+set, whose variance differs by $o_{\Prob}(s^2)$
+from the full one.
+
+It remains that $v>b$ and $v=o(\log Y)$. Here
+$\log(Y/R)=O_{\Prob}(1)$ by the uniform choice of
+$m$ and the bounded expected repeated-factor
+logarithm in Section~\ref{commonlength}. For $d\mid R$
+near $n$, consider instead the divisor $R/d$ near
+$e^v$. All divisors of $R$ at most $e^{2v}$ use
+only primes at most $e^{2v}$. On this latter scale
+the preceding Poisson argument applies, with fixed
+target $1/2$ instead of 1 in logarithmic units.
+Hence with arbitrarily high limiting probability
+there are no $d\mid R$ in $[ne^{-2\gamma v},ne^{2\gamma v}]$
+for sufficiently small fixed $\gamma>0$. Also
+$D_m^*(n)/2^{\omega(m)}\to1$ in probability by the
+continuous divisor limit at 1.
+
+Use the small-prime product up to $e^{\delta v}$,
+which is at most $e^{\gamma v}$ at arbitrarily
+small probability cost. Every divisor above $n$
+contains \emph{all} primes of $R$ exceeding $e^{2v}$,
+because its complement is below $e^v$. Thus the
+number of possible groups above the gap is at most
+two to the power of the number of prime factors
+in $(e^{\delta v},e^{2v}]$, bounded in probability
+by the prime harmonic estimate for fixed $\delta$.
+This establishes \eqref{shortpart} here. Use the gap
+and refined separation with $w=v$ and $\eta=\gamma$
+in the variance and moment comparisons, replacing
+power savings in $Y$ by exponential savings in $v$.
+These still dominate the powers of $\log Y$. This
+exhausts the subsequences and proves the lemma.
+\end{proof}
+
+\subsection{The cost of choosing the start}
+
+\begin{proof}[Proof of Theorem~\ref{phasefit}]
+At start 1 a prime greater than $n$ deletes no
+entry of the record for $R_X$. Lemma~\ref{cuttemporal}
+and \eqref{densitycut} prove \eqref{origin}.
+
+Fix a starting residue modulo $R_X$. The possible
+full records are precisely those obtained by deleting
+at most $K$ ones from this shorter-modulus record.
+Indeed a prime above $n$ can strike at most one
+position, and any prescribed position or no position
+can be selected independently for each such prime by
+the Chinese remainder theorem.
+
+Use the norm of root mean square on $h=1,\ldots,n$
+and let $P$ denote orthogonal projection off the
+span of $1,h/n$. For the step $b_j(h)=\mathbf1_{\{h>j\}}$,
+$j=0,\ldots,n$, regression gives
+\begin{equation}\label{stepconstant}
+    \|P b_j\|^2=q-\frac{3q^2}{1-n^{-2}}
+                    \le\frac{1-n^{-2}}{12},\qquad
+                  q=\frac{j(n-j)}{n^2}.
+\end{equation}
+Indeed the covariance with $h/n$ is $q/2$ and
+the variance of $h/n$ is $(1-n^{-2})/12$ for
+$n\ge2$. Equality in the continuous maximum occurs
+at $q=1/6$.
+
+Write $r^0$ for the fitted residual vector from
+$R_X$. Uniformly over its starting residues,
+\[
+   \|r^0\|^2=s^2(1+o_{\Prob}(1)),\qquad
+   \max_j|\langle r^0,P b_j\rangle|=o_{\Prob}(s).
+\]
+For the latter use $\langle r^0,P b_j\rangle
+=\langle r^0,b_j\rangle$. The joint temporal limit
+of Lemma~\ref{cuttemporal} gives the assertion at
+each fixed fractional cutoff by truncation, since
+the limiting position is uniform and independent
+of a centered variable. Cauchy--Schwarz controls
+the change between adjacent cutoffs of a fine grid
+by the square root of the relative grid spacing
+times $\|r^0\|$. Consequently, for any set of
+$d$ deletions at positions $j+1$, indexed by $j\in I$,
+\begin{equation}\label{squaredcost}
+ \widehat s^2=\left\|r^0-\sum_{j\in I}P b_j\right\|^2
+       =s^2+\left\|\sum_{j\in I}P b_j\right\|^2
+                              +o_{\Prob}(s^2+d^2)
+\end{equation}
+uniformly in the choices, since $2sd\le s^2+d^2$.
+The middle term is at most $d^2/12$.
+
+For any $d\le K$ with $d/n\to0$ in probability
+one can attain $(1/12+o_{\Prob}(1))d^2$ in that
+term. Indeed take $\theta=(1-1/\sqrt3)/2$ and a
+window of radius $\epsilon n$ about $\theta n$,
+for fixed small $\epsilon>0$. Averaging over the
+starting residue modulo $R_X$ gives
+$(2\epsilon n+O(1))\pi_{R_X}$ ones in expectation.
+This exceeds $d$ with probability tending to one
+over $m$, since $\pi_{R_X}^{-1}$ is tight. Choose a
+residue attaining at least the average and delete
+$d$ ones there. Each projected step differs from
+$P b_{\lfloor\theta n\rfloor}$ by at most
+$\sqrt{\epsilon+2/n}$ in norm, by contraction.
+Now let $\epsilon$ decrease and use \eqref{stepconstant}.
+For $M=o(n)$ the first moment bound $\E K\le M+O(1)$
+gives $K=o_{\Prob}(n)$, so taking $d=K$ proves
+\eqref{stepexcess}.
+
+\paragraph{The transition window.}
+The normalized logarithmic scale satisfies
+\[
+             \frac{\log s-c L}{c\sqrt L}
+                      \ \Longrightarrow\ \mathcal N .
+\]
+Indeed $\log s=c\omega(R_X)+O_{\Prob}(1)$ by
+\eqref{partialD}, the positive limiting fraction
+of divisors and tightness of $\pi_m^{-1}$. When
+$n>Y$ the fraction is identically one. For the
+prime count use the truncated elementary moment
+argument of Corollary~\ref{normalpair}, which
+does not use its variance asymptotic. For $K$,
+counting multiples gives mean $M+O(1)$ and variance
+$O(1+M)$ by the second factorial moment bound.
+Thus $\log(1+K)=\log(1+M)+O_{\Prob}(1)$, including
+bounded $M$.
+
+It follows that for each fixed $A>0$,
+\[
+        \Prob_m(K/s>A)=\Phi_{\rm G}(z_Y)+o(1).
+\]
+For instance, take subsequences where $z_Y$ converges
+in the extended real line and use $s\to\infty$ in
+probability. There is asymptotically no mass in any
+fixed compact subinterval of $(0,\infty)$ for $K/s$.
+More explicitly, one can take a deterministic
+$A_Y\to\infty$ sufficiently slowly that
+$K/s\le1/A_Y$ or $K/s\ge A_Y$ outside an event of
+probability tending to zero, with the latter event
+of probability $\Phi_{\rm G}(z_Y)+o(1)$.
+
+On the first event the change to every cumulative
+count divided by $s$ is at most $1/A_Y$. By the
+bounded inverse of the design moment matrix for
+$(1,h/n)$, the normalized coefficient errors are
+$O(1/A_Y)$, and the residuals change by at most
+$1/A_Y$ in normalized root mean square. Thus
+$\Delta_{m,n}=o_{\Prob}(1)$ there by the lemma
+and \eqref{densitycut}. On the second event take
+$d=\min(K,\lfloor\sqrt n\rfloor)$. We have
+$s^2=O_{\Prob}((\log X)^2)$ by the prime count
+estimate. Hence $d/s$ tends to infinity on this
+event up to a set of vanishing probability, while
+$d/n\to0$. The construction in \eqref{squaredcost}
+forces the maximal variance ratio to exceed every
+fixed bound there. This proves both formulas.
+\end{proof}
+
+The file \texttt{StepBound.lean} verifies the cleared
+polynomial inequality and its equality condition
+in \eqref{stepconstant}. The program
+\texttt{temporal\_range.py} checks the projection
+formula on $20\,298$ steps and the description by
+deletions on five finite examples. Neither check
+covers the probabilistic limit arguments.
 
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
