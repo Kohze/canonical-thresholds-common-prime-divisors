@@ -98,11 +98,12 @@ half the terminal variance. At any fixed length
 exponent strictly between zero and one, the residual
 law holds uniformly over every start. At start one
 the centered counts themselves satisfy a temporal
-normal law. From one binary record
-of coprimality indicators, the whole divisor distribution
-is consistently estimable precisely at length exponent
-at least $1/2$. An arbitrarily slowly diverging number
-of sign comparisons suffices.
+normal law. From one binary record of length $n$
+with up to $E$ arbitrary errors, the full divisor
+distribution is consistently estimable at every start
+if and only if $\liminf\log(n/(E+1))/\log Y\ge1/2$.
+The number of retained bits can diverge arbitrarily
+slowly.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -5552,6 +5553,136 @@ and four lengths. It verifies the grouped contribution
 of large divisors at $1\,499\,112$ prefixes, the
 exact covariance in \eqref{wvariance} and the local
 product giving $\pi_m$.
+
+\section{Recovery with errors in the observed word}\label{corrupt}
+
+There is a second way to estimate the divisor
+distribution. It uses fitted variances, works at
+every start, and gives a sharp tradeoff between
+record length and adversarial errors. It uses
+Section~\ref{every} in place of the Gaussian sign
+comparison.
+
+For an integer $U$ write $w_m(U,n)$ for the word of
+$n$ coprimality indicators beginning at $U$. Let
+$d_H$ be Hamming distance. An encoder reads a word
+of length $n$ and transmits at most $k$ bits to a
+decoder. Both may use the design parameters $Y,n,k$
+and the error bound $E$, a nonnegative integer.
+Write $T(w)$ for the resulting estimate of $F_m$.
+
+\begin{theorem}\label{errorlaw}
+There is a deterministic procedure satisfying
+\begin{equation}\label{worstcase}
+ \max_{U\bmod m}\ 
+ \max_{w:\ d_H(w,w_m(U,n))\le E}
+               \|T(w)-F_m\|_\infty
+                        \longrightarrow0
+                 \quad\text{in probability over }m
+\end{equation}
+if and only if
+\begin{equation}\label{effective}
+       k\longrightarrow\infty,\qquad
+       \liminf_{Y\to\infty}
+          \frac{\log(n/(E+1))}{\log Y}\ge\frac12 .
+\end{equation}
+Necessity holds even at the fixed start $U=1$ and
+with independent randomization. Thus for
+$n=Y^{a+o(1)}$, $E+1=Y^{b+o(1)}$, the boundary is
+$a-b=1/2$, with equality on the sufficient side.
+\end{theorem}
+
+\begin{proof}
+We first estimate the normalized curve from a
+single clean block. Take
+\[
+ L=\min\{\lfloor\sqrt Y\rfloor,\lfloor n/(2E+1)\rfloor\},
+ \qquad J=\lfloor k/2\rfloor .
+\]
+Under \eqref{effective}, $L=Y^{1/2+o(1)}$ and $J\to\infty$.
+For missing or degenerate inputs one may use any
+fixed output. In a block of length $L$, fit the
+cumulative counts as in Section~\ref{temporal} for
+each prefix of length $l_j=\lfloor L^{j/J}\rfloor$,
+$j=1,\ldots,J$. Denote the residual mean squares
+by $v_j$, using zero at lengths below three.
+Put $q_J=1$ and $q_j=\min(1,v_j/v_J)$ for $j<J$,
+using zero if $v_J=0$.
+
+For any deterministic indices $j/J\to u\in(0,1)$
+we have on clean blocks
+\begin{equation}\label{fitratio}
+     \sup_{U\bmod m}|q_j-R_{m,1/2}(j/J)|
+                 \longrightarrow0\quad\text{in probability}.
+\end{equation}
+Indeed, Theorem~\ref{allstarts} applies at both
+exponents $u/2$ and $1/2$. The fitted variance ratio
+therefore estimates the ratio of squarefree divisor
+counts. Under the coupling of Section~\ref{clocksection},
+these counts divided by $2^{\omega(m)}$ converge to
+$F_Q(u/2)$ and $1/2$ respectively, exactly as for
+the all-divisor counts. Clipping preserves the conclusion.
+
+In particular the average over $j$ of the suprema
+in \eqref{fitratio} tends to zero in probability,
+by integrating the bounded errors over cells of
+width $1/J$ and taking expectations. Thus the
+primitive bound \eqref{primitive} holds simultaneously
+at all starts with $q_j$ in place of $B_j$ and
+$R_{m,1/2}(j/J)$ as target. This step avoids a union
+bound depending on the number of grid points.
+Use the same pooling as in Section~\ref{recover},
+here with range $[0,1]$ and identity link. The
+endpoint and monotonicity argument gives uniform
+consistency for the normalized curve, simultaneously
+for every clean block. Round its values times $J$
+to the nearest integer, obtaining a nondecreasing
+list in $\{0,\ldots,J\}$ with last entry $J$.
+
+\paragraph{Error correction and bit count.}
+Take the first $2E+1$ disjoint consecutive blocks
+of length $L$. At most $E$ contain an error. Take
+the coordinatewise median of the integer lists.
+At each coordinate this median is between the
+extreme clean values, and the resulting list
+$z_1,\ldots,z_J$ is still nondecreasing with $z_J=J$.
+Starting with $z_0=0$, write $z_j-z_{j-1}$ ones
+followed by one zero for each $j$. This uses exactly
+$2J\le k$ bits. The decoder counts the ones before
+the $j$th zero to recover $z_j$. Interpolate the
+points $(j/(2J),z_j/(2J))$ for $0\le j\le J$
+and reflect about $(1/2,1/2)$. Uniform continuity
+of the limiting curve and the reflection argument
+of Theorem~\ref{sharpbits} prove \eqref{worstcase}.
+
+\paragraph{Converse.}
+The bounded-message obstruction from
+Theorem~\ref{sharpbits} still applies. If the second
+condition fails, choose a subsequence and $0<b<1/2$
+such that $n/(E+1)\le Y^b$. Use the same two
+families \eqref{invisible} at start $1$. For each
+of their members the word differs from $w_r(1,n)$
+in at most
+\[
+             \sum_{\substack{p'\mid m/r\\p'\ {\rm prime}}}
+                              \lfloor n/p'\rfloor
+          \le 2nY^{-c_1}
+          \le 2(E+1)Y^{b-c_1}<E+1
+\]
+positions for large $Y$. Thus the adversary can
+present exactly the same word for both families,
+even when $E=0$. The separated values and positive
+total weight proved there rule out consistency.
+\end{proof}
+
+The implementation \texttt{robust\_clock.py} computes
+the regression sums and the power grid by integer
+arithmetic. It compares fitted variances to direct
+regression on $2\,046$ binary words, checks $8\,788$
+round trips through the path code and tests $13\,905$
+single flips. The error budget is for entries of
+the input word. The binary path code itself is
+assumed to arrive intact.
 
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
