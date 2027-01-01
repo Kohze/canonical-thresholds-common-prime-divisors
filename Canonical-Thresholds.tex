@@ -1,0 +1,3346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Canonical thresholds and the distribution of common prime divisors}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\Sg}{\mathscr S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\la}{\lambda}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vp}{v_p}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\UU}{\mathsf U}
+\title{\vspace{-32pt}Canonical thresholds and the distribution\\of common prime divisors\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{1 January 2027\vspace{-7pt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $g$ be the gcd of the values of several fixed integer
+polynomials at a uniform point in a cube of side $X$.
+Record $g$ and the point modulo $g$. If the common zero
+set has codimension at least two and its defining ideal
+has canonical threshold $\gamma<1$, we obtain a total
+variation asymptotic $C X^{-\gamma}(\log X)^{b-1}$ for
+comparison with independent local points. The constant
+is strictly positive and $b$ counts the critical divisors
+over the ground field on a log resolution. The relevant
+numerator is the discrepancy, one less than the log
+discrepancy. We treat several gcds at once, allowing
+the revealed modulus to be their least common multiple,
+their product, or the result of a subadditive rule on
+their prime orders. The leading constant comes from
+counting the lifts of a residue that realize the prescribed
+local orders. For smooth sampling the equivalent extends
+to every $\gamma>0$ if the rule records at least one
+additional digit at each prime dividing a gcd. For cubes
+when $\gamma>1$ we give an expansion of the entire
+law through all integer orders below $\gamma$ with
+coefficients that are uniform limits of periodic functions.
+With the extra digit the remainder in variation has
+an exact equivalent. It gains one power of $\log X$
+at precisely the integral thresholds. At $\gamma=1$
+in codimension at least three we prove the logarithmic
+law $C X^{-1}(\log X)^b$ even for the gcd itself.
+Every positive integer $b$ occurs in three variables.
+After normalizing by the model mass, the coefficient
+attains its sharp lower bound exactly when every
+local set of allowed lifts has uniform coordinate
+projections. In each dimension at least three,
+squared gcds of three affine linear forms alone give
+a dense set of values from this bound to infinity.
+A normal limit for reduced residues with a random
+modulus gives growth of order $(\log Y)^{\sqrt2-1}$
+for a family indexed by the primorial up to $Y$.
+We also obtain a Gaussian limit for the counting error
+of reduced residues for almost all integer moduli.
+\end{abstract}
+
+\section{The gcd and an observable residue}
+
+Take $x$ uniform on $\{1,\ldots,X\}^n$ for a positive
+integer $X$. For each of $s_0$ lists of fixed integer
+polynomials put
+\[
+        \mathsf g_r(x)=\gcd_i G_{r,i}(x)\ge0
+                       \quad(1\le r\le s_0).
+\]
+Assume the joint integer content of \emph{each list}
+is one. Let $\mathfrak a_r$ be the ideal generated
+by list $r$ on $\mathbb A^n_\Q$. Each ideal is nonzero
+and proper and its zero set has codimension at least
+two. In particular $n\ge2$.
+
+Let $w:\Z_{\ge0}^{s_0}\to\Z_{\ge0}$ be fixed with
+\begin{equation}\label{precision}
+ w(0)=0,\qquad w(v)\ge\max_r v_r,\qquad
+                  w(v+v')\le w(v)+w(v').
+\end{equation}
+At $p$ write $v_p(p)=1$, $v_p(0)=\infty$ and
+\[
+        J_{p,r}(u)=\min_i v_p(G_{r,i}(u)),\qquad
+        V_p(u)=w((J_{p,r}(u))_{r=1}^{s_0}).
+\]
+Set $V_p=\infty$ if any $J_{p,r}$ is infinite.
+Unless some $\mathsf g_r(x)=0$, define the reported modulus
+$Q(x)=\prod_p p^{V_p(x)}$. Our observation is
+\begin{equation}\label{record}
+               (Q(x),\,x\bmod Q(x)).
+\end{equation}
+It specifies all the gcds. Indeed at $p^j\Vert Q(x)$
+the truncated orders $\min(j,J_{p,r})$ are determined
+by the residue and equal the true orders by
+\eqref{precision}. If some gcd vanishes set $Q(x)=0$
+and report a separate symbol. Note that $Q(x)$ when
+positive has size $X^{O(1)}$, by subadditivity applied
+to the unit vectors.
+
+In the model take independent Haar points $U_p\in\Z_p^n$,
+form $D=\prod_p p^{V_p(U_p)}$ and combine the residues
+of $U_p$ modulo $p^{V_p(U_p)}$ by the Chinese remainder
+theorem. The product is finite almost surely. Denote by
+$\Delta_X$ the total variation distance between the two
+laws, with convention $\TV(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|$.
+
+Take a simultaneous log resolution $f:Y\to\mathbb A^n_\Q$,
+an isomorphism outside the union of the zero sets,
+with strict normal crossings support. Write
+\[
+ \mathfrak a_r\mathcal O_Y
+       =\mathcal O_Y(-\textstyle\sum_i N_{ri} E_i),
+ \qquad K_{Y/\mathbb A^n}=\sum_i(\nu_i-1)E_i.
+\]
+Use the prime divisors over $\Q$ with
+$N_i=(N_{ri})_{r=1}^{s_0}\ne0$, without splitting them
+over $\overline{\Q}$. They are exceptional, so
+$\nu_i\ge2$. Put
+\begin{equation}\label{exponent}
+       w_i=w(N_i),\qquad
+       \gamma=\min_i\frac{\nu_i-1}{w_i},\qquad
+       b=\#\{i:\nu_i-1=\gamma w_i\}.
+\end{equation}
+
+\begin{theorem}\label{main}
+If $\gamma<1$, there is a constant $C$ strictly between
+zero and infinity such that
+\begin{equation}\label{equiv}
+        \Delta_X\sim C X^{-\gamma}(\log X)^{b-1}.
+\end{equation}
+For every $\gamma>0$ one has
+\begin{equation}\label{power}
+        \Delta_X=X^{-\min(1,\gamma)+o(1)} .
+\end{equation}
+\end{theorem}
+
+For a single list and $w(j)=j$ the modulus is the gcd
+itself and $\gamma$ is the canonical threshold of
+$\mathfrak a_1$ on the smooth ambient space. Indeed
+the relative canonical coefficients after subtracting
+$t$ times the divisor of the pullback ideal are
+nonnegative precisely for $t\le\min_i(\nu_i-1)/N_{1i}$.
+Further smooth birational models preserve effectivity
+by the relative canonical divisor formula. The choice
+$w(j)=aj+h\mathbf1_{\{j>0\}}$ for integers $a\ge1,h\ge0$
+gives $Q=\mathsf g_1^a\rad(\mathsf g_1)^h$. Multiplying all precisions
+by a large fixed integer always reaches the regime of
+\eqref{equiv}. We will see from the distribution of $D$
+that both parameters in \eqref{exponent} are independent
+of the chosen resolution.
+
+\subsection{The sources of the two exponents}
+
+Local divisibility laws for polynomial gcds and the removal
+of large primes occur in the local-to-global principle of
+Poonen and Stoll \cite{pst} and the work of Kabluchko and
+Marynych \cite{km}. For the gcd orders alone, the quantitative
+common-prime comparison of \cite{prime,height} has error
+$O_\epsilon(X^{-1+\epsilon})$ in the setting considered
+here. Recording the residue can make the distance
+polynomially larger. A model atom specifying a residue
+modulo $q$ has mass at most $q^{-n}$. A positive sample
+atom has mass at least $X^{-n}$. Consequently model
+moduli well above $X$ give a direct lower bound. Near
+$X$, two records with the same modulus can have different
+numbers of admissible lifts and their contributions
+must be compared separately.
+
+For the model we use the change of variables for a
+principalized ideal as in Veys and Zúñiga-Galindo
+\cite{veys}. A single prime naturally brings in the
+ratios $\nu_i/N_i$ from local integrability. When summing
+over primes one pays one unit in the numerator. The
+Euler product calculation belongs to the framework
+of global products of $p$-adic integrals developed, in
+particular, by du Sautoy and Grunewald \cite{dsg}.
+The new comparison needed here is between that model
+product and the variation distance on the actual
+residue records. In particular a tail estimate alone
+does not determine the constant.
+
+Section~\ref{local} identifies the critical local terms.
+Section~\ref{distribution} gives a scaling limit for the
+model modulus in fixed congruence classes. The proof
+retains these classes because the positions of the lifts
+can depend on the modulus at primes not dividing it.
+Section~\ref{ordinarysection} treats the unmarked modulus.
+Sections~\ref{smoothness}--\ref{middle} compare the two
+experiments below and at the critical scale. The formula
+for $C$ and the proof of the theorem are in
+Section~\ref{leading}. Section~\ref{numeric} gives a
+finite computation for the example below. In
+Section~\ref{smoothcase} we remove the exponent-one
+barrier by smoothing the sample and observing one
+extra digit at each prime of the modulus.
+Section~\ref{cubeexp} returns to sharp cubes. For
+$\gamma>1$ the first-order error has a nonconstant
+limiting distribution as the side length varies.
+Section~\ref{transition} identifies the exact size of
+the remainder under the extra digit assumption,
+including the transition at $\gamma=1$.
+Section~\ref{ordinarycritical} removes that assumption
+at the first transition in codimension at least three.
+Section~\ref{optimal} gives an extremal theorem for
+the resulting coefficient. Section~\ref{range} determines
+the closure of its normalized range. A conditional
+central limit theorem for reduced residues with a
+random modulus gives a growth law for the coefficient
+in Section~\ref{growth}.
+
+\subsection{Two points and one logarithm}\label{points}
+
+Fix $m\ge2$ and let $x,y$ be independent uniform
+integers up to $X$. Put
+\[
+           d_D=\gcd(x^2-D,y)^m,\qquad D=1\ \text{or}\ 2 .
+\]
+Compare $(d_D,(x,y)\bmod d_D)$ with its local model.
+Write $\Delta_X[D]$ for this distance. Then
+\begin{equation}\label{quadratic}
+       \Delta_X[1]\sim C_1 X^{-1/m}\log X,\qquad
+       \Delta_X[2]\sim C_2 X^{-1/m},
+       \qquad C_1,C_2>0 .
+\end{equation}
+Indeed, use the ideal $(x^2-D,y)^m$ with its ordinary
+product generators. The gcd of the values is $d_D$.
+Blow up the smooth zero-dimensional scheme
+$x^2=D,\ y=0$. Each exceptional prime has $N_i=m$
+and $\nu_i=2$. For $D=1$ the scheme has two rational
+points and the exceptional locus has two prime divisors
+over $\Q$. For $D=2$ it is one closed point of degree
+two and there is one prime divisor over $\Q$. The
+two configurations become isomorphic over
+$\overline{\Q}$, even by scaling one coordinate.
+Their exponents of $\log X$ differ.
+
+For a second example take the ideal
+$(x_1,\ldots,x_s)^m$ in $n\ge s\ge2$ variables. Blowing
+up the coordinate subspace gives
+$\gamma=(s-1)/(am+h)$ and $b=1$. The modulus here
+is $g^{am}\rad(g)^h$ with $g=\gcd(x_1,\ldots,x_s)$.
+This example already separates the numerator $s-1$
+from the log discrepancy $s$.
+
+\subsection{Which divisors do two ideals share?}
+
+For integers $a_r\ge1$ take $w(v)=\max_r a_r v_r$,
+so the modulus is the least common multiple of the
+powers $\mathsf g_r^{a_r}$. The theorem gives
+\[
+       \gamma=\min_r\frac{\operatorname{ct}(\mathfrak a_r)}{a_r}.
+\]
+The critical divisors form the union of the minimizing
+sets for the lists attaining this minimum, counted
+without repetition on a simultaneous resolution.
+Thus equal exponents in separate experiments need
+not give a logarithm in the joint experiment.
+
+For instance, take two lists in four variables, with
+ideals $(x_1,x_2)^m$ and $(x_3,x_4)^m$, $m\ge2$.
+The product of the two plane blowups is a simultaneous
+resolution. Each separate experiment has exponent
+$1/m$ and one critical divisor. Observing the point
+modulo the least common multiple gives two critical
+divisors and a factor $\log X$. If both lists instead
+give $(x_1,x_2)^m$, the count is one. The choice
+$w(v)=\sum_r a_r v_r$ gives the canonical threshold
+of $\prod_r\mathfrak a_r^{a_r}$ and observes the
+product of the powers. Other admissible choices include
+the ceiling of any norm on the order vector dominating
+the maximum norm.
+
+\section{The local probabilities}\label{local}
+
+Write $u_{p,j}=\Prob(V_p(U_p)=j)$ and
+$g_p=1-u_{p,0}$. These probabilities use ordinary
+Haar measure giving $\Z_p^n$ volume one. At a fixed prime,
+the common zero set has measure zero, for example by
+induction on variables. We will use the weights
+\[
+ B_{p,j}=p^{\gamma j} u_{p,j}\quad(j\ge1).
+\]
+Call an index $i$ critical if it attains the minimum in
+\eqref{exponent}. For each $i$, let $K_i$ be the field of
+definition of one geometric component of $E_i$, namely
+the fixed field of its stabilizer in the absolute Galois
+group. The components form a single orbit. Write $c_i(p)$
+for the number of degree-one prime ideals of $K_i$ over
+$p$. All implied constants in this paper may depend on
+the fixed polynomials, resolution and digit parameters.
+
+\begin{lemma}\label{locale}
+One has $g_p\ll p^{-2}$. For some $\delta>0$,
+outside a fixed finite set of primes,
+\begin{equation}\label{localeq}
+ \sum_{j\ge1}
+   \left|B_{p,j}-
+      \frac1p\sum_{\substack{i\ \mathrm{critical}\\w_i=j}}
+                        c_i(p)\right|
+     \ll p^{-1-\delta}.
+\end{equation}
+For each of the remaining primes $\sum_{j\ge1}B_{p,j}$
+is finite. The same conclusions about integrability
+hold for moments with parameter $s<\gamma$, and in that
+case $\E D^s<\infty$ for $0<s<\gamma$.
+\end{lemma}
+
+\begin{proof}
+Use principalization over $\Q$ as in
+\cite[Theorem~1.0.1]{wlod} on the product of the
+ideals. This principalizes every factor. Locally if
+$IJ=(a)$ with $a\ne0$, then $a^{-1}J$ is a fractional
+inverse to $I$, so $I$ is invertible. The supports of
+the factors are all contained in the resulting normal
+crossings divisor. We give the local calculation
+to specify the normalization in the change of variables
+for ideals \cite{veys}. Spread the resolution, its
+proper map, the strict normal crossings divisors and the
+divisor identities out over the integers away from
+finitely many primes. This is possible by finite
+presentation, using the finitely many local charts
+expressing smoothness, the normal crossings and the
+unit factors of the ideals. We exclude ramified primes
+of the splitting fields and the primes of bad reduction
+of the geometric components and their intersections.
+For a nonempty index set $I$ put
+$E_I^\circ=(\bigcap_{i\in I} E_i)\setminus
+\bigcup_{i\notin I}E_i$.
+
+At such a good prime the contribution to $u_{p,j}$
+from points reducing to $E_I^\circ$ with contact orders
+$k_i\ge1$, $i\in I$, is zero unless $j=w(\sum_{i\in I}N_i k_i)$,
+and in that case is
+\begin{equation}\label{denef}
+     \frac{\#E_I^\circ(\mathbb F_p)}{p^{n-|I|}}\,
+        (1-p^{-1})^{|I|}\,p^{-\sum_{i\in I}\nu_i k_i}.
+\end{equation}
+Indeed, properness lifts the integral points off the
+measure-zero boundary. In local smooth coordinates
+at a reduction point, the $n-|I|$ free coordinates
+have fixed reduction. Each normal parameter has
+measure $(1-p^{-1})p^{-k_i}$ at order $k_i$ and the
+Jacobian contributes $p^{-(\nu_i-1)k_i}$. Each ideal is
+a monomial times the unit ideal there, so its order
+is the stated linear combination before application
+of $w$. This also proves the formula when
+some of the generator orders are larger than the minimum.
+
+The point-count ratios in \eqref{denef} are $O(1)$ and
+for $I=\{i\}$ they are $c_i(p)+O(p^{-1/2})$ by Lang--Weil
+\cite{langweil}. To explain the leading term, the smooth
+geometric components of $E_i$ are disjoint. Away from the
+excluded primes they remain geometrically irreducible
+with the same Frobenius permutation as on the geometric
+components in characteristic zero. The fixed components
+correspond to degree-one primes of $K_i$. Removing the
+other divisors costs only lower-dimensional points.
+All these estimates have uniform constants since the
+varieties are fixed.
+
+The inequality $\nu_i\ge2$ in \eqref{denef} gives
+$g_p\ll p^{-2}$. After multiplication by $p^{\gamma j}$
+the exponent of $p$ in the denominator is
+\begin{equation}\label{gap}
+   \sum_{i\in I}\nu_i k_i-\gamma w\left(\sum_{i\in I}N_i k_i\right)
+      \ \ge\ \sum_{i\in I}(\nu_i-\gamma w_i)k_i
+      \ \ge\ \sum_{i\in I}k_i .
+\end{equation}
+Only a single contact of order one at a critical divisor
+can give exponent one. All other terms have a positive
+gap by finiteness of the index set and geometric summation
+over the $k_i$. This proves \eqref{localeq}.
+
+At an excluded prime the inverse image of $\Z_p^n$ in
+$Y(\Q_p)$ is compact by properness. Cover it by finitely
+many analytic coordinate neighborhoods where the same
+monomial identities hold up to factors bounded
+above and below in absolute value, with the maximum
+norm for the generator tuple after removing the monomial.
+Such coordinates exist at rational points since the
+resolution has strict normal crossings over $\Q$.
+Shrink to product balls on which the norms of the
+unit tuples are constant. On each, measure the orders
+of the vanishing parameters from the ball radii. Then
+the vector of ideal orders equals a fixed nonnegative
+vector plus a sum of the $N_i$ with nonnegative integer
+coefficients. The fixed vector is nonnegative by taking
+all parameters at their initial orders, since the map
+lands in $\Z_p^n$. Subadditivity bounds the weight and
+local integration converges since $\nu_i-\gamma w_i\ge1$. This gives the
+fixed-prime assertion. Finally $\sum_p g_p<\infty$ gives
+almost sure finiteness of $D$. Replacing $\gamma$ by
+a smaller positive $s$ gains at least
+$p^{-(\gamma-s)}$ on every term with $j\ge1$.
+Independence proves the moment assertion.
+\end{proof}
+
+\section{How often the modulus is near the sample size}\label{distribution}
+
+Let $\mu_d=\Prob(D=d)$. All sums indexed by $d$ below
+are over positive integers. Define
+\[
+ L(X)=X^{-\gamma}(\log X)^{b-1},\qquad
+ \sigma=\sum_d d^\gamma\mu_d [d].
+\]
+We use $[m]$ for unit mass at $m$ and convolution with
+respect to multiplication.
+
+\begin{proposition}\label{mass}
+There is a finite positive measure $\Lambda$ on
+$\widehat\Z=\varprojlim_M\Z/M\Z$, of strictly positive
+total mass, such that for every continuous $f$ of
+compact support in $(0,\infty)$ and every residue class
+$A$ modulo a fixed positive integer,
+\begin{equation}\label{scaling}
+  \frac1{L(X)}
+      \sum_{d\in A}\mu_d f(d/X)
+  \ \longrightarrow\
+       \Lambda(A)\int_0^\infty f(t)t^{-\gamma}\frac{\dd t}{t}.
+\end{equation}
+The same holds for bounded piecewise continuous $f$
+with finitely many discontinuities and compact support
+there. There is also a uniform bound
+\begin{equation}\label{dyad}
+ \sum_{T\le d<2T}\mu_d
+              \ll T^{-\gamma}(\log(2T))^{b-1}
+                           \qquad(T\ge1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each critical $i$ define a positive measure
+\[
+   Z_i=\sum_{\mathfrak b\subseteq\mathcal O_{K_i}}
+           \frac{[(\mathrm N\mathfrak b)^{w_i}]}
+                {\mathrm N\mathfrak b},
+\]
+over nonzero integral ideals. Its Euler factor $Z_{i,p}$
+is the convolution product over prime ideals above $p$
+of geometric series with ratio
+$p^{-f}[p^{f w_i}]$, where $f$ is the residue degree.
+Set
+\[
+  \sigma_p=u_{p,0}[1]+\sum_{j\ge1} B_{p,j}[p^{j}],
+  \qquad
+  R_p=\sigma_p * \mathop{*}_{i\ \mathrm{critical}} Z_{i,p}^{-1}.
+\]
+The inverse factors here are just products of
+$[1]-p^{-f}[p^{f w_i}]$. By Lemma~\ref{locale}, in total
+variation norm $\norm{R_p-[1]}\ll p^{-1-\delta'}$ outside
+finitely many primes for some $\delta'>0$. The terms
+of norm of order $1/p$ cancel coefficient by coefficient.
+Thus $R=\mathop{*}_p R_p$ is a finite signed measure,
+with absolutely convergent product in norm, and
+\begin{equation}\label{factor}
+             \sigma=R*\mathop{*}_{i\ \mathrm{critical}}Z_i .
+\end{equation}
+This equality follows on each bounded set from the
+Euler factors, including the blank probabilities at
+primes not dividing the integer in question. The
+total mass of $R$ is strictly positive, since all its
+local masses are positive and their deviations from one
+are absolutely summable.
+
+We detail the elementary counting consequence of
+\eqref{factor}, including the congruence restrictions.
+For a fixed number field $K$, the number of ideals
+of norm at most $y$ in any fixed residue class of
+their norms modulo $M$ is $c y+o(y)$, $c\ge0$. For
+ideals prime to $M$ this follows from counting in
+narrow ray classes modulo $M\mathcal O_K$
+\cite[Theorem~1]{ray}. The norm residue is constant
+on each such class, since a totally positive ray
+generator congruent to one at the modulus has norm
+congruent to one modulo $M$. For general ideals first
+fix the factor above primes dividing $M$ and then sum.
+The total count is $O_K(y)$ by ordinary ideal counting
+(the same result with trivial finite modulus). The
+reciprocals of the norms supported over $M$ have finite
+sum, justifying passage to the limit. Without a residue
+restriction the constant is the positive ideal-counting
+constant $\kappa_K$.
+
+By partial summation, for any of the restricted $Z_i$,
+\begin{equation}\label{oneideal}
+   \int f(u/T)\,\dd Z_i(u)
+       \longrightarrow c_i'\int f(t)\frac{\dd t}{t},
+\end{equation}
+where $c_i'$ is the corresponding norm-counting constant
+divided by $w_i$, summing over the residue classes whose
+$w_i$-th powers meet the restriction. The mass in any
+dyadic interval is bounded, and the mass up to $T$ is
+$c_i'\log T+o(\log T)$.
+
+For the convolution of $b$ such restricted measures
+the dyadic bound becomes $O((\log(2T))^{b-1})$. This
+follows by counting the dyadic indices of the first
+$b-1$ factors, leaving a bounded number of intervals
+for the last one. The limit in \eqref{oneideal} after
+division by $(\log T)^{b-1}$ becomes
+\[
+         \frac{\prod_i c_i'}{(b-1)!}
+                       \int f(t)\frac{\dd t}{t}.
+\]
+Indeed, the product of the first $b-1$ measures has
+mass up to $T$ asymptotic after normalization by
+$(\log T)^{b-1}$ to $\prod_{i<b} c_i'/(b-1)!$.
+To see this, on $[0,1]$ use the variables
+$\log u_i/\log T$ and divide each measure by $\log T$.
+Their limits are $c_i'$ times Lebesgue measure and the
+sum of the variables must be at most one. For the last
+factor apply \eqref{oneideal} uniformly once $T$ divided
+by the preceding product exceeds a large fixed constant.
+The remaining fixed-width interval in the log of the
+preceding product costs $O((\log(2T))^{b-2})$ for $b\ge2$.
+The case $b=1$ was \eqref{oneideal} itself.
+
+For a prescribed final residue modulo $M$ first fix the
+atom of $R$ and then sum over the finitely many tuples
+of factor residues giving that residue. Dominated
+convergence in $R$ follows from the dyadic bound, uniformly
+in its atom since the atom is at least one. The limits
+define nonnegative, consistent masses on residue classes
+by positivity of $\sigma$. They give the finite measure
+$\Lambda$ on the inverse limit, with
+\begin{equation}\label{lambda}
+    \Lambda(\widehat\Z)=
+       \frac{R(\N)}{(b-1)!}
+       \prod_{i\ \mathrm{critical}}\frac{\kappa_{K_i}}{w_i}.
+\end{equation}
+Test the resulting limit for $\sigma$ against
+$t^{-\gamma}f(t)$ to obtain \eqref{scaling}.
+The same dyadic bound gives \eqref{dyad}. Approximation
+by continuous functions is valid since the real limiting
+measure has no atoms.
+\end{proof}
+
+In particular the law of $D$ fixes $\gamma$ and $b$
+by \eqref{scaling} on $[1,2]$, proving the invariance
+assertion after Theorem~\ref{main}. We use two consequences
+of the proof. If a positive multiplicative product of
+local measures has the same critical terms as $\sigma_p$
+up to summable errors in norm and finite local masses at
+the excluded primes, its mass on $[T,2T)$ is
+$O((\log(2T))^{b-1})$. The constant is uniform if one
+local factor is removed, by the same norm bound on the
+remaining product after multiplication by the inverse
+factors. For a removed factor the replacement is $[1]$,
+whose convolution with the corresponding inverse factors
+has uniformly bounded norm.
+
+\section{Comparison without the residue}\label{ordinarysection}
+
+We will use
+\begin{equation}\label{unmarked}
+       \TV(\mathcal L(Q(x)),\mathcal L(D))
+                       \ll_\epsilon X^{-1+\epsilon}.
+\end{equation}
+This is the common-divisor estimate of \cite{height},
+extending the primitive-polynomial result of
+\cite[Theorem~15, part 1]{prime}. We include a proof
+for fixed polynomials on cubes to make the input to the
+asymptotic explicit. No squarefree-values hypothesis is
+involved.
+
+For $p>X$ the model tail is $O(1/X)$ by Lemma~\ref{locale}.
+For the sample work with one list at a time. Choose a primitive integer direction at
+which the top homogeneous part of one nonconstant
+generator is nonzero, and extend it to a unimodular basis.
+In the resulting coordinates $(t,z)$ that polynomial has
+constant nonzero leading coefficient in $t$. Elimination
+gives an integral polynomial combination of the
+generators equal to a nonzero polynomial $R(z)$, since
+the univariate gcd over $\Q(z)$ is one. All coordinates
+are $O(X)$ and each fibre in $t$ is an interval.
+The fibres with $R=0$ contain $O(X^{n-1})$ points by
+the elementary polynomial zero bound on a grid.
+Otherwise $R(z)$ has boundedly many prime factors above
+$X$. For each of these, for large $X$, the univariate
+root bound gives $O(1)$ possible integers in the fibre.
+This proves the sample tail bound.
+
+Here is the one-coordinate comparison for a set of
+$O(\log X)$ primes, valid for any list of univariate
+polynomials over $\Q_p$ of bounded total degree at each
+prime. Ignore constants, including the zero polynomial.
+Refine the orders to all distances $v_p(t-\xi)$ to the
+integral roots over $\overline{\Q}_p$. The other roots
+give constant contributions. At depth $j$ cap the
+distances at $j$, writing $\mu_{p,j}$ for the point
+mass on the capped label, and $\mu_p$ for the exact
+one. Both $\mu_{p,j}-\mu_{p,j-1}$ and
+$\mu_p-\mu_{p,j-1}$ are supported on $O(1)$ residue
+classes modulo $p^j$, $j\ge1$, and have norm at most
+two. Indeed two integral arguments with distance order
+$>j-1$ to the same root must be congruent modulo $p^j$.
+The first difference is constant on each of these
+classes. The norm on signed discrete measures here is
+the sum of absolute masses.
+
+Expand the tensor in increasing order of primes.
+At a prefix of modulus $r\le X$ use the telescoping
+expansion at $p$ from the constant mass $\mu_{p,0}$
+up to $j=\max\{i:rp^i\le X\}$. Leave the remainder
+$\mu_p-\mu_{p,j}$ tensored with the remaining exact
+labels. Thus a retained modulus $r$ costs at most
+$C_0^{\omega(r)}/X$ in norm by counting classes, for
+a fixed $C_0$ and $\omega$ the number of distinct primes.
+A remainder from $r$ at $p$ costs at most
+$O(C_0^{\omega(r)+1}/X)$ under both laws by counting
+classes modulo $rp^{j+1}>X$. Each prefix and next prime
+appear at most once. For $0<\delta<1$, summing over
+the prime set $P$ gives a bound
+\[
+  \ll (1+|P|) X^{-1+\delta}
+       \prod_{p\in P}\left(1+\frac{C_0}{p^\delta-1}\right)
+   \ll X^{-1+\delta+o(1)} ,
+\]
+using $\sum_{p\in P}p^{-\delta}\ll_\delta(1+|P|)^{1-\delta}$.
+This finite expansion includes arguments at exact roots.
+
+Finally replace the original coordinates one at a time
+by independent Haar coordinates at $p\le X$. At a step,
+for each list eliminate the current variable from its
+generators as above to obtain a nonzero polynomial
+$R(z,w)$ in the still integral coordinates $z$ and the
+previously replaced ones $w$. A fixed nonzero coefficient
+$R_0(z)$ in its $w$-expansion vanishes with probability
+$O(1/X)$. Otherwise it has $O(\log X)$ prime factors.
+For the remaining primes a necessary condition for
+a hit is $R(z,w_p)=0\bmod p$. Conditional on $z$ these
+events are independent, with probabilities $O(1/p)$
+by the grid bound. Their number $N$ satisfies
+$\E(2^N\mid z)\le(\log(2X))^{O(1)}$, so except with
+probability $O(1/X)$ there are $O(\log X)$ candidates.
+Fix also all the $w_p$ and apply the one-coordinate
+comparison to those primes and the divisors of $R_0(z)$.
+Use the union of the candidate sets for the finitely
+many lists. All other orders $V_p$ are zero at this step. Averaging
+and summing over coordinates proves \eqref{unmarked}.
+
+\section{Which local restrictions cost an extra digit?}\label{smoothness}
+
+For each $d$ with $\mu_d>0$ put
+$S=S(d)=\{p:p\mid d\}$ and
+$\rho_S=\prod_{p\notin S}(1-g_p)$. We have
+\begin{equation}\label{mud}
+        \mu_d=\rho_S\prod_{p^j\Vert d}u_{p,j},\qquad
+        \rho_S\ge\rho_*:=\prod_{p:g_p<1}(1-g_p)>0.
+\end{equation}
+All model records of zero mass can be omitted from
+the calculation of the overlap. In particular, if some
+$g_p=1$ all retained $d$ contain that prime.
+
+Call a point regular for list $r$ if that list vanishes
+modulo $p$ and \emph{some} first partial derivative of a
+generator in it is nonzero there modulo $p$. No full-rank
+hypothesis is intended. Put
+\[
+  R_{p,j}=\sum_r\Prob(J_{p,r}\ge j,\
+                         U_p\text{ regular for list }r),\qquad
+  A_{p,j}=\Prob(V_p\ge j),
+\]
+where the arguments are model points. Successive lifting
+at a unit derivative gives
+\begin{equation}\label{regbound}
+      R_{p,j}\le s_0 g_p p^{1-j}\ll p^{-j-1}.
+\end{equation}
+
+Given a residue modulo $p^j$, set $z_r=\min(j,J_{p,r})$.
+For $V_p=j$ it is necessary that $w(z)=j$ and that
+no list with $z_r=j$ reach order $j+1$. Together these
+conditions suffice, without monotonicity of $w$.
+For each such list whose gradients all vanish modulo
+$p$, order at least $j+1$ is fixed by the given residue
+by Taylor expansion. For each regular one it is a
+possibly inconsistent affine system in the next digits,
+of rank at least one if consistent. Call the residue
+sensitive if some regular list has $z_r=j$. The total
+probability of sensitive residues is at most $R_{p,j}$.
+Off them a single residue determines whether $V_p=j$.
+
+When $\gamma<1$ we have
+\begin{equation}\label{regsummable}
+       \sum_p\sum_{j\ge1}p^{\gamma j} R_{p,j}<\infty .
+\end{equation}
+For all $\gamma>0$,
+\begin{equation}\label{deepsummable}
+       \sum_p\sum_{j\ge1} p^{\gamma j} A_{p,j+1}<\infty.
+\end{equation}
+Indeed, for each order $l>j$ the relative factor is
+$p^{-\gamma(l-j)}$. A geometric sum and
+Lemma~\ref{locale} give the result.
+
+We will repeatedly use the following consequence of
+Proposition~\ref{mass}. If nonnegative weights $v_{p,j}$
+satisfy
+\begin{equation}\label{summableperturbation}
+       \sum_{p,j\ge1}p^{\gamma j}
+                        |v_{p,j}-u_{p,j}|<\infty ,
+\end{equation}
+then
+\begin{equation}\label{perturbed}
+        \sum_{T\le d<2T}\prod_{p^j\Vert d}v_{p,j}
+                \ll T^{-\gamma}(\log(2T))^{b-1}.
+\end{equation}
+To see this use the local factor
+$[1]+\sum_{j\ge1}p^{\gamma j}v_{p,j}[p^{j}]$
+in the last observation after Proposition~\ref{mass}.
+The change in the constant term is summable as well.
+Moreover if one marks a single factor $p^j\Vert d$
+by a weight $e_{p,j}\ge0$ in place of its original weight,
+the sum over all choices of that mark is bounded by the
+right side of \eqref{perturbed} times
+\begin{equation}\label{marked}
+                      \sum_{p,j} p^{\gamma j} e_{p,j}.
+\end{equation}
+Indeed, after fixing the mark use the dyadic bound for
+the remaining factors, excluding $p$, at $T/p^{j}$.
+Only scales at least $1/2$ can contribute. This argument
+also permits a restriction on the marked primes.
+
+\begin{lemma}[One free digit]\label{freedigit}
+For $\gamma<1$ there are cylinders
+$\mathcal B_{p,j}$ modulo $p^{j-1}$ such that
+\begin{equation}\label{freeapprox}
+   \sum_{p,j\ge1}p^{\gamma j}
+      \Prob\big(\mathcal B_{p,j}\mathbin{\triangle}
+                         \{V_p=j\}\big)<\infty.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j=1$ take the empty set, with error $g_p$.
+For $j\ge2$ construct a vector $z'$ using only the
+residue modulo $p^{j-1}$. In each list use the exact
+order if it is less than $j-1$. Otherwise use $j-1$
+for a regular list. For the other lists one can
+determine whether order $j$ is reached by Taylor
+expansion, since $2(j-1)\ge j$ and all first derivatives
+vanish modulo $p$. Use $j$ if reached, $j-1$ otherwise.
+Take the set where $w(z')=j$. The vector $z'$ agrees
+with the true orders unless some regular list reaches
+$j$ or some list reaches $j+1$. The latter implies
+$V_p\ge j+1$ by \eqref{precision}. Thus the error is at
+most $R_{p,j}+A_{p,j+1}$. Apply \eqref{regsummable},
+\eqref{deepsummable} and $\gamma<1$.
+\end{proof}
+
+\section{Negligibility below the critical scale}\label{below}
+
+Let $O_X(d)$ be the sum of the smaller sample and model
+masses at the records with modulus $d$. Put
+$e_X(d)=\mu_d-O_X(d)$, the sum of the positive deficits
+of sample mass at this $d$. Thus
+$\Delta_X=\sum_{d\ge1}e_X(d)$ even when some sample
+points have a vanishing gcd.
+
+\begin{proposition}\label{subcritical}
+For $\gamma<1$ and any $\gamma<\beta<1$,
+\begin{equation}\label{belowbound}
+ \limsup_{X\to\infty}
+    \frac{1}{L(X)}
+      \sum_{d\le X/H} e_X(d) \ll_\beta H^{\gamma-\beta}
+                                            \quad(H\ge1).
+\end{equation}
+For every $\gamma>0$ the distance is
+$O_s(X^{-s})$ for $0<s<\min(1,\gamma)$.
+\end{proposition}
+
+\begin{proof}
+The term $d=1$ costs $O_\epsilon(X^{-1+\epsilon})$
+by \eqref{unmarked}. For $d>1$ and $\mu_d>0$ write
+$\theta=X/d\ge1$. Impose the exact orders at $S$
+and the given residue modulo $d$. It remains to
+impose no hits at primes outside $S$. On the exact
+orders at $S$ the observed modulus is positive. Write
+$F=\prod_{p\notin S,\ p\mid g}p$ with $g=Q(x)$ or $g=D$ in the respective experiment.
+Replace the test $F=1$ by
+\begin{equation}\label{mobtest}
+             \sum_{\substack{r\mid F\\r\le\theta}}\mu(r),
+\end{equation}
+with $\mu(r)$ the Möbius function. The pointwise error
+is bounded by $\tau(F)\mathbf1_{F>\theta}$ with $\tau$
+the divisor function. In the model the expected error
+including the restriction at $S$ is
+\begin{equation}\label{outsideerror}
+       \ll_\beta \theta^{-\beta}\prod_{p^j\Vert d}u_{p,j}
+             \ll_\beta \theta^{-\beta}\mu_d ,
+\end{equation}
+since $\prod_p(1+2p^\beta g_p)<\infty$ for $\beta<1$.
+
+It is important to sum the sample remainder before
+applying \eqref{unmarked}. For any prescribed collection
+of $d>1$ in this argument the sum of the error bounds
+is a function of the actual positive modulus $g$ alone.
+Only divisors $d\mid g$ contribute and each summand is
+at most $\tau(g)$. Set the function to zero at $g=0$.
+Every positive sample modulus is at most $X^{O(1)}$, so
+the function on the sample is $O_\epsilon(X^\epsilon)$
+by the elementary divisor bound. Cap the function at
+this bound everywhere. Its model expectation can only
+decrease. By \eqref{unmarked}, with suitably smaller
+exponents, the whole sample remainder is bounded by
+the sum of \eqref{outsideerror} plus
+$O_\epsilon(X^{-1+\epsilon})$.
+
+We compare the retained terms of \eqref{mobtest}.
+Write $g(r)=\prod_{p\mid r} g_p$ for squarefree $r$
+coprime to $q=d$. For fixed $r\le\theta$ and a residue
+modulo $q$, impose a hit (some list vanishing) at
+each prime of $r$ by
+listing their classes. Inside each combined class
+modulo $qr$ write the input as $z+qr t$, with $z$ an
+integral representative. In the sample each side for
+$t$ has length at least $\theta/(2r)$, and the original
+class probability is
+\[
+             (qr)^{-n}\big(1+O_n(r/\theta)\big).
+\]
+In the model we have independent local $t$ after
+conditioning on the class.
+
+At each $p^j\Vert d$ a nonsensitive residue fixes the
+order test in question. On a sensitive residue exclude
+the affine systems described before \eqref{regsummable},
+at most one per list. In the new coordinates the step
+$qr$ divided by $p^j$ is a unit. Any intersection of these
+systems has discrepancy $O_n(r/\theta)$ within the
+combined class. Here is a direct proof. If consistent,
+the simultaneous solutions in $\Z^n$ form a coset of
+a subgroup of finite index. Its projection to the last
+$n-1$ coordinates is another such coset. Above each
+projected point the first coordinate lies in one residue
+class of an index independent of the point. Counting
+with probability error at most $2r/\theta$ there and
+inducting proves the claim, since the total index is the
+product of the two indices. Chinese remaindering identifies
+the reciprocal index with the conditional model probability.
+
+Expanding the exclusions costs at most $2^{s_0}$ at a
+sensitive prime. Summing over the residue vectors, the
+discrepancy in norm at $d,r$ is therefore at most
+\begin{equation}\label{retained}
+   \ll_n \frac r\theta g(r)\prod_{p^j\Vert d} v_{p,j},
+ \qquad
+ v_{p,j}=u_{p,j}+2^{s_0} R_{p,j}.
+\end{equation}
+Indeed, nonsensitive residues cost just their exact
+local mass, and all sensitive ones cost at most $2^{s_0}$
+times their unrestricted residue mass. Since $\sum_{r\ \mathrm{squarefree}}r^\beta g(r)<\infty$,
+the sum over $r$ is bounded by a constant times
+$\theta^{-\beta}\prod v_{p,j}$.
+
+When $\gamma<1$, use \eqref{regsummable} and
+\eqref{perturbed}. Summing over dyadic intervals below
+$X/H$ gives \eqref{belowbound}, since $\beta>\gamma$.
+For general $\gamma$ use $\beta=s<\min(1,\gamma)$.
+The weighted sum $\sum_{d} d^s\prod_{p^j\Vert d}v_{p,j}$
+converges by Lemma~\ref{locale} and \eqref{regbound}.
+The model mass for $q>X$ is $O_s(X^{-s})$ by the same
+lemma. This proves the second assertion.
+\end{proof}
+
+\section{Overlap at moduli comparable with the side}\label{middle}
+
+Assume $\gamma<1$. In this section fix $H>1$ and
+restrict to
+\[
+             \mathcal D_H(X)=\{d:\mu_d>0,\
+                          X/H\le d\le HX\}.
+\]
+Write $q=d$ and $\theta=X/d$ as before. We describe explicitly
+the limiting calculation of the overlap, including
+sensitive residues. It will only require finite congruence
+information and integration in $n$ real variables at
+each stage.
+
+\subsection{The finite calculation}
+
+Fix $M\ge2$ including every prime with $g_p=1$ below
+the cutoff. At $p\le M$ use
+$j_p=v_p(d)$, with $j_p=0$ at the nondivisors.
+For positive $j=j_p$ take a random residue $r_p$
+modulo $p^{j}$ with the law of $U_p$ reduced modulo
+that power \emph{conditional on} $V_p(U_p)=j$. All
+residues here are independent. Set
+\[
+  \lambda_p(r_p)=
+         \Prob(V_p(U_p)=j\mid U_p\equiv r_p\bmod p^{j}),
+ \qquad
+  \eta_M=
+     \prod_{\substack{p\le M\\j_p=0}}(1-g_p)
+     \prod_{\substack{p\le M\\j_p>0}}\lambda_p(r_p).
+\]
+Thus $\eta_M>0$ almost surely. Given the residues draw
+$W_p$ independently with uniform Haar law in the
+specified coset at each $j_p>0$ and unrestricted Haar
+law at each $j_p=0$. At this second draw do \emph{not}
+require the exact order. Let $T$ be independent and
+uniform in $(0,1]^n$. Define
+\begin{align}
+  C_M(\theta,q)&=
+        \sum_{\substack{b'\in\Z_{\ge0}^n\\ b'+T\le\theta}}
+        \prod_{p\le M}
+              \mathbf1_{\{V_p(W_p+qb')=j_p\}},\label{finitecount}\\
+  K_M(\theta,q)&=
+        \E\min\left(1,\frac{C_M(\theta,q)}
+                                  {\theta^n\eta_M}\right).\label{finitekernel}
+\end{align}
+Here the inequality is coordinatewise. We use $b'$ for a
+vector of lifts to distinguish it from the integer $b$
+in \eqref{exponent}. The same $W_p$ is used for all
+lifts. In particular these tests at one prime are
+generally dependent. For fixed small-prime orders and
+$q$ modulo the needed powers this function is continuous
+for $\theta>0$, by dominated convergence since boundary
+equalities for $T$ have measure zero. Only reduction
+modulo $p^{j_p+1}$ is needed for testing exact order.
+
+\begin{proposition}\label{critoverlap}
+For each fixed $H>1$,
+\begin{equation}\label{overlapapprox}
+ \lim_{M\to\infty}\limsup_{X\to\infty}
+    \frac{1}{L(X)}
+      \sum_{d\in\mathcal D_H(X)}
+        \left|O_X(d)-\mu_d K_M(X/d,d)\right|=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the approximations in order, and all errors are
+summed over the indicated $d$. In particular no uniform
+point count on every exceptional residue class is assumed.
+
+\paragraph{Exact overlap.}
+Let $z$ be the representative in $\{1,\ldots,q\}^n$
+of the model residue conditional on $D=d$. At all
+$p^j\Vert d$ the components of this residue have the
+conditional law used for $r_p$ above. The unrestricted
+model mass at $(d,z)$ is $q^{-n}\eta$ with
+$\eta=\rho_S\prod_{p^j\Vert d}\lambda_p(z)$.
+For integer lifts $z+qb'$ in the sample cube let $C(z)$
+count those giving modulus exactly $d$. Thus
+\begin{equation}\label{exactoverlap}
+  O_X(d)=\mu_d\,\E_{z\mid d}
+        \min\left(1,\frac{C(z)}{\theta^n\eta}\right).
+\end{equation}
+The lift range is $b'\ge0$, $b'+z/q\le\theta$.
+In particular the expectation uses the model
+distribution of the residue, which is not necessarily
+uniform on the allowed classes.
+
+\paragraph{Omitting nonhits above $M$.}
+First ignore the tests at primes $p>M$ outside $S$ in
+$C(z)$. The change in overlap is at most the added
+sample mass, summed over $d$. This is bounded by the
+sample expectation of the following function of the
+positive modulus $g$. Count the $d$ in the range such that
+$v_p(g)=v_p(d)$ at all $p\mid d$ and some $p>M$
+outside $S(d)$ divides $g$. Take the function to be
+zero at $g=0$, since for large $X$ every $d$ under
+consideration has a positive order prescribed somewhere.
+The bound $\tau(g)$ allows the capping argument of
+Proposition~\ref{subcritical}. By \eqref{unmarked},
+independence and \eqref{mud}, the cost is
+\[
+       O_\epsilon(X^{-1+\epsilon})
+             +O_H\left(L(X)\sum_{p>M}g_p\right).
+\]
+Here and below \eqref{dyad} bounds the mass of the
+entire range by $O_H(L(X))$. Replacing $\rho_S$ in
+the denominator by the product over $p\le M$ outside
+$S$ costs at most $O_H(L(X)\sum_{p>M}g_p)$, since their
+ratio differs from one by at most that tail in the
+direction of the smaller product divided by the larger.
+
+\paragraph{The selected large primes.}
+Discard from the comparison all residues
+sensitive at some $p>M$ dividing $d$.
+The sum of their model masses is at most $O_H(L(X))$
+times the tail of \eqref{regsummable}, by
+\eqref{marked}. On every other model residue the
+selected primes above $M$ require no further tests
+of the lifts and their $\lambda_p$ equal one. This
+approximates \eqref{exactoverlap} by $\mu_d$ times the
+expectation of the expression in \eqref{finitekernel},
+using the actual $z/q$ in place of $T$ and the same
+integer $z$ at all small primes in place of the $W_p$.
+We may include all model residues in this last expression
+as it is bounded by one. The error on the discarded
+residues is covered by their mass.
+
+\paragraph{One large prime makes the representatives uniform.}
+For clarity fix $M$ throughout this step. Take an
+auxiliary bound $P>M$ and ignore $d$ supported entirely
+on primes at most $P$. For fixed $P$ these have mass
+$o_H(L(X))$ in our range since their tilted masses
+$d^\gamma\mu_d$ have finite sum by Lemma~\ref{locale}.
+For every remaining $d$ choose one $p>P$ dividing $d$,
+say its largest prime, and set $j=v_p(d)$.
+
+Only at this prime, in the expectation just obtained,
+replace the distribution of $z\bmod p^{j}$ conditional
+on $V_p=j$ by its distribution conditional on
+$\mathcal B_{p,j}$ of Lemma~\ref{freedigit}. If the latter
+event has zero probability bound the entire contribution
+by $\mu_d$. Otherwise the variation error multiplied by
+$u_{p,j}$ is at most twice the symmetric difference
+probability by subtraction of the conditional laws.
+Thus by \eqref{marked} and \eqref{freeapprox} the total
+cost divided by $L(X)$ is bounded by a constant depending
+on $H$ times a summable tail above $P$. This replacement
+is made only inside the expectation. Its value need
+not describe a possible original model record.
+
+Now condition on $z$ modulo $q/p$. The free last digit
+makes $z$ uniform on a grid
+\[
+       z=z_0+(q/p)l,\qquad
+       1\le (z_0)_i\le q/p,\qquad l\in\{0,\ldots,p-1\}^n .
+\]
+This grid is sufficient for all small-prime tests.
+At a prime $p'\le M$ outside $S$ the step is a unit.
+At a selected $p'\le M$ the step divided by $(p')^{j_{p'}}$ is a unit and only one further
+digit is needed. Consequently, as $p$ grows, $z/q$
+and the needed unfixed digits converge jointly to the
+independent draws in \eqref{finitecount}, conditional
+on the small-prime residues. More explicitly, on
+each coordinate of $l$ prescribe a class modulo a
+divisor of $\prod_{p'\le M}p'$ and an interval in
+$[0,p)$. Its count differs by at most two from the
+interval length divided by the modulus. The lift
+inequalities cut $(0,1]^n$ into boundedly many boxes
+for fixed $H$, so the error for the bounded expression
+is $O_{H,M}(1/p)$, uniformly in $z_0$ and the small-prime
+orders. The small-prime residues themselves have retained
+their original conditional laws throughout.
+This proves the required approximation after letting
+$X\to\infty$, then $P\to\infty$ for fixed $M$, and
+finally $M\to\infty$.
+\end{proof}
+
+\section{The leading constant}\label{leading}
+
+Extend $K_M(\theta,q)$ to $q\in\widehat\Z$ whenever
+possible using the finite local rules. At a prime
+$p\le M$, order zero of $q$ means $j_p=0$ and positive
+order $j$ means $j_p=j$. Other orders, impossible
+local probabilities and infinite orders can be assigned
+the value zero for the kernel. These choices do not
+affect the integral below. Indeed, finite impossible
+classes have zero measure by \eqref{scaling}. For any
+fixed prime, the measure of $p^{J}\widehat\Z$ is
+bounded by a constant times $\sum_{j\ge J}p^{\gamma j}
+u_{p,j}$, by \eqref{marked} on $[X,2X)$ and
+\eqref{scaling}. This tends to zero as $J\to\infty$.
+
+For $\gamma<1$ the following iterated limit gives the
+constant in Theorem~\ref{main}.
+\begin{equation}\label{constant}
+ C=\lim_{H\to\infty}\lim_{M\to\infty}
+    \int_{1/H}^H t^{-\gamma}
+      \int_{\widehat\Z}\big(1-K_M(1/t,q)\big)
+                                      \,\dd\Lambda(q)\frac{\dd t}{t}.
+\end{equation}
+All operations here are determined by the polynomials
+and the precision parameters. In particular
+\eqref{finitecount} involves a joint count of lifts.
+Replacing it by its conditional mean before taking the
+minimum would in general give a different answer.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $\gamma<1$. For fixed $M,H$, restrict
+the small-prime orders to a fixed bound. On this
+restriction the integrand in \eqref{constant} uses only
+finitely many residue classes of $q$ and depends
+continuously on $t$ in the indicated interval. Therefore
+Proposition~\ref{mass} gives the integral for the limit
+of the corresponding sum
+\[
+      \frac1{L(X)}\sum_{d\in\mathcal D_H(X)}
+              \mu_d\big(1-K_M(X/d,d)\big).
+\]
+Removing the restriction on the orders is legitimate
+both for the sum and the integral by the preceding
+fixed-prime tail bound. Proposition~\ref{critoverlap}
+shows that these limits are Cauchy as $M\to\infty$ and
+give the limit of the actual normalized deficits in
+this range. Indeed their pairwise differences are
+bounded by the sum of the two limiting upper errors
+in \eqref{overlapapprox}. By \eqref{belowbound} the
+smaller moduli contribute arbitrarily little after
+normalization as $H\to\infty$. Above $HX$ the total
+model mass suffices. Summing \eqref{dyad} there gives
+a limiting upper bound $O(H^{-\gamma})$ after
+normalization. This proves existence and finiteness
+of \eqref{constant} and the claimed normalized limit.
+
+To see strict positivity, any particular record with
+$d\ge2X$ has model probability at most $(2X)^{-n}$,
+whereas any positive sample atom has mass at least
+$X^{-n}$. Thus the overlap there is at most $2^{-n}$
+times the sample mass there. The distance is at least
+the larger of the two masses there minus that overlap,
+so
+\begin{equation}\label{quantum}
+      \Delta_X\ge(1-2^{-n})\Prob(D\ge2X).
+\end{equation}
+Use \eqref{scaling} on $[2X,3X]$ and \eqref{lambda}.
+This proves \eqref{equiv}.
+
+For $\gamma\ge1$ the upper estimate of \eqref{power}
+follows from Proposition~\ref{subcritical}. We need
+a lower bound valid even if $X$ is divisible by many
+small moduli. A positive density of primes have a
+common zero modulo $p$. For example take a closed
+point of the nonempty zero set of the first list over a number field
+and use the primes splitting completely in a normal
+closure, excluding finitely many denominators, by
+Chebotarev \cite{cheb}. The sum of $\log p$ over
+these primes up to $Y$ is asymptotic to a positive
+constant times $Y$. Hence for large $X$ there is
+such a prime $n<p\ll\log X$ not dividing $X$.
+For any chosen common zero modulo $p$, its full residue
+class is observable from \eqref{record}, apart from
+the common-zero symbol. Its model probability is
+$p^{-n}$. In the sample before removal of common zeros
+its probability is
+\[
+   p^{-n}\left(1+\frac{p k-n r}{X}
+                      +O_n(p^2/X^2)\right),
+\]
+where $1\le r<p$ is the remainder of $X$ modulo $p$
+and $k$ counts the coordinates in the $r$ classes
+occurring one extra time. We have $p k\ne n r$ as
+$p>n$. The union of the integer common-zero sets has probability
+$O(X^{-2})$. Indeed, for each list in the elimination coordinates used for
+\eqref{unmarked}, $R(z)=0$ allows $O(X^{n-2})$ choices
+and there are boundedly many $t$ for each since the
+leading coefficient is constant nonzero. Thus this
+single residue gives a discrepancy
+$\gg X^{-1}(\log X)^{-n}$. This proves \eqref{power}.
+\end{proof}
+
+\section{A finite comparison for the two points}\label{numeric}
+
+For \eqref{quadratic} with $m=2$, let $r_D(p)$ count
+solutions of $z^2=D\bmod p$. Write $k=\gcd(x^2-D,y)$
+so the recorded modulus is $k^2$. For a residue with
+positive sample count $c$ the model mass is exactly
+\begin{equation}\label{numericalmass}
+        k^{-4}\prod_{p\nmid k}(1-r_D(p)/p^2).
+\end{equation}
+Indeed, for $p^j\Vert k$ the given residue fixes the
+two coordinates modulo $p^{2j}$, which suffices to
+decide whether the gcd has order exactly $j$ since
+$2j\ge j+1$. That order holds for at least one sample
+point in the class. Subtract from one the sum of the
+minima of \eqref{numericalmass} and $c/X^2$ over
+sample records. No enumeration of the unobserved model
+atoms is needed.
+
+The table gives enclosing intervals from this calculation.
+\[
+\begin{array}{rcc}
+\toprule
+   X & \Delta_X[1] & \Delta_X[2]\\
+\midrule
+ 4096& [0.03483142,0.03483190] & [0.00505015,0.00505211] \\
+ 8192& [0.02608113,0.02608253] & [0.00360401,0.00360572] \\
+ 16384& [0.01927902,0.01928051] & [0.00258378,0.00258561] \\
+ 32768& [0.01427919,0.01427973] & [0.00183389,0.00183584] \\
+\bottomrule
+\end{array}
+\]
+The script \texttt{split\_points.py} uses integer counts,
+and rounds the lower and upper endpoints outwards on a
+grid of step $10^{-26}$ during the product and mass
+calculations. It includes primes through $P=10^6$.
+The omitted prime product lies between $1-2/P$ and one,
+since $r_D(p)\le2$. The full product is computed first
+and the factors at $p\mid k$ are then divided out.
+These primes are all at most $X\le P$. A direct count
+checks the grouped residue histograms on $148$ smaller
+instances. The finite computations do not estimate the
+error in the asymptotic formula.
+
+\paragraph{Additional checks.}
+The Lean file \texttt{ContactWeights.lean} checks the
+discrete inequality in \eqref{gap}, the reduction of
+equality to one contact and the decoding of order
+vectors, including the sufficiency of one more digit.
+It also checks the truncation used for smooth sampling
+in Section~\ref{smoothcase}.
+It takes subadditivity and the numerical divisor
+inequalities as hypotheses. It does not formalize
+resolution, integration or the asymptotic arguments.
+The script \texttt{last\_digit.py} compares the predicted
+affine restrictions with $414{,}582$ explicit lifts for
+two ideals and a nonmonotone precision rule. It also
+checks $760$ singular examples for the unused digit.
+
+\section{Removing the boundary of the cube}\label{smoothcase}
+
+The exponent one in \eqref{power} comes in part from
+sampling a sharp box. We show that with a smooth sampling
+weight it need not be a barrier. This also gives
+examples with an exact equivalent at exponents greater
+than one.
+
+Let $F\ge0$ be a $C^\infty$ function of compact support
+on $\R^n$ with $\int F=1$. Give $x\in\Z^n$ probability
+proportional to $F(x/X)$ and keep the same independent
+model. Denote the distance by $\Delta_X^F$. Here impose
+one additional assumption
+\begin{equation}\label{padded}
+             w(v)\ge 1+\max_r v_r \qquad(v\ne0).
+\end{equation}
+This includes recording just one more digit at every
+prime that occurs, as for $Q=g\rad(g)$ with a single
+gcd $g$. We do not require monotonicity.
+
+\begin{theorem}\label{smooththm}
+Under \eqref{padded}, for every value of $\gamma$ in
+\eqref{exponent},
+\[
+         \Delta_X^F\sim C_F X^{-\gamma}(\log X)^{b-1}
+                           \qquad(0<C_F<\infty).
+\]
+For example, take the gcd $g$ of five coordinates and
+retain the point modulo $g^2$. The distance for smooth
+sampling is asymptotic to $C_F X^{-2}$, while on cubes
+it is $X^{-1+o(1)}$. The same two exponents apply
+with $g\rad(g)$ in place of $g^2$, even though the
+precision at $p$ now differs from $v_p(g)$ by only
+one when $p\mid g$.
+\end{theorem}
+
+Write $c$ for the least codimension of the zero sets
+of the lists. Then $c\ge2$ and $\gamma\le(c-1)/2$.
+Indeed take a component of codimension $c$ and the
+divisorial valuation of the blowup at its generic point.
+Its discrepancy is $c-1$ and some generator list has
+positive order. A resolution can be chosen to contain
+this divisor, by first resolving the center away from
+its smooth locus, then blowing up the smooth strict
+transform and completing the resolution. The formula
+for $\gamma$ is resolution independent by
+Proposition~\ref{mass}. Equivalently, at a positive
+density of good split primes the smooth locus of that
+component alone has measure $\gg p^{-c}$ modulo $p$
+and forces $V_p\ge2$. The moment test of
+Lemma~\ref{locale} gives the same inequality.
+
+The next bound is related to the quantitative geometric
+sieve of Bhargava \cite[Theorem~3.3]{bhargava} for a
+large prime at which a point reduces into a subscheme.
+Here we need to bound the entire product of hit primes
+on a progression, even when none of the individual
+primes is large.
+
+\begin{lemma}\label{radicaltail}
+Let $B\ge2$ and let $t$ range over the lattice points
+in a box within $[-C_0B,C_0B]^n$. Use counts divided
+by $B^n$. Put $x=z+m t$ for a fixed integral vector
+$z$ and positive integer $m$ of size $O(B^{C_0})$,
+with the same size bound for $z$. Off the union of
+the integer zero sets define
+\[
+        R(x;m)=\prod_{\substack{p\nmid m\\V_p(x)>0}}p .
+\]
+For $1\le T\le B$ the normalized count with $R>T$
+is $O_\epsilon(B^\epsilon T^{1-c})$. Consequently,
+for any $0<\beta<c-1$ the normalized sum of
+$\tau(R)\mathbf1_{R>T}$ is $O_\beta(T^{-\beta})$
+uniformly for $1\le T\le B$. Constants may depend on
+$C_0$ and the fixed lists.
+\end{lemma}
+
+\begin{proof}
+Represent the union by the family of products obtained
+by choosing one generator from each list. The argument
+applies to any fixed polynomial zero set of codimension
+at least $c$. The number of integer zeros in the
+indicated parametrization is $O(B^{n-c})$. Indeed a
+fixed rational linear projection finite on this variety
+to at most $n-c$ coordinates, after clearing denominators,
+has bounded fibres and only $O(B^{n-c})$ projected
+parameter values. Such a projection follows from
+linear Noether normalization over the infinite field
+$\Q$. The same observation applies to projected varieties.
+
+Choose a primitive direction where the leading form
+of a nonconstant member does not vanish. As in
+Section~\ref{ordinarysection} use a fixed unimodular
+change of coordinates and enlarge the parameter box
+to a comparable box. Projection along the first coordinate
+is finite on the zero set since one equation has
+constant nonzero leading coefficient there. Its image
+has codimension at least $c-1$ in the remaining
+coordinates. Use generators of the elimination ideal,
+clearing denominators so that they are integral polynomial
+combinations of the original equations. Every prime
+of a hit divides all these projected values.
+
+Work by induction, with the trivial probability bound
+at codimension one. Discard the finitely many prime
+divisors of the chosen leading coefficient, which changes
+the product threshold only by a fixed factor. The
+projected integer zeros alone cost $O(B^{1-c})$.
+At all other projected points there is a nonzero
+elimination value of polynomial size in $B$. Hence
+there are $O_\epsilon(B^\epsilon)$ possible squarefree
+products $r$ of hit primes. For a product exceeding
+a fixed multiple of $T$, and coprime to $m$ and the
+leading coefficient, the first parameter is restricted
+to $O_\epsilon(B^\epsilon)$ classes modulo $r$ by the
+univariate root bound and Chinese remaindering.
+Its normalized count is $O_\epsilon(B^\epsilon/T)$
+since $T\le B$. In addition the projected product must
+exceed the same constant multiple of $T$. Apply
+induction to this necessary condition, using smaller
+$\epsilon$ at each step. This proves the first assertion.
+
+If $R>B$ the divisor bound and $R\le B^{O(1)}$ on
+the nonzero set give $O_\epsilon(B^{1-c+\epsilon})$
+for the normalized weighted sum. For $T<R\le B$
+sum over squarefree $r$ in that range and require
+all its primes to hit. For $(r,m)=1$ counting classes
+gives normalized count $\ll\prod_{p\mid r} g_p$.
+We have $g_p\ll p^{-c}$ by the dimension bound over
+finite fields outside a fixed finite set, for instance
+by spreading out the finite projection above.
+Thus $\sum_{r\ {\rm squarefree}}\tau(r)r^\beta
+\prod_{p\mid r}g_p<\infty$ for $\beta<c-1$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smooththm}]
+Under \eqref{padded}, $V_p=j>0$ is determined modulo
+$p^j$, since it can hold only with all the list orders
+at most $j-1$. There are no sensitive residues for this
+test. Define a larger set by
+\[
+  \mathcal C_{p,j}
+     =\{ w((\min(J_{p,r},j-1))_{r=1}^{s_0})=j\}.
+\]
+It is determined modulo $p^{j-1}$. On it either the
+orders are unchanged by truncation, or some order
+is at least $j$ and hence $V_p\ge j+1$. Thus
+\[
+        \{V_p=j\}\subseteq\mathcal C_{p,j}\subseteq\{V_p\ge j\}
+\]
+without any monotonicity assumption. In particular
+these sets give the
+one-free-digit approximation \eqref{freeapprox} for
+every $\gamma$ by \eqref{deepsummable}. The weights
+$A_{p,j}$ satisfy \eqref{perturbed} by the same estimate.
+The arguments using only \eqref{summableperturbation}
+and \eqref{deepsummable} hold without $\gamma<1$.
+
+\paragraph{When the missing digits give enough room.}
+Write $W=\max_i w_i\ge2$ and
+$D_>(d)=\prod_{p^j\Vert d,\ j>W}p^j$. For some $\xi>0$
+we have
+\begin{equation}\label{highorder}
+   \sum_{p}\sum_{j>W} p^{(\gamma+\xi)j}u_{p,j}<\infty .
+\end{equation}
+Indeed, every such contact in \eqref{denef} has
+$\sum_i k_i\ge2$, and $j\le W\sum_i k_i$ by
+subadditivity. With $\xi=1/(4W)$, \eqref{gap} still
+leaves an exponent at least $\tfrac34\sum_i k_i$.
+The resulting good-prime sums are $O(p^{-3/2})$.
+The finitely many remaining primes use the same
+compact charts as Lemma~\ref{locale}, with a fixed
+initial factor and convergence of each geometric series.
+It follows from \eqref{perturbed}, using weights
+$p^{\xi j}u_{p,j}$ when $j>W$ and $u_{p,j}$ otherwise,
+that
+\begin{equation}\label{highdyad}
+     \sum_{T\le d<2T}\mu_d D_>(d)^\xi
+               \ll T^{-\gamma}(\log(2T))^{b-1}.
+\end{equation}
+
+Fix $H>1$. We may ignore, for all deficit and kernel
+calculations with $d\le HX$, the moduli with
+\[
+          B_d=X\rad(d)/d<X^\delta
+\]
+for a sufficiently small fixed $\delta>0$.
+In fact they have $d>X^{1-\delta}$ and
+$\rad(d)<HX^\delta$, whence
+$D_>(d)\ge d/\rad(d)^W\gg_H X^{1-(W+1)\delta}$.
+Summing \eqref{highdyad} from $X^{1-\delta}$ to
+$HX$ dyadically, their total model probability
+divided by $L(X)$ is
+\[
+       O_H\big(X^{\delta\gamma-\xi(1-(W+1)\delta)}\big)=o(1)
+\]
+if $\delta$ is small enough. Both the actual deficit
+and the kernel approximation at each such $d$ are
+bounded by $\mu_d$. For $d\le X$ this discard bound
+can be taken independently of $H$.
+
+\paragraph{Small and comparable moduli.}
+Choose $\gamma<\beta<c-1$. We prove \eqref{belowbound}
+for this choice. In the proof of Proposition~\ref{subcritical}
+use again the truncated sum \eqref{mobtest}. The model
+remainder bound holds by $g_p\ll p^{-c}$. For the
+sample remainder at $d\le X$ cover the selected orders
+by $\mathcal C_{p,j}$ at $p^j\Vert d$. This cover
+is a union of classes modulo
+$m=\prod_{p^j\Vert d}p^{j-1}=d/\rad(d)$,
+and for any $d$ of positive mass its prime support
+equals that of $d$, since $V_p$ cannot equal one.
+Within each class apply Lemma~\ref{radicaltail} with
+$B=X/m=B_d\ge X^\delta$ and $T=X/d\le B$.
+In particular $m$ and the standard representatives
+of the classes are polynomially bounded in $B$.
+The support and supremum of $F$ are bounded, so
+summing over the classes gives an error at most
+\[
+                 \ll (d/X)^\beta\prod_{p^j\Vert d}A_{p,j}.
+\]
+This estimate concerns nonzero points. For $d=1$
+the truncated sum on actual zeros adds at most
+$O(X^{1-c})$ since there are $O(X^{n-c})$ such
+points and at most $X$ terms. For $d>1$ the original
+exact selected orders already exclude these zeros.
+
+In each retained class modulo $dr\le X$ the relative
+probability error is $O_N((dr/X)^N)$ for any fixed
+$N>0$. This follows by Poisson summation on the
+translate, since the nonzero frequencies are bounded
+in sum by rapid decay of the Fourier transform of $F$.
+The normalization of the whole sample is
+$X^n(1+O_N(X^{-N}))$ by the same argument. The class
+fixes every selected order. Summing the error with
+$N>\beta$ as in \eqref{retained} now uses
+$\sum r^\beta g(r)<\infty$ over squarefree integers.
+Summing the remainder and retained bounds with
+\eqref{perturbed} proves \eqref{belowbound}.
+
+At $d$ comparable with $X$ with $B_d\ge X^\delta$,
+use the same cover and
+Lemma~\ref{radicaltail} with $T=M$ for fixed $M$
+and large $X$. A prime outside the support of $d$
+above $M$ forces $R>M$. Thus the sample error in
+omitting these tests is $O_H(M^{-\beta}L(X))$, replacing
+the appeal to \eqref{unmarked} in
+Proposition~\ref{critoverlap}. In \eqref{finitecount}
+sum over $b'\in\Z^n$ with weight $F((b'+T)/\theta)$
+in place of the box restriction. The sample formula
+has the corresponding weight and the factor
+$1+O_N(X^{-N})$ from normalization. All selected
+$\lambda_p$ equal one. On compact intervals of
+$\theta>0$ there are boundedly many possible lifts
+and the weights have bounded Lipschitz constants.
+The last-digit grid argument therefore still has
+error $O_{H,M,F}(1/p)$, by the ordinary Riemann sum
+estimate in each prescribed residue class of the grid.
+This proves \eqref{overlapapprox} for the modified kernel.
+
+Section~\ref{leading} now gives the limit with
+\eqref{constant} using this kernel. For positivity,
+a nonzero weighted count in \eqref{finitecount}
+requires some $b'+T\in\theta\,\supp F$. Its probability
+is at most $\theta^n\operatorname{vol}(\supp F)$ by
+integration in $T$. Thus the modified kernel is at
+most $1/2$ for all sufficiently small $\theta$,
+uniformly in $M,q$. The corresponding interval of
+$t$ in \eqref{constant} gives a strictly positive
+contribution by \eqref{lambda}.
+\end{proof}
+
+\section{An expansion for a sharp cube}\label{cubeexp}
+
+Return to the original assumptions \eqref{precision}
+and to uniform sampling in the cube. We now resolve
+the dependence on the side length when $\gamma>1$.
+Let $\Omega$ be the countable set of records, including
+the exceptional symbol. Write $\mathcal P_X,\mathcal P$
+for the sample and model laws in $\ell^1(\Omega)$ with
+norm the sum of absolute masses. Regard an integer $X$
+as a point of $\widehat\Z$.
+
+\begin{theorem}\label{periodic}
+For every integer $1\le h<\gamma$ there is a continuous
+map $B_h:\widehat\Z\to\ell^1(\Omega)$, with values of
+total mass zero and $B_h(0)=0$. For every nonintegral
+$1<s<\gamma$ one has
+\begin{equation}\label{expansion}
+ \left\|\mathcal P_X-\mathcal P-
+       \sum_{1\le h<s} X^{-h}B_h(X)\right\|_1
+                                      \ll_s X^{-s}.
+\end{equation}
+In particular when $\gamma>1$ there is a continuous
+$A:\widehat\Z\to[0,\infty)$ with $A(0)=0$, positive
+almost everywhere for Haar measure, such that
+\begin{equation}\label{oscillation}
+    X\Delta_X=A(X)+O(X^{-\epsilon})
+\end{equation}
+for some $\epsilon>0$. The limit points are exactly
+$A(\widehat\Z)$. The limiting distribution for uniform
+integer side lengths up to $Y$, as $Y\to\infty$, is
+the image of Haar measure by $A$.
+\end{theorem}
+
+For example, the cube distance for the gcd of five
+coordinates at its natural precision has $\gamma=4$.
+Its two laws differ by three correction terms with remainder $O_\epsilon(X^{-4+\epsilon})$
+in norm. More precisely the coefficients are uniform
+limits of periodic functions. In particular there are
+arbitrarily large side lengths with $X\Delta_X$
+arbitrarily small, although \eqref{power} holds on
+every sequence.
+
+\subsection{Polynomial coefficients of congruence tests}
+
+For a class $a\bmod m$ represented in $\{1,\ldots,m\}^n$
+the probability in the cube is exactly
+\begin{equation}\label{boxpolynomial}
+  m^{-n}\prod_{i=1}^n
+    \big(1+X^{-1}(m\mathbf1_{\{a_i\le l\}}-l)\big),
+                    \qquad l=X\bmod m\in[0,m).
+\end{equation}
+Allow $l$ to be the reduction of $u\in\widehat\Z$
+and treat $X^{-1}$ as an indeterminate. On any union
+of classes the coefficient of degree $h$ has absolute
+value at most $\binom nh m^h$ times the Haar probability.
+These coefficients are additive and unchanged by
+refinement to a multiple of $m$. Indeed, on each
+residue class of side lengths at the finer level the
+polynomials agree at infinitely many integers $X$.
+Coefficients of positive degree vanish at $u=0$.
+
+For each $d$ impose the selected exact orders and split
+by the residue $z\bmod d$. To impose absence of other
+hits use all squarefree $r$ coprime to $d$, requiring
+hits at its primes with sign $\mu(r)$. We describe an
+additional expansion at the selected primes. For
+$p^j\Vert d$ first impose
+\[
+  Y_{p,j}=\{w((\min(j,J_{p,l}))_{1\le l\le s_0})=j\}
+\]
+and then exclude $J_{p,l}\ge j+1$ for each list $l$
+by inclusion and exclusion. This is the exact-order
+test of Section~\ref{smoothness}. A nonempty choice
+of exclusions at $p$ costs one extra digit. The product
+of the primes with such a choice is denoted by $P$,
+so the full congruence modulus of the term is $drP$.
+An intersection of exclusions inside a class modulo
+$p^j$ is empty or an affine system on the next digits,
+possibly with no constraints.
+
+For $0\le t<\gamma$ put
+\[
+ a_{p,j}(t)=u_{p,j}+(1+2^{s_0}p^t)A_{p,j+1}.
+\]
+The sum of the unsigned model masses of the local
+terms weighted by $p^t$ for a nonempty choice and by
+one otherwise is at most $a_{p,j}(t)$. In fact $Y_{p,j}$
+has probability at most $u_{p,j}+A_{p,j+1}$, and
+any nonempty choice on it implies $V_p\ge j+1$.
+Moreover
+\begin{equation}\label{weightedchoice}
+ \sum_{p,j\ge1}p^{tj}a_{p,j}(t)<\infty .
+\end{equation}
+For $t>0$ this follows by summing geometrically
+up to each actual order and applying
+Lemma~\ref{locale} at $t$. For $t=0$ use any small
+positive $t$ as a majorant.
+
+Without \eqref{padded} we still have $\gamma\le c-1$,
+by the same split-prime argument as in
+Section~\ref{smoothcase}, now with $V_p\ge1$ on a hit.
+It follows that $\sum r^t g(r)<\infty$ over squarefree
+$r$ for $t<\gamma$. Thus, summed over $d,r$, choices
+and residues, the Haar masses of all our terms
+multiplied by $(drP)^t$ have finite sum, bounded by
+\begin{equation}\label{termmajorant}
+ \left(\sum_{r\ {\rm squarefree}}r^t g(r)\right)
+       \prod_p\left(1+\sum_{j\ge1}p^{tj}a_{p,j}(t)\right).
+\end{equation}
+This includes $d=1$ with an empty product.
+
+Define $B_h(u)$ on each ordinary record $(d,z)$
+by summing the signed coefficients of degree $h$
+in \eqref{boxpolynomial} over the indicated terms.
+Give it zero mass at the exceptional symbol. The
+series for $0\le h<\gamma$ converge absolutely and
+uniformly in $\ell^1$ by \eqref{termmajorant}. The
+coefficients are therefore continuous, with
+$B_0=\mathcal P$ by the model product formula.
+
+For $h>0$ the total mass is zero. To see this first
+use only a fixed finite set of primes, both in $d$
+and $r$. Summing over the residue restores the full
+exact-order event. For orders up to $J$ at each prime,
+summing the inclusion and exclusion over $r$ and the
+orders gives precisely the event that all these
+orders are at most $J$. Its complement is the union
+of the tests $V_p\ge J+1$, each determined modulo
+$p^{J+1}$. On an intersection over a nonempty subset
+of these primes the absolute coefficient is bounded by
+\[
+              \binom nh\prod_p p^{h(J+1)} A_{p,J+1}
+\]
+with product over that subset. This tends to zero
+by the local moments. Let $J\to\infty$ and then
+enlarge the finite set of primes, using absolute
+convergence in both passages.
+
+\subsection{Remainders for the selected orders}
+
+The full modulus $drP$ can exceed $X$ even when
+$dr\le X$. Estimating arbitrary classes modulo $drP$
+individually would lose control here. We give the
+needed bound for an intersection of exclusions in
+a fixed base class modulo $q=dr\le X$. Write $B=X/q$
+and use coordinates $x=z'+q t'$ in this class. For
+a consistent intersection the resulting $t'$ form
+a coset of a subgroup $L$ of index $I$ in $\Z^n$,
+where $P\Z^n\subseteq L$. The conditional Haar probability is $I^{-1}$.
+
+\begin{lemma}\label{cosetremainder}
+For nonintegral $s>0$ the difference between the
+sample probability of this term in the base class
+and its polynomial \eqref{boxpolynomial} summed on
+the term and truncated to degrees $h<s$ has absolute
+value at most
+\begin{equation}\label{remainderbound}
+      C_n q^{-n} B^{-s}(1+P^s/I).
+\end{equation}
+Both probabilities and polynomials here include
+the weight of the base class.
+\end{lemma}
+
+\begin{proof}
+If $P\le B$ then the omitted coefficients give the
+bound $O_n(q^{-n} I^{-1}(P/B)^s)$ directly, using
+modulus $qP$. If $P>B$ the same estimate bounds the
+retained polynomial. For the actual probability,
+the successive projections used in
+Proposition~\ref{subcritical} give indices
+$h_1,\ldots,h_n$ with product $I$, each dividing $P$
+since the subgroup contains $P\Z^n$. The count of
+$t'$ is at most $\prod_i(B/h_i+1)$ by counting each
+fibre. After division by $X^n$ this is at most
+\[
+           2^n q^{-n}\prod_i\max(1/h_i,1/B).
+\]
+If at least $s$ indices exceed $B$ the product is at
+most $B^{-s}$. Otherwise it is at most
+$I^{-1}(P/B)^s$, by charging each index above $B$
+a factor at most $P/B$. This proves \eqref{remainderbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{periodic}]
+Choose $s<\sigma<\gamma$ and $0<\alpha<1$ with
+$\alpha\sigma>s$. First restrict to $d\le X^\alpha$.
+Use \eqref{mobtest} with $r\le X/d$ on the actual
+sample, keeping the exact selected orders. As in
+Section~\ref{smoothcase}, cover these orders now by
+$Y_{p,j}$ on classes modulo $d$ itself. Here
+$X/d\ge X^{1-\alpha}$, so Lemma~\ref{radicaltail}
+applies with $B=T=X/d$ and $\beta=s$. The sum of
+the sample truncation errors over these $d$ is
+\[
+  \ll_s X^{1-c}+
+       \sum_{d\le X^\alpha}(d/X)^s
+          \prod_{p^j\Vert d}\big(u_{p,j}+A_{p,j+1}\big)
+  \ll_s X^{-s},
+\]
+using \eqref{weightedchoice}. The first term covers
+integer zeros at $d=1$.
+
+For the retained $d,r$ expand the selected orders and
+apply Lemma~\ref{cosetremainder}. The $P^s/I$ term
+sums to $O_s(X^{-s})$ by \eqref{termmajorant} at $s$.
+For the other term count base classes without testing
+the extra digit and allow $2^{s_0}$ choices per
+selected prime. Its total is bounded by
+\[
+ \ll_n X^{-s}\sum_{d,r}(dr)^s g(r)
+          \prod_{p^j\Vert d} 2^{s_0}(u_{p,j}+A_{p,j+1})
+       \ll_s X^{-s},
+\]
+again with squarefree $r$, by \eqref{weightedchoice}.
+The bounds hold in norm since we sum over all residues.
+
+In the series of coefficients, the omitted $dr>X$
+cost $O_s(X^{-s})$ after multiplication by $X^{-h}$,
+since $(drP/X)^h\le(drP/X)^s$ there. The entire
+series on $d>X^\alpha$ has norm after scaling of
+order at most
+\[
+        \sum_{0\le h<s} O_\sigma
+                  (X^{-h-\alpha(\sigma-h)})=O_s(X^{-s})
+\]
+by \eqref{termmajorant} at $\sigma$. Thus the signed
+approximation has total mass one, is accurate on
+$d\le X^\alpha$, and has tail norm $O_s(X^{-s})$.
+By positivity and normalization the actual sample
+mass outside this range, including the exceptional
+symbol, is also $O_s(X^{-s})$. This proves
+\eqref{expansion}.
+
+Take $A(u)=\tfrac12\|B_1(u)\|_1$ and
+$1<s<\min(2,\gamma)$ to get \eqref{oscillation}.
+For each prime $p>n$ with a common zero modulo $p$
+as in Section~\ref{leading}, the same single residue
+test proves $A(u)\ge p^{-n}$ whenever $u\not\equiv0\bmod p$.
+Indeed along positive integers tending to infinity
+and converging to $u$ in $\widehat\Z$ the first-order
+numerator $pk-nr$ has absolute value at least one.
+Thus $A$ can vanish only on the intersection of
+$p\widehat\Z$ over these primes, a Haar null set.
+Finally every profinite class contains arbitrarily
+large integers and the uniform laws on $1,\ldots,Y$
+converge to Haar measure on $\widehat\Z$, as seen on
+each finite quotient. Continuity and compactness give
+the last assertions.
+\end{proof}
+\subsection{Five coordinates revisited}
+
+For $g=\gcd(x_1,\ldots,x_5)$ with no extra digits,
+the residue is always zero. In the notation of
+Theorem~\ref{periodic}, for $0\le h\le3$ we obtain
+\begin{equation}\label{explicitgcd}
+ B_h(X)[d]=(-1)^h\binom5h
+             \sum_{r\ge1}\mu(r)\frac{(X\bmod dr)^h}{(dr)^5},
+\end{equation}
+where the zeroth power is one. Indeed the exact sample
+probability is $X^{-5}\sum_{r\ge1}\mu(r)\lfloor X/(dr)\rfloor^5$
+by ordinary divisibility inversion. Here the local
+model has masses $1/(d^5\zeta(5))$. For context on
+gcd distributions see Fernández and Fernández \cite{ff}.
+For $d=1$ the first coefficient is already a classical
+fractional-part series, up to scale and an additive
+constant, in oscillation problems for the Jordan
+totient \cite{petermann}. The point of
+Theorem~\ref{periodic} is control in norm of all
+records for the polynomial problem.
+
+In this example one can check the formula directly
+with error $O(X^{-4}\log^2(2X))$ in norm. For $dr\le X$
+the two omitted powers in the binomial expansion
+cost at most $6X^{-4}/(dr)$ per pair. For $dr>X$
+the terms through degree three have total absolute
+sum $O(X^{-4}\log(2X))$, by summing
+$\sum_{dr>X}(dr)^{-k}\ll_k X^{1-k}\log(2X)$ for
+$k\ge2$. This identifies the coefficients uniquely
+by continuity, taking successive limits along integers
+tending to infinity in any fixed profinite direction.
+
+The table displays enclosing intervals. The side
+$30030$ is the product of the first six primes.
+\[
+\begin{array}{rcc}
+\toprule
+ X&X\Delta_X&A(X)\\
+\midrule
+30029&[0.202168468,0.202168469]&[0.202185537,0.202185538]\\
+30030&[0.010347662,0.010347663]&[0.010349229,0.010349230]\\
+30031&[0.178119664,0.178119665]&[0.178131582,0.178131583]\\
+30032&[0.045101475,0.045101476]&[0.045107550,0.045107551]\\
+\bottomrule
+\end{array}
+\]
+The script \texttt{cube\_boundary.py} computes the
+left column of intervals by counting primitive points
+recursively and summing positive sample excesses,
+with the integral test for $\zeta(5)$. For the right
+column it truncates \eqref{explicitgcd} at $dr\le T=10^5$,
+using $\sum_{dr>T}(dr)^{-4}\le18T^{-3}$, obtained by
+summing first in $r$ for $d\le T$ and bounding the
+tail in $d$ separately. All rounding is outwards.
+The script also checks the finite polynomial identity
+for the $5050$ pairs $1\le d\le X\le100$.
+\section{The remainder after the cube corrections}\label{transition}
+
+The first omitted order can itself be integral.
+Under the additional digit assumption \eqref{padded}
+we can distinguish these cases exactly. Use
+$B_0=\mathcal P$ and put
+\[
+  \mathcal E_X=\frac12\left\|\mathcal P_X-
+            \sum_{0\le h<\gamma} X^{-h}B_h(X)\right\|_1 .
+\]
+This is a norm of a signed error. It equals $\Delta_X$
+when $\gamma\le1$.
+
+\begin{theorem}\label{after}
+Assume \eqref{padded}. There exists $C_*>0$ such that
+\begin{equation}\label{residual}
+      \mathcal E_X\sim C_* X^{-\gamma}
+            (\log X)^{b-1+\mathbf1_{\{\gamma\in\N\}}}.
+\end{equation}
+In particular for $\gamma=1$ the distance itself is
+asymptotic to $C_*X^{-1}(\log X)^b$.
+\end{theorem}
+
+For instance, modulo the square of the gcd of three
+coordinates the cube distance has order $(\log X)/X$
+with a positive leading constant, whereas the smooth
+distance has order $1/X$. For five coordinates and
+the same squared precision, subtracting just the first
+correction leaves a norm of order $X^{-2}\log X$.
+
+\subsection{The phase of the side length}
+
+We need a logarithmically weighted version of
+Proposition~\ref{mass} with one more variable.
+Here $e(t)=\exp(2\pi i t)$.
+
+\begin{lemma}\label{phase}
+For every fixed integer $L\ge1$ and every fixed
+residue class $A$,
+\begin{equation}\label{phaseformula}
+ \frac1{(\log X)^b}\sum_{\substack{d\le X\\d\in A}}
+     d^\gamma\mu_d\, f\big(X/(Ld)\big)
+      \ \longrightarrow\ \frac{\Lambda(A)}b\int_0^1 f(v)\,\dd v
+\end{equation}
+for every bounded Riemann integrable one-periodic $f$.
+\end{lemma}
+
+\begin{proof}
+For $f=1$ sum the limit for $\sigma$ on dyadic intervals
+from Proposition~\ref{mass}, with weight one on each
+interval. The leading mass on $[T,2T)$ is
+$\Lambda(A)\log(2)(\log T)^{b-1}+o((\log T)^{b-1})$.
+It remains by the Weyl criterion to treat $f(v)=e(av)$
+for a fixed nonzero integer $a$.
+
+Use \eqref{factor} and first fix a single atom of $R$,
+the rest being controlled by absolute summability and
+the bound $O((\log(2X))^b)$ for the convolution of the
+$Z_i$ up to $X$. Write $d=d_0\prod_{i=1}^b n_i^{w_i}$
+with $n_i$ ideal norms and $d_0$ fixed. The weights on
+the ideals are $\prod n_i^{-1}$. A fixed congruence
+may be imposed by splitting each $n_i$ into residue
+classes modulo the same modulus. For any small fixed
+$\eta>0$, discard $d>X^{1-\eta}$ or $n_1<X^\eta$.
+Their combined absolute contribution after normalization
+is $O(\eta)+o(1)$ by the dyadic bounds on the convolution
+and on one ideal factor. Fix the remaining $n_i$,
+$i>1$. Write $w=w_1$ and
+$D'=d_0\prod_{i>1}n_i^{w_i}$.
+
+In the first field let $a_K(m)$ count ideals of norm
+$m$ and let $b_K(l)$ be the sum of $\log\mathrm N\mathfrak p$
+over prime ideal powers $\mathfrak p^v$, $v\ge1$,
+of norm $l$. Unique factorization of ideals gives
+\[
+   a_K(n)\log n=\sum_{lm=n} b_K(l)a_K(m).
+\]
+Here $a_K(m)\ll_\epsilon m^\epsilon$ by the divisor
+bound, and $\sum_{l\le y} b_K(l)/l\ll\log(2y)$ by
+the ordinary Chebyshev bound, since $b_K(p^v)\le
+[K:\Q]\log p$. Divide by $\log n_1\ge\eta\log X$.
+The terms with $l<X^\delta$ or $m<X^\delta$ have
+normalized contribution $O(\delta/\eta)+o(1)$
+for $0<\delta<\eta/2$. Indeed sum $b_K(l)/l$ and
+$a_K(m)/m$ separately up to the respective bounds,
+using $X$ for the unrestricted variable, and restore
+the other $b-1$ factors.
+
+It suffices on the remaining dyadic rectangles
+$l\asymp U$, $m\asymp V$ to obtain a power saving
+over $UV$ for the sum with phase
+\[
+           e\big(Z/(lm)^w\big),\qquad Z=aX/(LD'),
+\]
+and coefficients $b_K(l)a_K(m)$. We may fix residue
+classes of $l,m$ separately. A restriction to an
+interval in $lm$ is allowed, so the weights
+$1/(lm\log(lm))$ can then be restored by partial
+summation. On nonempty rectangles $U,V\gg X^\delta$
+and $F_0=|Z|/(UV)^w\gg X^\eta$, $F_0\ll X$.
+
+Apply Cauchy--Schwarz in $m$, removing its coefficient,
+and expand the square in $l,l'$. Pairs with
+$|l-l'|\le U X^{-\eta/2}$ contribute a power saving
+by their number, including the diagonal, since
+$U\gg X^\delta$. For all other pairs the inner
+unweighted sum in $m$ is over an interval in a fixed
+progression with phase $Z(l^{-w}-{l'}^{-w})m^{-w}$.
+Its scale
+$F=|Z|\,|l^{-w}-{l'}^{-w}|V^{-w}$
+lies between a constant times $X^{\eta/2}$ and
+$O(X)$. Write $F=V^v$. Then $v$ stays in a compact
+subinterval of $(0,\infty)$ depending only on the
+fixed cutoffs. The derivative of order
+$j=\lfloor v\rfloor+2$ on the progression has constant
+sign and size comparable with $\lambda=F V^{-j}$.
+The classical derivative estimate as stated in
+\cite[equation (1)]{hb}, with sign changed if needed,
+bounds the inner sum divided by $V$ by
+\[
+   \ll_j \lambda^{1/(2^j-2)}
+        + V^{-2^{2-j}}\lambda^{-1/(2^j-2)}.
+\]
+The bound applies also to subintervals since the
+exponents of the length before division are nonnegative.
+Both terms save a fixed power of $V$. Indeed
+$1<j-v\le2$, and for $j=2$ the second term is
+$V^{-v/2}$, while for $j\ge3$ one has
+$2^{2-j}(2^j-2)\ge3$. The coefficient losses
+$X^{o(1)}$ and logarithmically many rectangles are
+absorbed by this saving. Restoring the other variables
+costs at most a power of $\log X$. Letting first
+$X\to\infty$, then $\delta\to0$, then $\eta\to0$
+proves \eqref{phaseformula}.
+\end{proof}
+\subsection{Local coefficients in a residue}
+
+We give details of the comparison proving
+Theorem~\ref{after}. Put $k=\lceil\gamma\rceil$,
+so $1\le k<n$ since $\gamma\le(c-1)/2$.
+Use $d$ with $\mu_d>0$ and let $z$ be uniform on
+the residues giving the selected exact orders, with
+representatives in $\{1,\ldots,d\}^n$. The orders
+are determined on these classes by \eqref{padded}.
+Write $T=z/d$, $\theta=X/d$ and $l_r=\theta\bmod r$
+in $[0,r)$. For squarefree $r$ coprime to $d$, define
+\begin{align*}
+ H_{r,h}&=r^{-n}\sum_{a\in\{0,\ldots,r-1\}^n}
+      \prod_{p\mid r}\mathbf1_{\{V_p(z+da)>0\}}\,
+            e_h\big((r\mathbf1_{\{T_i+a_i\le l_r\}}-l_r)_{i=1}^n\big),\\
+ H_h&=\sum_{(r,d)=1}\mu(r)H_{r,h},
+\end{align*}
+where $e_h$ is the elementary symmetric polynomial,
+$e_0=1$, and the second sum is used for $h<c-1$.
+Indeed $H_{r,0}=g(r)$ and
+$|H_{r,h}|\le\binom nh r^h g(r)$, so these series are
+uniformly absolutely convergent and $H_0=\rho_S$.
+The sum over $r$ here and below is over squarefree
+integers.
+
+On this record the signed approximation
+$\sum_{h<\gamma}X^{-h}B_h(X)$ is exactly
+\begin{equation}\label{signedatom}
+             d^{-n}\sum_{0\le h<k} \theta^{-h}H_h .
+\end{equation}
+This follows from \eqref{boxpolynomial} on classes
+$z+da$ modulo $dr$. There are no extra exclusions
+needed, since the selected orders are already exact.
+Records of impossible selected orders have all
+coefficients zero, as do moduli missing a compulsory
+prime, by pairing the terms with and without that
+prime in the outside sieve. The exceptional symbol
+also has coefficient zero.
+
+For $d\le X$ approximate the actual sample mass by
+the truncated inclusion and exclusion over $r\le\theta$.
+This gives the same expression as \eqref{signedatom}
+with degrees through $n$ and $r\le\theta$ in each sum.
+For any $\gamma<\beta<c-1$ the error in norm over
+records at $d$ is at most
+\begin{equation}\label{remainderactual}
+     \ll_\beta \theta^{-\beta}\prod_{p^j\Vert d} A_{p,j}
+                 +\mathbf1_{\{d=1\}}O(X^{1-c})
+\end{equation}
+provided $B_d\ge X^\delta$ with $\delta$ as in
+Section~\ref{smoothcase}. This is exactly the
+covering-class proof there, using the bounded cube
+indicator in place of $F$. No Poisson summation is
+needed for this step. For either sampling rule
+$B_d<X^\delta$ at $d\le X$ costs $o(L(X))$ in
+\emph{positive deficits}, since the sum of absolute
+masses in \eqref{signedatom} at $d$ is $O(\mu_d)$
+there, by \eqref{mud}. These deficits sum to
+$\mathcal E_X$ by equality of the total masses.
+
+\paragraph{Finite local approximations.}
+Use a superscript $(M)$ on $H_h$ to restrict the
+prime factors of $r$ to $p\le M$. Denote by
+$\rho_S^{(M)}$ the corresponding product in
+\eqref{mud}, taking $M$ beyond all compulsory primes.
+All such restrictions tend to the original quantities
+uniformly if $h<c-1$, with the reciprocals of the
+two products bounded by $\rho_*^{-1}$. In the limiting
+calculations replace $d$ by $q\in\widehat\Z$ in the
+local tests and take $S=\{p:p\mid q\}$. Replace $T$
+by an independent uniform vector in $(0,1]^n$ and
+$z\bmod p$ for $p\le M$ outside $S$ by independent
+uniform vectors $W_p\bmod p$. As before the same
+$W_p$ is used in each test at $p$.
+
+For fixed $M$, this replacement in bounded expectations
+involving the finite sums is justified under the weights
+$\mu_d/L(X)$ on $\mathcal D_H(X)$, or under
+$d^\gamma\mu_d/(\log X)^b$ on $d\le X$.
+Indeed the proof with one large prime in
+Proposition~\ref{critoverlap} applies using
+$\mathcal C_{p,j}$ from Section~\ref{smoothcase}.
+For the second normalization sum the bound
+\eqref{marked} with factor $d^\gamma$ on dyadic
+intervals up to $X$, giving the same summable tail
+after division by $(\log X)^b$. Moduli supported on
+a fixed finite prime set have finite tilted mass.
+For the grid calculation each inequality
+$T_i+a_i\le l_r$ cuts at a single point. Thus the
+error is uniform in $\theta$, even when $\theta$
+is unbounded for the second normalization, for
+bounded functions of the finitely many test outcomes
+and of the fixed parameters. For fixed $M$ the
+resulting expectations depend on $q$ only through
+its reduction modulo $L_M=\prod_{p\le M}p$.
+\subsection{Evaluation of the two limits}
+
+\begin{proof}[Proof of Theorem~\ref{after}]
+Suppose first $\gamma\notin\N$. Choose
+$\gamma<\beta<\min(k,c-1)$. For $d\le X$ the omitted
+powers $h\ge k$ in the truncated sample expression
+cost, after division by $d^{-n}$, at most
+\[
+  \ll_n \sum_{r\le\theta} g(r)(r/\theta)^k
+                    \ll_\beta\theta^{-\beta}.
+\]
+The tails $r>\theta$ in the smaller powers have the
+same bound using $(r/\theta)^h\le(r/\theta)^\beta$.
+Together with \eqref{remainderactual} and
+\eqref{perturbed} this gives the bound
+\eqref{belowbound} for the positive deficits here.
+Above $HX$ it suffices to sum the absolute masses of
+\eqref{signedatom}, at most $O(\mu_d (d/X)^{k-1})$
+per $d$, giving a normalized limiting upper bound
+$O(H^{k-1-\gamma})$ by \eqref{dyad}.
+
+At $X/H\le d\le HX$ disregard nonhit tests above
+$M$ in the actual count as in Section~\ref{smoothcase}.
+The error is $O_H(M^{-\beta} L(X))+o_H(L(X))$
+by Lemma~\ref{radicaltail}, again ignoring
+$B_d<X^\delta$ by the model bound on positive deficits.
+Truncate the series in \eqref{signedatom} at $M$ in
+prime support as above. Summing over $z$ introduces
+$\prod_{p^j\Vert d}u_{p,j}=\mu_d/\rho_S$. Thus
+the normalized limiting calculation in
+Section~\ref{leading} now gives the same formula
+as \eqref{constant}, replacing $1-K_M(\theta,q)$ by
+\begin{equation}\label{signedkernel}
+ \frac1{\rho_S^{(M)}}\,
+  \E\left[\sum_{h<k}\theta^{-h}H_h^{(M)}
+           -\theta^{-n} C_M(\theta,q)\right]_+ .
+\end{equation}
+Here $[x]_+=\max(x,0)$ and the expectation acts
+on the positive part. Only outside-prime tests occur
+in $C_M$ since selected orders hold throughout their
+classes. The finite functions after integration in
+$T$ are piecewise continuous on compact $\theta$
+intervals, and \eqref{scaling} applies. The errors
+just proved give existence and finiteness of the
+iterated limit by the same Cauchy argument.
+
+For positivity, averaging over $W_p$ first gives
+\begin{equation}\label{averageh}
+  \E_W H_h^{(M)}=\rho_S^{(M)}
+    e_h\big((\mathbf1_{\{T_i\le\{\theta\}\}}-\{\theta\})_{i=1}^n\big)
+\end{equation}
+with $\{\theta\}$ the fractional part. Indeed for
+fixed $a$ the expected product of hit tests is $g(r)$.
+Averaging $r\mathbf1_{\{T_i+a_i\le l_r\}}-l_r$
+over the independent coordinates of $a$ gives the
+stated centered indicators, and $e_h$ is multilinear.
+Thus the expected polynomial in \eqref{signedkernel}
+before subtraction is $\rho_S^{(M)}$ after averaging
+also in $T$. When $\theta<1$ the count can be positive
+only on a set of probability at most $\theta^n$.
+The polynomial is $O(\theta^{1-k})$ there, uniformly
+in $M,q$. Consequently \eqref{signedkernel} is at
+least $1-O(\theta^{n+1-k})$ for small $\theta$,
+which suffices by \eqref{lambda}.
+
+Now suppose $\gamma=k$ is integral. Take
+$k<\beta<\min(k+1,c-1)$. Retain the degree $k$ term
+in the comparison with the sample for $d\le X$.
+All higher degrees and the tails $r>\theta$ through
+degree $k$ cost $O(\theta^{-\beta})$ after division
+by $d^{-n}$ as before. By \eqref{remainderactual}
+and \eqref{perturbed} the total error is $O(L(X))$.
+The range $d>X$ costs $O(L(X))$ by the same signed
+tail bound as above. It follows that
+\begin{equation}\label{integerphase}
+ \mathcal E_X=
+ X^{-k}\sum_{\substack{d\le X\\\mu_d>0}}
+       d^k\mu_d\,\frac{\E_{z\mid d}[-H_k]_+}{\rho_S}
+          +O(L(X)).
+\end{equation}
+The discarded $B_d<X^\delta$ contribute $o(L(X))$
+also to the displayed sum, by the uniform bound on $H_k$.
+
+Use the finite replacements above and divide by
+$X^{-k}(\log X)^b$. For fixed $M$ the resulting
+integrand for each residue of $q$ is a bounded,
+piecewise continuous function of $\theta\bmod L_M$.
+Lemma~\ref{phase} gives
+\begin{equation}\label{integerconstant}
+  C_*=\lim_{M\to\infty}\frac1b\int_{\widehat\Z}
+   \frac{1}{\rho_S^{(M)}}\frac1{L_M}\int_0^{L_M}
+        \E[-H_k^{(M)}]_+\,\dd\theta\,\dd\Lambda(q).
+\end{equation}
+The uniform tail bounds ensure convergence. Classes
+missing compulsory primes have $\Lambda$-measure
+zero. By convexity and \eqref{averageh} the integrand
+after division by $\rho_S^{(M)}$ and averaging over
+one period is bounded below by
+\[
+  \int_0^1 \E_T\left[-e_k\big(
+       (\mathbf1_{\{T_i\le v\}}-v)_{i=1}^n\big)\right]_+\,\dd v>0 .
+\]
+Indeed for $0<v<1$ this polynomial has mean zero and
+is nonzero when all indicators equal one. This proves
+\eqref{residual} in the integral case as well.
+\end{proof}
+\subsection{Computing the logarithmic coefficient in dimension three}
+
+Take $d=g^2$ for the gcd $g$ of three coordinates.
+Then $\gamma=b=1$ and the coefficient $C_*$ in
+\eqref{integerconstant} admits rigorous numerical
+bounds. We give the reduction because the average
+of a count inside a positive part is sensitive to
+dependence across primes.
+
+The model law of $g$ gives mass $1/(\zeta(3)g^3)$
+at $g$. Hence $\Lambda$ has total mass $1/(2\zeta(3))$
+by harmonic summation. Under the normalized measure,
+membership of primes in $S$ is independent with
+probabilities $1/p$, by restricting $g$ in fixed
+congruence classes. At $p\notin S$ the hit test
+on a lift requires its three coordinates to vanish.
+Since $q$ is a unit at $p$, its effect on the uniform
+$W_p$ disappears. We can therefore use independent
+Haar variables $a_1,a_2,a_3$ on $\widehat\Z$ for the
+three required lift residues. Write the phase in
+\eqref{integerconstant} as $N+v$ with $N$ an independent
+Haar variable on $\widehat\Z$ for the integer part,
+and $v$ independent uniform on $[0,1]$. This means
+that we take the reductions of $N$ at each finite
+stage. Write $a_r,N_r$ for the representatives modulo
+$r$ in $[0,r)$ of a single $a$ and of $N$. Put
+\[
+  G_r(a,N,e)=r\mathbf1_{\{a_r<N_r+e\}}-N_r,\qquad
+  e=0,1.
+\]
+At cutoff $M$ put $P=\prod_{p\le M,\,p\notin S}p$ and
+\[
+    B_{j,M}=\frac1{\prod_{p\mid P}(1-p^{-3})}
+         \sum_{r\mid P}\frac{\mu(r)}{r^3}
+             \sum_{i=1}^3 G_r(a_i,N,\mathbf1_{\{i\le j\}}).
+\]
+Here $j$ counts the $T_i\le v$, and symmetry permits
+the first $j$ positions. Indeed the lift residues
+for a given $r$ form just one vector, and
+$T_i+(a_i)_r\le N_r+v$ is the test in $G_r$.
+Therefore, with $B_{j,\infty}$ given by the uniformly
+convergent limits,
+\begin{align}
+  \phi_j(u)&=\int_0^1\binom3j v^j(1-v)^{3-j}
+                               [3v-u]_+\,\dd v,\notag\\
+  c_M&=\frac{1}{2\zeta(3)}\sum_{j=0}^3\E\phi_j(B_{j,M}),
+                \qquad C_*=c_\infty .\label{gaussaverage}
+\end{align}
+Put
+\[
+ V_M=\prod_{p\le M}
+    \left(1+(1-1/p)\frac{p^2-1}{(p^3-1)^2}\right).
+\]
+We claim the error bound
+\begin{equation}\label{gausserror}
+       0\le C_*-c_M\le\frac{V_\infty-V_M}{6\zeta(3)}.
+\end{equation}
+For $l\mid r$, conditional on $N$ and the reduction
+of $a$ modulo $l$, the mean of $G_r(a,N,e)$ is
+$G_l(a,N,e)$. This follows by counting the members
+of one class modulo $l$ below $N_r+e$, including
+when $N_l+e=l$. Consequently $B_{j,M}$ is the
+conditional expectation of $B_{j,\infty}$ given
+$S,N$ and the $a_i$ up to $M$. Indeed the factors
+at larger primes integrate to their blank product,
+which cancels from the normalization.
+
+For squarefree $r,s$ with $l=\gcd(r,s)$ the two
+class tests for one coordinate are independent
+conditional on $N$ and $a\bmod l$. Each $G_r$ has
+mean $e$ conditional on $N$. The covariance of
+$G_r,G_s$ with the same $e$, averaged over $N$,
+is the variance of $G_l$, equal to $(l^2-1)/6$.
+In fact the conditional variance at $N$ is
+$b'(l-b')$ with $b'=(N_l+e)\bmod l$ uniform when
+$N$ varies. Different coordinates have zero covariance.
+Thus the mean of $B_{j,M}$ is $j$, and its variance
+is $(V_M-1)/2$. To see the product, for fixed $S$
+the double sum from $l^2$ contributes
+$\prod_{p\mid P}(1-2p^{-3}+p^{-4})$ before division
+by the squared blank product. After division each
+factor is $1+(p^2-1)/(p^3-1)^2$. The subtraction
+of one and the factor $3/6$ come from the covariance
+and the three coordinates. Average over $S$ to obtain
+the claim. In particular
+\[
+        \E(B_{j,\infty}-B_{j,M})^2=(V_\infty-V_M)/2.
+\]
+Each $\phi_j$ is convex with derivative Lipschitz
+of constant at most $1/3$, by the binomial probability
+bound in its integral. Conditional Jensen and Taylor
+bounds therefore give \eqref{gausserror}, since the
+linear term integrates to zero.
+
+The file \texttt{ContactWeights.lean} checks the count
+of lifts for the conditional mean of $G_r$ and the
+integer identity $6\sum_{b'=0}^{l-1}b'(l-b')=l^3-l$
+used in the variance calculation. The distributional
+and infinite-product steps are outside these checks.
+
+For $M=7$ the file \texttt{critical\_constant.py}
+gives
+\[
+                 0.1180303776\le C_*\le0.1180477330.
+\]
+It enumerates the independent prime choices and
+reductions of $N,a_i$ modulo $P$, integrating the
+polynomials defining $\phi_j$ with rational arithmetic.
+It uses $1+p^{-4}$ as an upper bound on the factors
+of $V_\infty$ beyond $100$ and the integral test
+for the remaining series and for $\zeta(3)$.
+
+The following computation of $\Delta_X$ is independent
+of these limiting bounds.
+\[
+\begin{array}{rcc}
+\toprule
+X&\Delta_X& X\Delta_X/\log X\ \text{(approximate)}\\
+\midrule
+4096&[0.000256637938,0.000256637939]&0.126379\\
+8192&[0.000156819302,0.000156819303]&0.142568\\
+16384&[0.000080914308,0.000080914309]&0.136613\\
+32768&[0.000045334884,0.000045334885]&0.142878\\
+\bottomrule
+\end{array}
+\]
+Write $x=g y$ with $y$ primitive. Count $y$ by
+its residue modulo $g$ using Möbius inversion on
+common divisors coprime to $g$, rejecting residues
+having a common prime factor with $g$. For each
+occupied record the model mass is
+$g^{-6}\prod_{p\nmid g}(1-p^{-3})$. The code in
+\texttt{critical\_cube.py} encloses the overlap
+by integer rounding with a tail bound for $\zeta(3)$
+and checks its histograms by direct enumeration for
+$X\le45$. Even at the largest tabulated side the
+normalized value exceeds the limiting upper bound
+by more than $20\%$. No speed of convergence in
+\eqref{residual} is asserted.
+\section{Natural precision at the first transition}\label{ordinarycritical}
+
+In the first transition the loss of a digit can be
+handled separately on the residues where it matters.
+Here $c$ is again the least codimension of the zero sets.
+
+\begin{theorem}\label{natural}
+Assume only \eqref{precision} on the rule, and suppose
+$\gamma\le1$ and $\gamma<c-1$. Then
+\[
+       \Delta_X^F\sim C_F X^{-\gamma}(\log X)^{b-1}
+                           \qquad(0<C_F<\infty).
+\]
+If $\gamma=1$ and $c\ge3$, the cube satisfies
+\[
+       \Delta_X\sim C_{\rm nat} X^{-1}(\log X)^b
+                           \qquad(0<C_{\rm nat}<\infty).
+\]
+Both conclusions apply to the gcd itself, with no
+extra precision at any prime.
+\end{theorem}
+
+For example, fix an integer $a\ge1$ and take all nine products
+of a generator from each of
+\[
+             (x^2,y^2,z^{2a+1}),\qquad (x-1,y,z).
+\]
+Use the ordinary gcd of their values. Then $\gamma=1$
+and $b=a$. Thus every positive integer power of the
+logarithm occurs for a zero set of just two rational
+points in dimension three. The second point genuinely
+requires exact order tests on the next digit.
+
+Indeed, the two branches are disjoint modulo every
+prime. At order at least $j\ge1$ their probabilities add to
+\[
+  p^{-2\lceil j/2\rceil-\lceil j/(2a+1)\rceil}+p^{-3j}.
+\]
+After multiplication by $p^j$, the first term is $1/p$
+exactly for $j=2,4,\ldots,2a$. All other contributions
+sum to $O_a(p^{-2})$, by grouping into blocks of
+length $2a+1$. Passing to exact orders costs
+$O_a(p^{-2})$ in sum, by the shift of one place.
+Thus the moment at one diverges and every positive
+moment below one converges. Proposition~\ref{mass}
+identifies this abscissa with $\gamma$. Applying its
+factorization proof directly with $a$ rational zeta
+factors of weights $2,4,\ldots,2a$ gives logarithmic
+multiplicity $a$, by uniqueness in \eqref{scaling}.
+The file \texttt{natural\_order.py} tests the local
+count directly in 33 cases. In 24 further cases it
+compares the first coefficient of the finite cube
+polynomial below with differences of actual counts.
+
+\begin{proof}[Proof of Theorem~\ref{natural}]
+We first give the estimates common to both sampling
+rules. Put $W=\max(2,\max_i w_i)$ and
+\[
+   R'_{p,1}=g_p,\qquad R'_{p,j}=R_{p,j}\quad(j\ge2).
+\]
+For some $\xi>0$,
+\begin{equation}\label{flagcost}
+  \sum_{p,j\ge1}p^{(\gamma+\xi)j}
+           \left(R'_{p,j}+\mathbf1_{\{j>W\}}A_{p,j}\right)<\infty .
+\end{equation}
+For $j\le W$ use \eqref{regbound} and $g_p\ll p^{-c}$.
+At $\xi=0$ the exponent is at most
+$1-c-(1-\gamma)j<-1$. For $j>W$ use
+$R'_{p,j}\le s_0 A_{p,j}$ and sum geometrically back
+from each exact order in \eqref{highorder}, whose
+proof uses only subadditivity and \eqref{gap}.
+In particular the proof of Lemma~\ref{freedigit}
+now applies also at $\gamma=1$.
+
+\paragraph{Separating the sensitive primes.}
+Use only records $(d,z)$ of positive model mass,
+with $z\in\{1,\ldots,d\}^n$. At $p^j\Vert d$ mark
+the prime if $j=1$ or the residue is sensitive in
+the sense of Section~\ref{smoothness}. Denote by $U$
+the set of marked primes, $P=\prod_{p\in U}p$, and put
+\[
+  v^0_{p,j}=u_{p,j}+R'_{p,j}+A_{p,j+1},\qquad
+  v^1_{p,j}=2^{s_0}R'_{p,j},\qquad
+  v(d,U)=\prod_{p^j\Vert d}v^{\mathbf1_{\{p\in U\}}}_{p,j}.
+\]
+At an unmarked prime the entire residue has order $j$
+and lies in $\mathcal B_{p,j}$ from
+Lemma~\ref{freedigit}. In fact no regular list reaches
+$j$ and no list reaches $j+1$. This gives a cover modulo
+$p^{j-1}$ of probability at most $v^0_{p,j}$.
+At a marked prime the residues themselves have
+probability at most $R'_{p,j}$ before order tests.
+Thus the records with fixed $d,U$ are covered by
+classes modulo
+\[
+                m=d\Big/\prod_{p\mid d,\ p\notin U}p
+\]
+of total probability at most $2^{-s_0|U|}v(d,U)$,
+and $m$ has the same prime support as $d$.
+
+The bound \eqref{perturbed} holds for $\sum_U v(d,U)$,
+even after weighting each term by
+\[
+           \left(\prod_{\substack{p^j\Vert d\\
+                            p\in U\ {\rm or}\ j>W}}p^j\right)^\xi .
+\]
+This follows by expanding the local sums and using
+\eqref{flagcost} and \eqref{deepsummable}. For $d\le X$
+discard groups with $B=X/m<X^\delta$. The product
+inside the parentheses then exceeds
+$X^{1-(W+1)\delta}$, since $d>X^{1-\delta}$ and
+$\prod_{p\mid d,\ p\notin U}p<X^\delta$.
+Exactly as after \eqref{highdyad}, the discarded sum
+of $v(d,U)$ is $o(L(X))$ for sufficiently small $\delta$.
+
+For the other groups compare sample and model by
+\eqref{mobtest} with $\theta=X/d$.
+The error in norm for each group is
+$O_\beta(\theta^{-\beta}v(d,U))$ for any $0<\beta<c-1$,
+apart from the same $O(X^{1-c})$ at $d=1$ as in
+Section~\ref{smoothcase}. Indeed apply
+Lemma~\ref{radicaltail} in each covering class with
+$T=\theta\le B$ for the sample, and the convergent
+squarefree sum $\sum_r r^\beta g(r)$ for the model.
+In a retained term $r\le\theta$, the discrepancy
+in norm is bounded by
+\begin{equation}\label{groupdisc}
+                  \ll (r/\theta)\, g(r)v(d,U).
+\end{equation}
+For the cube this is the proof of \eqref{retained},
+with the cost of the affine exclusions paid only at
+the marked primes. The same bound holds for $F$.
+On a translate modulo $dr$, in units of its step,
+the box discrepancy for a coset of an arbitrary
+finite-index subgroup is $O((\theta/r)^{n-1})$ in
+counts for any subbox of the support box. The projection
+induction of Section~\ref{below} gives this absolute
+bound also for short sides by using the upper bound
+$O(\theta/r)$ on all side lengths. Integrate against
+the mixed derivative in all coordinates of the
+rescaled smooth weight, whose $L^1$ norm is bounded.
+The normalization error is rapidly decreasing in $X$.
+
+\paragraph{The smooth law.}
+When $\gamma<1$ choose $\gamma<\beta<1$. Then
+\eqref{groupdisc} suffices to sum the retained
+discrepancies with power $\beta$ of $r/\theta$.
+When $\gamma=1$ we need a little more. Membership
+in the remaining selected tests inside a class modulo
+$dr$ is periodic modulo $P$ in the new coordinates.
+If $rP\le\theta$, sum the smooth Poisson estimate
+on the subclasses modulo $drP$. This gives the bound
+$O((rP/\theta)^2g(r)v(d,U))$. It also holds for
+$rP>\theta$ by \eqref{groupdisc}. Taking the geometric
+mean with weights $\epsilon$ and $1-\epsilon$ on
+this bound and \eqref{groupdisc}, respectively, gives
+\[
+           \ll (r/\theta)^{1+\epsilon}P^{2\epsilon}g(r)v(d,U).
+\]
+Choose $2\epsilon<\xi$ and $\beta=1+\epsilon<c-1$.
+In both cases summation over $r$ and then dyadic
+summation over $d\le X/H$ give \eqref{belowbound}
+for smooth sampling, by the weighted estimate above.
+
+For $X/H\le d\le HX$ the discard of groups with
+$B<X^\delta$ still costs $o_H(L(X))$, with a fixed
+factor depending on $H$ in the product bound.
+In the remaining covering classes use
+Lemma~\ref{radicaltail} with $T=M$ for the omitted
+outside primes. Its cost after summation is
+$O_H(M^{-\beta}L(X))$. Marked primes greater than
+$M$ in the selected orders cost at most $O_H(L(X))$
+times the tail of \eqref{flagcost} in model mass,
+by \eqref{marked}. As in Proposition~\ref{critoverlap}
+one can discard these residues from the overlap and
+restore them in the bounded kernel. At remaining large
+selected primes $\lambda_p=1$. At small selected
+primes keep the conditional draws and $\eta_M$ of
+Section~\ref{middle}, with the weighted lift count
+of Section~\ref{smoothcase}. For fixed $M$, $\eta_M$
+is bounded below by $\rho_* L_M^{-n}$ since each
+positive local test needs at most one more digit.
+Consequently the same uniform grid estimate applies
+to the weighted count inside the minimum. The proof
+of \eqref{constant}, including the smooth positivity
+argument of Section~\ref{smoothcase}, finishes this case.
+
+\paragraph{The cube at $\gamma=1$.}
+Put $N(X)=X^{-1}(\log X)^b$. The entire range $d>X$
+costs $O(L(X))$ in positive deficits. Choose
+$1<\beta<\min(2,c-1)$. For $d\le X$ the summed
+truncation error above is $O(L(X))$. The difference
+of the retained sample and model terms has norm
+$O(N(X))$, by \eqref{groupdisc} and
+\[
+  \sum_r r g(r)<\infty,\qquad
+  \sum_{d\le X,U}(d/X)v(d,U)\ll N(X).
+\]
+In this \emph{difference} omit terms with an outside
+prime $p>M$ dividing $r$ and groups with a marked
+prime $p>M$. The cost is at most $\epsilon_M N(X)$,
+where here and below $\epsilon_M\to0$, by the first
+series and \eqref{marked} with $v^1_{p,j}$.
+The positive part is Lipschitz, so this estimate
+suffices even if the two individual masses would be
+expensive to truncate. For fixed $M$ we may further
+omit $X/L_M<d\le X$ at cost $O_M(L(X))$ by
+\eqref{perturbed}. The remaining sieve now runs over
+all squarefree products of the allowed outside primes
+up to $M$, because $\theta\ge L_M$.
+
+Write $l=\theta\bmod L_M$ and $T=z/d$. Define
+\begin{align*}
+ h_M(z,d,\theta)
+  =L_M^{-n}\sum_{a\in\{0,\ldots,L_M-1\}^n}
+   &\prod_{p\le M}\mathbf1_{\{V_p(z+da)=v_p(d)\}}\\
+   &{}\cdot\sum_{i=1}^n
+     \left(L_M\mathbf1_{\{T_i+a_i\le l\}}-l\right).
+\end{align*}
+The tests are periodic in the lifts modulo $L_M$.
+On a retained residue the sample mass minus the model
+mass with just the indicated tests is
+\[
+        d^{-n}\left(\theta^{-1}h_M(z,d,\theta)
+                         +O_M(\theta^{-2})\right)
+\]
+by the cube polynomial, with constant term $\eta_M$
+inside each mass after removing $d^{-n}$. The higher
+degree terms cost $O_M(L(X))$ in sum.
+
+We need a bound independent of $M$ when restoring
+the omitted groups. For each compatible residue,
+\[
+      |h_M(z,d,\theta)|
+        \ll_n 2^{s_0|U\cap[2,M]|}\sum_r r g(r).
+\]
+To see this expand the outside tests by inclusion and
+exclusion. For given $r$ there are $r^n g(r)$ classes
+of $a\bmod r$. Within one such class the exclusions
+at small marked primes give at most
+$2^{s_0|U\cap[2,M]|}$ cosets with signs. For a nonempty
+coset of relative index $I$ in the class, its density
+is $r^{-n}/I$, and its projection in each coordinate
+is uniform on a progression of step at most $rI$
+dividing $L_M$. The mean of the corresponding centered
+indicator multiplied by $L_M$ is $O(rI)$ by interval
+counting. Multiplying by the density proves the bound.
+Hence $\sum_z d^{-n}|h_M|\ll v(d,U)$ in each group.
+
+The full model atom divided by $\eta_M$ is at most
+$d^{-n}$. When all marked primes are at most $M$
+it equals $d^{-n}(1+O(\sum_{p>M}g_p))$. Thus, using
+the last bound and \eqref{marked} also for the restored
+groups, we obtain
+\begin{equation}\label{naturalavg}
+ \Delta_X=\frac1X\sum_{\substack{d\le X\\\mu_d>0}}
+      d\mu_d\,\E_{z\mid d}\frac{[-h_M(z,d,X/d)]_+}{\eta_M}
+       + O(\epsilon_M N(X))+O_M(L(X)).
+\end{equation}
+
+For fixed $M$ replace $z/d$ by $T$ uniform in $(0,1]^n$
+and replace $z$ in the local tests by the common draws
+$W_p$ of Section~\ref{middle}, using the same residues
+$r_p$ for $\eta_M$. Indeed the proof with a free digit
+in Proposition~\ref{critoverlap} applies to these bounded
+functions. The comparisons with $l$ cut the grid into
+boundedly many boxes for fixed $M$, uniformly in $\theta$.
+Summing \eqref{marked} with multiplier $d$ up to $X$
+costs $O((\log X)^b)$ times the marked sum, so the
+same tail argument applies. Large orders at fixed
+small primes can likewise be discarded in the limit.
+For the remaining orders only fixed congruences of
+$d$ modulo the powers $p^{v_p(d)+1}$ are used.
+The expectations are Riemann integrable in $l$. Hence
+Lemma~\ref{phase} gives, after division by $N(X)$,
+the limiting coefficient
+\[
+      C_{\rm nat}=\lim_{M\to\infty}\frac1b
+          \int_{\widehat\Z}\frac1{L_M}\int_0^{L_M}
+                \E\frac{[-h_M]_+}{\eta_M}\,\dd\theta\,\dd\Lambda(q),
+\]
+where $d$ in the local tests is replaced by $q$.
+The inner limits form a Cauchy family by
+\eqref{naturalavg}. Conditional on $r_p,T$, each lift
+passes the tests with probability $\eta_M$ under the
+draws $W_p$. Thus the conditional mean of $h_M/\eta_M$
+is $\sum_i(\mathbf1_{\{T_i\le\{\theta\}\}}-\{\theta\})$.
+Jensen's inequality gives the same strictly positive
+lower bound after averaging as in \eqref{integerconstant}
+with $k=1$. This proves the theorem.
+\end{proof}
+
+\section{When is the logarithmic coefficient smallest?}\label{optimal}
+
+Stay with $\gamma=1$, $c\ge3$ and \eqref{precision}.
+Write $\Lambda_0=\Lambda(\widehat\Z)$ and set
+\[
+  \mathcal K=\frac b{\Lambda_0}C_{\rm nat},\qquad
+  \kappa_n=\int_0^1\E[nv-\operatorname{Bin}(n,v)]_+\,\dd v,
+\]
+where the expectation is of the positive part and
+$\operatorname{Bin}(n,v)$ is binomial. The normalization
+removes the leading mass of the model moduli. We
+characterize the remaining minimum in local terms.
+
+Given $p$ and $j\ge0$, take any residue $z\bmod p^j$
+with a positive chance of exact order $j$. For any
+representative of $z$ consider the set
+\[
+       E=\{a\in\mathbb F_p^n: V_p(z+p^j a)=j\}.
+\]
+It is well defined by the exact-order test. For $j=0$
+this is the set of nonhits, up to translation.
+Call $E$ balanced if each coordinate of a uniform
+element is uniform on $\mathbb F_p$. Equivalently
+every slice perpendicular to the same axis has the
+same cardinality. The definition is independent of
+the chosen representative.
+
+\begin{theorem}\label{minimum}
+One has $\mathcal K\ge\kappa_n$, with equality if
+and only if every such $E$ at every prime is balanced.
+The finite averages in the formula for $\mathcal K$
+increase to it with error $O(1/M)$ at cutoff $M$.
+In dimension three the infimum is $\kappa_3=5/18$
+and is never attained. In every dimension $n\ge4$
+the minimum is attained.
+\end{theorem}
+
+We give a more precise error bound. Draw $j$ at $p$
+with probabilities
+\begin{equation}\label{tiltlaw}
+     \frac{p^j u_{p,j}}{\tau_p},\qquad
+                 \tau_p=\sum_{l\ge0}p^l u_{p,l}.
+\end{equation}
+Then draw the conditional residue as in
+Section~\ref{middle} and form $E$. Define
+\[
+ d_i(E)=\sum_{t\in\mathbb F_p}
+       \left|\frac{\#\{a\in E:a_i=t\}}{|E|}-\frac1p\right|,
+ \qquad
+ V_{i,M}=\prod_{p\le M}\left(1+p^2\E d_i(E)^2\right).
+\]
+Here and below $\E d_i(E)^2$ is the second moment.
+Let $\mathcal K_M$ denote the normalized expression
+for $\mathcal K$ before passing to the limit in $M$,
+using the conditional laws even for a cutoff below a
+compulsory prime. An empty set of primes is allowed.
+Then
+\begin{equation}\label{optimalbound}
+  0\le \mathcal K-\mathcal K_M
+       \le\frac{2^n}{8n}\sum_{i=1}^n(V_{i,\infty}-V_{i,M}).
+\end{equation}
+
+\begin{proof}
+Under $\Lambda/\Lambda_0$ the orders at any finite
+set of primes are independent with laws \eqref{tiltlaw}.
+Indeed in \eqref{factor} fix the local measure at each
+of these primes to one atom, leaving the inverse zeta
+factors unchanged in $R_p$. The total mass of $R$
+is multiplied by the product of the displayed
+probabilities. The unrestricted scaling calculation
+then gives the claim, since the finite order conditions
+are congruences. No independence of the unit parts
+of $q$ is required.
+
+The products $V_{i,\infty}$ converge. For $j=0$
+the distance $d_i(E)$ is at most $2g_p$ by projecting
+a uniform point conditioned to avoid hits. For $j>0$
+it is zero unless the residue is sensitive. For large
+$p$ the excluded fraction on a compatible sensitive
+residue is at most $s_0/p$ by the affine description.
+Thus $d_i(E)\le 2s_0/p$ there. The probability of
+sensitivity at a positive order under \eqref{tiltlaw}
+is at most $\sum_{j\ge1}p^j R_{p,j}=O(p^{-2})$ for
+large $p$. For $j\le W$ use \eqref{regbound}. For
+$j>W$ use $R_{p,j}\le s_0 A_{p,j}$ and the good-prime
+argument of \eqref{highorder} with $\xi=0$, so that
+the total contact at least two gives $O(p^{-2})$.
+Consequently $p^2\E d_i(E)^2=O(p^{-2})$.
+
+\paragraph{A common probability space for all cutoffs.}
+Take $q$ with law $\Lambda/\Lambda_0$ and conditional
+residues at all primes, as above. Independently take a
+Haar integer $N\in\widehat\Z$ and use the small-prime
+draws $W_p$ of Section~\ref{middle}. Given $q$ and
+the residues, the allowed lifts at $p$ form a unit
+multiple of $E$ translated by a uniform vector,
+independently at different primes. Indeed $q/p^j$
+is a unit there and only the next digit of $W_p$
+is needed. Write $\alpha_{p,i}(t)$ for $p$ times the
+$i$th marginal probability at $t$ of a uniform
+allowed lift. It has average one. The functions
+$\alpha_{p,i}$ depend, given $q$ and the residues,
+only on the respective independent coordinate translations.
+Their mean absolute deviation from one over a period
+is $d_i(E)$.
+
+For $e\in\{0,1\}^n$ put $|e|=\sum_i e_i$ and write
+$N_m$ for the least nonnegative representative
+of $N$ modulo $m$. Set
+\[
+  Z_{e,M}=|e|+\sum_{i=1}^n
+     \sum_{0\le t<N_{L_M}+e_i}
+            \left(\prod_{p\le M}\alpha_{p,i}(t)-1\right).
+\]
+In the defining average of $h_M/\eta_M$, write
+$l=N_{L_M}+v$ with $v$ uniform in $(0,1)$, and
+$e_i=\mathbf1_{\{T_i\le v\}}$. The marginal law of
+the allowed lifts factors by Chinese remaindering.
+It follows that $h_M/\eta_M=Z_{e,M}-nv$ and
+\[
+  \mathcal K_M=\sum_{e\in\{0,1\}^n}\E\psi_e(Z_{e,M}),\qquad
+  \psi_e(u)=\int_0^1 v^{|e|}(1-v)^{n-|e|}[nv-u]_+\,\dd v .
+\]
+In particular $\mathcal K_1=\kappa_n$.
+
+\paragraph{An orthogonal expansion.}
+Expand $\prod_p\alpha_{p,i}-1$ in products of
+$\alpha_{p,i}-1$ over nonempty prime sets of product
+$r$. Each product has period $r$ and sum zero on
+that period. Its partial sum therefore stops at
+$N_r+e_i$ after full periods are removed. It does
+not change at larger cutoffs. Conditional on $q$,
+the residues and $N$, each summand so obtained
+has mean zero over the translations. Two different
+pairs $(r,i)$ give orthogonal summands, since one
+uses a centered translation variable absent in the
+other. The absolute value of a partial sum is at most
+half the sum of absolute values over a period, namely
+\[
+                         \frac r2\prod_{p\mid r}d_i(E_p)
+\]
+by Chinese remaindering, where $E_p$ denotes the set
+at $p$. Independence in \eqref{tiltlaw} now gives
+for $M'>M$
+\[
+   \E(Z_{e,M'}-Z_{e,M})^2
+       \le\frac14\sum_i(V_{i,M'}-V_{i,M}).
+\]
+Moreover $Z_{e,M}$ is the conditional mean of
+$Z_{e,M'}$ when only translations above $M$ are
+integrated out. Each $\psi_e$ is convex and has
+derivative Lipschitz with constant at most $1/n$.
+Conditional Jensen and the first-order Taylor
+bound give monotonicity and \eqref{optimalbound}
+on passing to the limit. The product estimate gives
+the stated rate.
+
+If all sets are balanced, the sums added to $|e|$
+vanish. Conversely any failure has positive probability
+at the corresponding prime under \eqref{tiltlaw}.
+For $e=0$ the term $r=p$ in a failing coordinate
+has positive second moment, as is seen on $N_p=1$.
+Thus $Z_{0,M}$ for $M\ge p$ has mean zero and positive
+variance. The convex function $\psi_0$ lies strictly
+above its tangent at zero for every positive argument,
+by the integral over $0<v<\min(1,u/n)$ for $u>0$.
+This forces a strict increase over $\kappa_n$.
+
+
+\paragraph{Attainment.}
+In dimension three the union of the zero sets is
+finite and nonempty. At arbitrarily large good split
+primes its reduction has between one and a fixed
+number of points, by the dimension bound and reduction
+of a closed point. The nonhits then have cardinality
+indivisible by $p$, so cannot be balanced.
+To approach the bound let $Y\ge2$ and choose a monic
+quadratic $P$ irreducible modulo every prime up to $Y$,
+by Chinese remaindering. Take the square of the gcd
+of $P(x),y,z$ as the modulus. This is also the ordinary
+gcd for the list of all pairwise products with repetitions.
+The two conjugate points are smooth over the algebraic
+closure before squaring the ideal. Blowing them up gives
+$\gamma=1$, $b=1$. At positive orders the entire last
+digit is free by \eqref{padded} applied to the unsquared
+list with doubled precision. For $j=0$ we have
+$g_p=0$ up to $Y$ and $g_p\le2p^{-3}$ thereafter.
+Thus $\mathcal K_Y=\kappa_3$ and \eqref{optimalbound}
+gives $\mathcal K-\kappa_3=O(Y^{-3})$ uniformly in
+the chosen quadratic. Direct integration yields
+$\kappa_3=5/18$.
+
+For $n\ge4$ use the square of the gcd of
+$x_1-x_4,x_2-x_4,x_3-x_4$. The center is smooth of
+codimension three, again giving $\gamma=b=1$.
+Every last-digit set is invariant under translation
+in the all-ones direction and is therefore balanced.
+\end{proof}
+
+More generally, adjoin one variable $t$ and replace
+each input $x_i$ by $x_i+t$. This realizes the
+minimum in the enlarged dimension for \emph{any}
+of the systems in Theorem~\ref{minimum}. Translation
+along $(-1,\ldots,-1,1)$ acts transitively on each
+coordinate of the last digit and preserves the
+tests. The transformation leaves the full model
+modulus law unchanged by Haar invariance. In particular
+it preserves $\gamma,b,\Lambda$ by \eqref{scaling}.
+Simply adjoining an unused variable to the same system
+also preserves that law but preserves any failure of
+balance. Thus even in a fixed dimension an integral
+unimodular change of the inputs can strictly decrease
+the leading constant while preserving the model law
+of the modulus.
+
+\section{The closed range of the coefficient}\label{range}
+
+The lower bound of Theorem~\ref{minimum} is the only
+restriction on the closure of the range. Even the
+degrees and the geometry over $\Q$ can be held fixed
+up to affine equivalence.
+
+\begin{theorem}\label{dense}
+For each $n\ge3$ the values of $\mathcal K$ for
+\begin{equation}\label{linearfamily}
+                Q(x)=\gcd(Ax_1+1,Bx_2,Bx_3)^2,
+       \qquad A,B\in\Z_{>0},\quad \gcd(A,B)=1 ,
+\end{equation}
+are dense in $[\kappa_n,\infty)$. One can take $A,B$
+squarefree. All these systems have $c=3$ and
+$\gamma=b=1$. They can also be expressed as ordinary
+gcds of lists of quadratic polynomials.
+\end{theorem}
+
+Each system is fixed before $X$ tends to infinity.
+The density is for the normalized coefficient, since
+the mass $\Lambda_0$ can itself change substantially.
+We will use a first absolute moment of a count of
+reduced residues with both position and length random.
+For background on moments of reduced residue counts
+in intervals see Montgomery and Vaughan \cite{mv}.
+We give the particular lower bound we need directly.
+
+\begin{lemma}\label{lac}
+Let $s$ be sufficiently large and $D$ a set of $s$
+primes greater than $s^2$, with successive ratios at
+least four. Put $R=\prod_{p\in D}p$. Let $N$ be uniform
+in $\{0,\ldots,R-1\}$, and independently let $a_p$
+be independent uniform residues modulo $p$. Then
+\[
+  \E\left|\sum_{0\le t<N}
+       \left(\prod_{p\in D}\frac{p}{p-1}
+                           \mathbf1_{\{t\ne a_p\bmod p\}}-1\right)
+           \right|\gg\sqrt{s}.
+\]
+\end{lemma}
+
+\begin{proof}
+Call the sum $D_N$. For fixed $N$ take phases
+$\phi_p$ making $\sum_{t<N}\cos(2\pi t/p-\phi_p)$
+equal to $|\sum_{t<N}\exp(2\pi i t/p)|$.
+Test against
+\[
+       F_N(a)=\prod_{p\in D}
+        \left(1-\frac{i}{\sqrt s}\cos(2\pi a_p/p-\phi_p)\right),
+              \qquad |F_N|\le\exp(1/2).
+\]
+Averaging over the $a_p$ gives
+\[
+  \E_a D_N F_N=\sum_{0\le t<N}
+      \left(\prod_{p\in D}
+       \left(1+\frac{i\cos(2\pi t/p-\phi_p)}{\sqrt s(p-1)}\right)-1\right).
+\]
+After averaging also over $N$, the linear terms in
+the imaginary part contribute at least $\sqrt s/(2\pi)$.
+Indeed the geometric sum at $p$ has modulus
+$|\sin(\pi N/p)|/\sin(\pi/p)$ and the numerator
+has average at least its mean square $1/2$.
+
+For a subset of size $h\ge3$ with least prime $p_0$,
+expand the cosines into exponentials. Every frequency
+$\sum\pm1/p$ has distance at least $2/(3p_0)$ from
+the integers, since the terms after the first have
+absolute sum at most $1/(3p_0)$. Thus each geometric
+sum is $O(p_0)$, uniformly in $N$. The product of
+the remaining denominators bounds the combined
+higher odd terms by
+\[
+       \ll\sum_{h=3}^s\binom sh s^{-h/2}(s^2-1)^{1-h}
+                 =o(1).
+\]
+The even terms are real. The uniform bound on $F_N$
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+The three forms define a smooth affine center of
+codimension three. Blowing it up gives the stated
+parameters. Equivalently take all pairwise products
+of the three forms including squares and use the gcd
+itself. At every selected positive order the whole
+last digit is free.
+
+Given a finite set $S$ of primes at most $Y$, choose
+$B=\prod_{p\in S}p$ and $A=\prod_{p\le Y,\ p\notin S}p$.
+At $p\mid A$ there is no hit. At $p\mid B$ a hit
+requires just $Ax_1+1\equiv0\bmod p$. The probability
+that the underlying gcd is divisible by $p^l$ is
+$p^{2-3l}$ for $l\ge1$. Consequently
+\[
+        \tau_p=1-p^{-1}+(1-p^{-3})\sum_{l\ge1}p^{2-l}
+               =p+2 .
+\]
+Under \eqref{tiltlaw} the nonhit case $j=0$ occurs
+independently at these primes with probabilities
+$\delta_p=(1-1/p)/(p+2)$. Call their random subset
+$D\subset S$. Only the first coordinate contributes
+a nonconstant marginal. At $p\in D$ this marginal
+has density $p\mathbf1_{\{t\ne a_p\bmod p\}}/(p-1)$
+with $a_p$ uniform and independent, because translation
+absorbs the location of the excluded class.
+
+The value $\mathcal K_Y$ hence depends only on $S$.
+Denote it by $K(S)$. The orthogonal expansion and
+convexity proof of Theorem~\ref{minimum} work for
+arbitrary nested finite sets of primes. In particular
+$K$ increases under inclusion, in the weak sense.
+For this first coordinate the factors in $V_{1,Y}$
+are $1+4\delta_p$ at $p\in S$ and one elsewhere.
+For $p>Y$ the hit probability is $p^{-3}$, so for
+fixed $S$ the difference between $\mathcal K$ and
+$K(S)$ is $O_n(V_{1,Y}Y^{-3})$ by \eqref{optimalbound}.
+Thus every $K(S)$ is in the closure in the theorem.
+
+We show that $K(S)$ is unbounded even using only
+primes above an arbitrary starting point. For $e=0$
+the variable $Z_{0,Y}$ conditional on $D$ is the
+sum in Lemma~\ref{lac}, with the period reduced to
+the product of the primes of $D$. Given $D$, we may
+keep any subset $D'\subset D$ chosen without seeing
+the translations or $N$. Conditional expectation over
+the other translations replaces the corresponding
+densities by one, so the first absolute moment can
+only decrease. Reduction of $N$ modulo the smaller
+period preserves uniformity.
+
+Fix large $s$ and start above $s^2$. Among the three
+classes of dyadic blocks $[2^j,2^{j+1})$ by $j\bmod3$,
+at least one has divergent sum of prime reciprocals,
+by Euler's theorem. For $S$ consisting of all primes
+from the starting point to an increasing cutoff, the
+number of occupied blocks in that class tends to
+infinity in probability. Indeed their occupations
+are independent, and each occupancy probability is
+at least $1-\exp(-\sum\delta_p)$ within the block,
+comparable to $\sum\delta_p$ since the block sum is
+bounded. The variance of the count is at most its
+diverging mean. With probability tending to one
+we may thus keep one prime from each of $s$ occupied
+blocks. The ratios are at least four. Lemma~\ref{lac}
+gives $\E|Z_{0,Y}|\gg\sqrt s$ for large enough cutoff.
+Since $Z_{0,Y}$ has mean zero and
+$\psi_0(u)\ge[-u]_+/(n+1)$, this forces unboundedness.
+
+Finally add the primes one by one in increasing order.
+The increment at $p$ is bounded by the finite version
+of \eqref{optimalbound}, hence by
+\[
+       \ll_n \delta_p\prod_{l<p,\ l\ {\rm prime}}(1+4\delta_l)
+                         \ll_n p^{-1}(\log(2p))^{4\exp(1)}=o(1).
+\]
+For the last estimate use
+$\sum_{l<p,\ l\ {\rm prime}}1/l
+ \le\exp(1)\log\zeta(1+1/\log p)$.
+Starting sufficiently far out makes every increment
+as small as desired. Starting at $K(\varnothing)=\kappa_n$
+and crossing any prescribed larger value proves density.
+\end{proof}
+
+
+For a finite check in dimension three,
+\texttt{range\_checks.py} obtains
+\[
+ K(\varnothing)=\frac5{18},\qquad
+ K(\{2\})=\frac{1901}{6480},\qquad
+ K(\{2,3\})=\frac{238799}{777600},\qquad
+ K(\{2,3,5,7,11\})\simeq0.331940 .
+\]
+Conditional on the random subset $D$, the discrepancy
+in the first coordinate is a difference of two values
+of the cumulative discrepancy for reduced residues.
+The endpoints are independent and uniform modulo
+$\prod_{p\in D}p$, since the initial translation and
+the length are independently uniform there, even
+with the extra unit of length for $e_1=1$. The code
+uses the histogram of these values and checks it
+against direct interval counts at small moduli.
+These are finite averages before restoring the primes
+above the cutoff.
+
+\section{Growth along the primorials}\label{growth}
+
+One can also determine the speed of escape to infinity
+in Theorem~\ref{dense}. For $Y\ge2$ write $P_Y=\prod_{p\le Y}p$.
+Write $\mathcal K(A,B)$ for the normalized coefficient
+in \eqref{linearfamily}.
+
+\begin{theorem}\label{primorialgrowth}
+In every fixed dimension $n\ge3$,
+\begin{equation}\label{growthrate}
+ \mathcal K(1,P_Y)
+  \sim\frac1{\sqrt{12\pi}}
+       \prod_{p\le Y}\left(1+\frac{1-1/p}{p+2}
+                         \left(\sqrt{\frac{2p}{p-1}}-1\right)\right)
+  \sim c_0(\log Y)^{\sqrt2-1}
+\end{equation}
+for an absolute constant $c_0>0$.
+\end{theorem}
+
+The order of limits is important. This is growth of
+a coefficient obtained after taking $X\to\infty$ at
+fixed $Y$. We first prove a normal limit for a random
+modulus. In moment calculations for coprime residues
+one encounters sums of fractions constrained to be
+integers, as in Montgomery and Vaughan \cite{mv}
+and Bloom and Kuperberg \cite{bk}. Here the randomness
+of the set of available denominator primes allows
+us to separate all the large prime factors of those
+fractions at once.
+
+For a squarefree $R$ let $G_R$ be the unique mean-zero
+function on $\Z/R\Z$ with
+\[
+    G_R(t+1)-G_R(t)
+        =\frac R{\varphi(R)}\mathbf1_{\{\gcd(t,R)=1\}}-1 ,
+\]
+where $\varphi$ is Euler's totient. Write
+$A_R=R/\varphi(R)$ and $\omega(R)=\#\{p:p\mid R\}$.
+
+\begin{theorem}\label{randommod}
+Let $R$ be the product of a random subset of the primes
+up to $Y$, independently included with fixed probabilities
+$\pi_p=\lambda/p+O(p^{-2})$ for some $\lambda>0$.
+Given $R$ let $U$ be uniform modulo $R$. Then the
+conditional law of $G_R(U)/\sigma_R$, where
+\[
+       \sigma_R^2=\E(G_R(U)^2\mid R)
+           =\frac{2^{\omega(R)} A_R-1}{12},
+\]
+converges weakly in probability to the standard normal
+law as $Y\to\infty$. At $R=1$ use point mass at zero.
+Here convergence means convergence in probability
+of the conditional integrals of every fixed bounded
+continuous function.
+\end{theorem}
+
+\begin{proof}
+Use normalized Fourier coefficients. For a nonzero
+frequency $h/d$ in lowest terms, $d\mid R$,
+$-d/2<h\le d/2$, the coefficient of $G_R$ is
+\begin{equation}\label{freqcoef}
+         \frac{\mu(d)}{\varphi(d)(\exp(2\pi i h/d)-1)} .
+\end{equation}
+Indeed on the right of the difference equation the
+average over the reduced residues factors, with
+each nontrivial local character contributing
+$-1/(p-1)$. For denominator $d>1$ the sum of
+$|1-\exp(2\pi i h/d)|^{-2}$ over primitive numerators
+is $d^2\prod_{p\mid d}(1-p^{-2})/12$. For all
+nonzero numerators together the sum is $(d^2-1)/12$,
+by Parseval on $t/d$ for $0\le t<d$. Indeed $t/d$
+has nonzero Fourier coefficients of modulus
+$1/(d|1-\exp(2\pi i h/d)|)$ and variance
+$(d^2-1)/(12d^2)$. Group by reduced denominators
+and invert to obtain the primitive formula.
+Parseval in \eqref{freqcoef} therefore gives the
+variance in the theorem, since the local factors
+after adjoining the empty divisor are
+$1+(p+1)/(p-1)=2p/(p-1)$.
+The program \texttt{range\_checks.py} checks twice
+this variance by the two-endpoint counts for every
+divisor of $2310$.
+
+Put $L=\log\log Y$, $T=\exp(L^2)$ and
+$H=\lceil(\log Y)^2\rceil$. With probability tending
+to one,
+\begin{equation}\label{usual}
+ \omega(R)=(\lambda+o(1))L,\qquad
+ \omega(\gcd(R,P_T))=o(L),\qquad \log A_R=o(L).
+\end{equation}
+Indeed the first count has mean $\lambda L+O(1)$
+and variance $O(L)$ by the prime harmonic sum.
+The second has mean $O(\log L)$ and $\log A_R$
+has bounded mean. One may use $L^{3/4}$ for each
+absolute error or upper bound here. Omit the
+frequencies $|h|>H$. Their squared norm is
+$O(2^{\omega(R)}A_R^2/H)=o(\sigma_R^2)$ on
+\eqref{usual}, since \eqref{freqcoef} is bounded by
+$O(A_R/|h|)$.
+
+\paragraph{Separating a large prime.}
+Fix an integer $k\ge1$. With probability tending
+to one, in every relation
+\begin{equation}\label{relation}
+           \sum_{i=1}^{m}h_i/d_i\in\Z,\qquad 1\le m\le k ,
+\end{equation}
+among the retained frequencies, for each $p>T$
+the subsum over $p\mid d_i$ is zero as a real number.
+To prove this fix the set of prime divisors with
+one such prime removed, of product $R'$, and
+put $d_i=d'_i p^{e_i}$ with $d'_i\mid R'$ and
+$e_i\in\{0,1\}$. A violation requires
+\[
+       \frac1p\sum_{e_i=1}h_i/d'_i+\sum_{e_i=0}h_i/d'_i=a,
+               \qquad |a|\le k,\quad a\in\Z,
+\]
+with nonzero coefficient of $1/p$. Thus the tuple
+and $a$ determine at most one possible prime.
+For each fixed $R'$ the number of candidates is
+$O_k((4H\,2^{\omega(R')})^k)$.
+In the probability sum, $R'p$ has weight at most
+$O(1/T)$ times the weight of $R'$, since the odds
+at the removed prime are $\pi_p/(1-\pi_p)$.
+Summing over $R'$ gives probability at most
+\[
+    \ll_k T^{-1} H^k \E 2^{k\omega(R)}
+                    \le \exp(-L^2+O_k(L))=o(1),
+\]
+where the moment is bounded by multiplying the
+Bernoulli factors. This proves the assertion.
+
+Group the retained Fourier terms by
+$D=d/\gcd(d,P_T)$ and write the resulting real
+sums as $G_D^*(U)$. Each is centered. On the event
+just proved, every relation \eqref{relation} splits
+into integer relations separately in each group.
+Indeed split at one large prime and apply the same
+assertion to each of the shorter relations whenever
+a further split is possible. Hence, through order
+$k$, the moments of $\sum_D G_D^*(U)$ coincide
+exactly with those of $\sum_D G_D^*(U_D)$ for
+independent uniform copies $U_D$. This follows by
+expansion, since a character average is the indicator
+that the sum of its frequencies is integral.
+
+Each group has supremum bounded by
+\[
+        O\big(2^{\omega(\gcd(R,P_T))} A_R\log(2H)\big)
+                =\exp(o(L))=o(\sigma_R)
+\]
+on \eqref{usual}. The sum of the variances is
+$(1+o(1))\sigma_R^2$ by disjoint Fourier supports.
+The independent sums divided by $\sigma_R$ therefore
+have Gaussian moments of every fixed order. In the
+moment expansion singletons give zero, a multiplicity
+$r\ge3$ costs at most the normalized variance times
+the maximal normalized supremum to power $r-2$,
+and the pairings give the Gaussian terms since the
+maximal normalized variance tends to zero.
+Thus every fixed moment of the normalized truncated
+sum converges in probability to its Gaussian value.
+The method of moments applies by extracting from
+any subsequence a further subsequence on which all
+these moments converge almost surely, since the
+normal law is moment determinate. The omitted terms
+tend to zero in conditional mean square after
+normalization, in probability. This proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{primorialgrowth}]
+Take $S$ to consist of all primes up to $Y$.
+In the representation for $K(S)$ let $R$ be the
+product of the primes of the random subset $D$.
+Its prime probabilities are $\delta_p$ from the
+proof of Theorem~\ref{dense}. For each binary vector
+$e$, the conditional law of $Z_{e,Y}-|e|$ is that of
+$G_R(U)-G_R(U')$ with $U,U'$ independent uniform
+residues modulo $R$, by the two-endpoint observation
+above. The orientation of the difference has no
+effect. Since $|nv-|e||\le n$, taking the positive
+part and averaging gives
+\[
+        K(S)=\frac12\E |G_R(U)-G_R(U')|+O(n).
+\]
+Here the factor $1/2$ follows by symmetry.
+
+Write $w_R=\sqrt{2^{\omega(R)}A_R}$ and change the
+probability of $R$ by the factor $w_R/\E w_R$.
+The new law is still a product, with prime probabilities
+\[
+   \frac{\delta_p\sqrt{2p/(p-1)}}
+        {1+\delta_p(\sqrt{2p/(p-1)}-1)}
+               =\sqrt2/p+O(p^{-2}).
+\]
+Theorem~\ref{randommod} under this law implies
+\[
+       \frac{\E(|G_R(U)-G_R(U')|\mid R)}{2w_R}
+                    \ \longrightarrow\ \frac1{\sqrt{12\pi}}
+                  \qquad\text{in probability}.
+\]
+Indeed conditional independence gives the difference
+of two independent standard normals in the limit
+after division by $\sigma_R$. Its first absolute
+moment is $2/\sqrt\pi$, the conditional second moments
+are bounded, and $\sigma_R/w_R\to1/\sqrt{12}$ in
+probability. The displayed ratios are uniformly bounded
+by Cauchy--Schwarz, so we can take expectations under
+the new law. The original expectation $\E w_R$ is
+exactly the product in \eqref{growthrate}. Its stated
+asymptotic follows by factoring out the Mertens
+product to power $\sqrt2-1$, leaving positive factors
+$1+O(p^{-2})$. In particular the bounded additive
+error is negligible. The tail above $Y$ costs
+$O_n(Y^{-3}\prod_{p\le Y}(1+4\delta_p))=o(1)$ as
+in Theorem~\ref{dense}. This proves \eqref{growthrate}.
+\end{proof}
+
+\subsection{Ordinary integer moduli}
+
+For almost all moduli one gets a limit for the
+usual counting error without any independent selection
+of primes. For $m\ge2$ write $a_m=m/\varphi(m)$ and
+\[
+  D_m(u)=\#\{1\le t\le u:\gcd(t,m)=1\}-u/a_m,\qquad
+  s_m^2=\frac{2^{\omega(m)}a_m-1}{12a_m^2}.
+\]
+Here $\omega$ counts distinct prime factors.
+
+\begin{corollary}\label{ordinarynormal}
+Let $\Phi_{\rm G}$ be the standard normal distribution
+function. For every $\epsilon>0$ the proportion of
+integers $2\le m\le Y$ for which
+\[
+  \sup_{x\in\R}\left|
+      \frac1m\#\left\{0\le u<m:
+        \frac{D_m(u)-1/(2a_m)}{s_m}\le x\right\}
+                         -\Phi_{\rm G}(x)\right|>\epsilon
+\]
+tends to zero. Here $u$ ranges over integers.
+\end{corollary}
+
+\begin{proof}
+Put $R=\rad(m)$. The function $D_m$ has period $R$
+on the integers by periodic continuation. The sum
+of $D_m(u)$ and $D_m(m-1-u)$ is $1/a_m$ by reflection
+of the reduced residues. Therefore its mean is
+$1/(2a_m)$ and the centered function equals
+$G_R(u+1)/a_m$ by the difference equation.
+
+Take $m$ uniform up to $Y$, including $1$ for convenience.
+The proof of Theorem~\ref{randommod} uses independence
+of prime choices only in \eqref{usual} and the separation
+of a large prime. For \eqref{usual} with $\lambda=1$,
+$\E\omega(m)=L+O(1)$ by summing
+$\lfloor\lfloor Y\rfloor/p\rfloor/\lfloor Y\rfloor$.
+The second factorial moment is at most
+$(\sum_{p\le Y}1/p)^2$, by counting multiples of
+products of two distinct primes. Thus the variance
+is $O(L)$. The other two expectation bounds follow
+from $\Prob(p\mid m)\le1/p$.
+
+For separation, a violating tuple and a prime $p>T$
+as in \eqref{relation} give a squarefree number
+$r=\operatorname{lcm}_i d'_i\le Y$ with $pr\mid m$.
+For given $r$ the earlier counting argument gives at
+most $O_k((4H\,2^{\omega(r)})^k)$ possible primes,
+because each $d'_i$ divides $r$ and the coefficient
+of $1/p$ is nonzero. Each costs at most $1/(Tr)$
+in probability. Thus the total cost is
+\[
+ \ll_k \frac{H^k}{T}
+     \sum_{\substack{r\le Y\\r\ {\rm squarefree}}}
+                   \frac{2^{k\omega(r)}}r
+ \le \frac{O_k(H^k)}{T}\prod_{p\le Y}(1+2^k/p)=o(1).
+\]
+The remaining conditional moment proof applies
+unchanged. Weak convergence in probability to the
+continuous normal law implies the displayed uniform
+version by using a fixed finite grid of normal
+quantiles and monotonicity.
+\end{proof}
+
+\paragraph{Data and code.}
+The \LaTeX{} source, verification files, programs and
+numerical results are in the
+\href{https://github.com/Kohze/canonical-thresholds-common-prime-divisors}{public GitHub repository}
+for this paper. The paper and accompanying files are
+licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proposed deductions, wrote
+this text and the checks, and compared the hypotheses with public
+theorem statements. The arguments and claims to novelty
+require independent review.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{bhargava} M. Bhargava,
+\href{https://arxiv.org/abs/1402.0031}{The geometric
+sieve and the density of squarefree values of invariant
+polynomials}, arXiv:1402.0031, Theorem 3.3.
+\bibitem{bk} T. F. Bloom and V. Kuperberg,
+\href{https://arxiv.org/abs/2312.09021}{Odd moments and adding fractions},
+arXiv:2312.09021.
+\bibitem{cheb} \href{https://encyclopediaofmath.org/wiki/Chebotarev_density_theorem}{Chebotarev density theorem},
+\emph{Encyclopedia of Mathematics}, strong form.
+\bibitem{dsg} M. du Sautoy and F. Grunewald,
+\href{https://arxiv.org/abs/math/0011267}{Analytic properties
+of zeta functions and subgroup growth},
+\emph{Ann. of Math.} \textbf{152} (2000), 793--833.
+\bibitem{ff} J. L. Fernández and P. Fernández,
+\href{https://arxiv.org/abs/1305.0536}{On the probability
+distribution of the gcd and lcm of $r$-tuples of integers},
+arXiv:1305.0536.
+\bibitem{prime} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/prime-multiplicities-additive-triples/releases/tag/v1.0.0}{Prime multiplicities in additive triples},
+preprint, 2027, Theorem 15.
+\bibitem{height} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/height-threshold-common-prime-divisors/releases/tag/v1.0.0}{A height threshold for common prime divisors},
+companion manuscript, 2027.
+\bibitem{hb} D. R. Heath-Brown,
+\href{https://arxiv.org/abs/1601.04493v3}{A new $k$-th
+derivative estimate for exponential sums via Vinogradov's
+mean value}, arXiv:1601.04493v3.
+\bibitem{ray} S. Gun, O. Ramaré and J. Sivaraman,
+\href{https://arxiv.org/abs/2208.06602}{Counting ideals
+in ray classes}, Theorem 1,
+\href{https://doi.org/10.1016/j.jnt.2022.08.005}{doi:10.1016/j.jnt.2022.08.005}.
+\bibitem{km} Z. Kabluchko and A. Marynych,
+\href{https://arxiv.org/abs/2311.05369}{Divisibility properties of polynomial expressions of random integers},
+Theorem 3.1 and Remark 3.2,
+\href{https://doi.org/10.1016/j.jnt.2024.01.017}{doi:10.1016/j.jnt.2024.01.017}.
+\bibitem{langweil} K. S. Kedlaya,
+\href{https://kskedlaya.org/weil-cohom/chapter-8.html}{The Lang--Weil estimate},
+\emph{Weil cohomology in practice}, Chapter 8.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\href{https://annals.math.princeton.edu/1986/123-2/p04}{On the distribution of reduced residues},
+\emph{Ann. of Math.} \textbf{123} (1986), 311--333,
+\href{https://doi.org/10.2307/1971274}{doi:10.2307/1971274}.
+\bibitem{petermann} Y.-F. S. Pétermann,
+\href{https://jtnb.centre-mersenne.org/item/JTNB_1991__3_2_311_0.pdf}{Oscillations d'un terme d'erreur lié à la fonction
+totient de Jordan}, \emph{Séminaire de Théorie des
+Nombres de Bordeaux} \textbf{3} (1991), 311--335.
+\bibitem{pst} B. Poonen and M. Stoll,
+\href{https://math.mit.edu/~poonen/papers/pennstate.pdf}{A local-global principle for densities},
+Lemmas 1--2.
+\bibitem{veys} W. Veys and W. A. Zúñiga-Galindo,
+\href{https://arxiv.org/abs/math/0601336}{Zeta functions for
+analytic mappings, log-principalization of ideals, and
+Newton polyhedra}, arXiv:math/0601336.
+\bibitem{wlod} J. W{\l}odarczyk,
+\href{https://arxiv.org/abs/math/0401401v1}{Simple Hironaka
+resolution in characteristic zero}, arXiv:math/0401401v1.
+\end{thebibliography}
+\end{document}
