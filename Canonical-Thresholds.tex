@@ -91,7 +91,10 @@ starting point has variance asymptotic to
 $\varphi(m)/(6m)$ times the number of squarefree
 divisors of $m$ up to $H$ for almost all $m\le Y$.
 We give a joint normal approximation at any fixed
-number of such lengths.
+number of such lengths. On one record, fitting the
+cumulative counts by a line gives asymptotically
+standard normal studentized residuals and estimates
+half the terminal variance.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -4757,6 +4760,213 @@ The requirement $H\to\infty$ cannot simply be dropped.
 At length one the ratio is $6(1-\pi_m)$, at least
 three for every even modulus.
 
+\section{A temporal normal law from one record}\label{temporal}
+
+Observe the $n$ indicators of coprimality to $m$ at
+$U,\ldots,U+n-1$. Neither $m$ nor $U$ is supplied.
+How closely do the cumulative counts follow a straight
+line, and what can be learned from the residuals?
+This asks for a distribution over times along one
+record. For the temporal viewpoint in circle rotations
+see Dolgopyat and Sarig \cite{ds}. For a different
+functional limit problem involving a varying sieve
+cutoff and blocks of starting points see Pouly \cite{pouly}.
+
+As in Section~\ref{commonlength}, $m$ is uniform up to
+$Y$ and $U$ is uniform modulo $m$ given $m$. Let
+$n=n(Y)\to\infty$ be a prescribed integer. On a
+deterministic list of prefix lengths $1\le h_i\le n$
+put $x_i=h_i/n$. Write $M$ for the list size and suppose
+\[
+           \nu_Y=M^{-1}\sum_{i=1}^M\delta_{x_i}
+                       \ \Longrightarrow\ \nu
+\]
+for a nonatomic probability measure $\nu$ on $[0,1]$.
+In particular $M$ can diverge arbitrarily slowly.
+Fit $C_m(h_i)$ by $\widehat a+\widehat p h_i$ by least
+squares with intercept. Denote the residuals by $r_i$
+and set $\widehat s^2=M^{-1}\sum_i r_i^2$. The design
+is eventually nonsingular. Write $\mathcal N$ for the
+standard normal law and $W_2$ for quadratic Wasserstein
+distance with Euclidean ground metric.
+
+\begin{theorem}\label{onetrace}
+Suppose $n\le Y^A$ for a fixed $A>0$, or use the full
+list $1,\ldots,n$ with no upper bound on $n$. Put
+\[
+     s^2=\frac{\pi_m D_m^*(n)}{12}.
+\]
+In probability over $(m,U)$,
+\begin{align}
+  \frac{n(\widehat p-\pi_m)}s&\to0,\qquad
+                  \widehat s^2/s^2\to1,\label{fitstats}\\
+ W_2\left(\frac1M\sum_i\delta_{(x_i,r_i/\widehat s)},
+                       \nu\otimes\mathcal N\right)&\to0 .
+                                                     \label{fitlaw}
+\end{align}
+The conditional law given $m$ of $\widehat a/\widehat s$
+converges weakly to $\mathcal N$ in probability over
+$m$. Use zero for ratios with zero fitted scale.
+For $n\le Y^A$, $2\widehat s^2/\operatorname{Var}_U C_m(n)
+\to1$ in probability with the same convention.
+\end{theorem}
+
+Thus even the location of a sampled prefix in the
+record disappears from the limiting residual distribution.
+The statements in probability also hold for all but a
+vanishing fraction of moduli with conditional failure
+probability tending to zero, by Markov's inequality.
+Only a single starting point is sampled. The conclusion
+does require a typical start. For example choose
+$n=\lfloor\sqrt{\log\log Y}\rfloor$. With probability
+tending to one $m$ has at least $n$ distinct prime
+factors. By assigning one to each position and using
+the Chinese remainder theorem one can choose a start
+making the entire record zero.
+
+\begin{proof}
+First suppose $n\le Y^A$. Define the random probability
+measure
+\[
+ P=\frac1M\sum_i\delta_{(x_i,Z(h_i))},\qquad
+ Z(h)=\frac{C_m(h)-\pi_m h}{s}.
+\]
+We prove that its law conditional on $m$, on the space
+of measures with the $W_2$ metric, converges weakly in
+probability to the law of
+\begin{equation}\label{randommeasure}
+                 \nu\otimes\mathcal N(B,1),
+                     \qquad B\sim\mathcal N .
+\end{equation}
+Here $\mathcal N(b,v)$ denotes a normal law of mean
+$b$ and variance $v$.
+
+\paragraph{Finite samples from the empirical measure.}
+For every deterministic $h/n\to c\in(0,1]$,
+$D_m^*(h)/D_m^*(n)\to1$ in probability. Indeed use
+$X=\min(n,Y)$ and the same prime list for both
+thresholds in \eqref{partialD}. Their logarithmic
+locations differ by $o(1)$ and the limit distribution
+is continuous with positive mass below the threshold.
+Consequently, for any fixed $k$ and $h_j/n$ converging
+to distinct positive locations, Theorem~\ref{jointlength}
+applied also to the distances between locations gives
+the conditional limit
+\[
+        (Z(h_j))_{j=1}^k\ \Longrightarrow\
+        (B+E_j)_{j=1}^k ,
+\]
+where $B,E_1,\ldots,E_k$ are independent standard
+normals. The diagonal covariances tend to two and
+the others to one.
+
+Sample $k$ indices independently with replacement,
+independently of $(m,U)$. Couple their locations by
+quantiles with $k$ independent samples from $\nu$.
+Almost surely the locations converge and the limits
+are distinct and positive. For bounded continuous
+test functions $f_j$ of location and value, the
+conditional expectations given $m$ of
+$\prod_j\int f_j\,\dd P$ therefore converge in
+probability to the corresponding mixed moments of
+\eqref{randommeasure}. Indeed first fix the quantiles,
+use boundedness to upgrade convergence in probability
+over $m$ to convergence in mean, then integrate in
+the quantiles. This identifies the law in the weak
+topology on measures. In detail, extract from any
+subsequence one with almost sure convergence of all
+mixed moments for a countable convergence-determining
+family of bounded Lipschitz tests. The one-sample
+laws are tight, so the laws of the random measures
+are tight by Markov's inequality applied to the masses
+outside an increasing sequence of compact sets.
+The joint laws of the bounded test integrals are
+determined by their mixed moments.
+
+\paragraph{Second moments.}
+One needs to exclude rare large residuals before
+estimating their variance. We have
+\begin{equation}\label{timebound}
+         \sup_{h\le n}\E_U Z(h)^2=O_{\Prob}(1).
+\end{equation}
+Indeed, for $R_X$ as above the variance in
+\eqref{hausman} is bounded by $2^{\omega(R_X)}/4$.
+For primes omitted from $R_X$ the number of deletions
+at any shorter length is bounded by the total number
+of their hits at length $n$. This sum of independent
+Bernoulli variables has conditional second moment
+at most $b+b^2$ with $b=\sum_{p\mid m,\ p>n}n/p
+=o_{\Prob}(1)$ by Section~\ref{commonlength}.
+Apply \eqref{partialD} and $\pi_m^{-1}=O_{\Prob}(1)$
+to obtain \eqref{timebound}.
+
+It follows that $\E_U\int z^2\,\dd P(x,z)\to2$ in
+probability. To see this, integrate the individual
+variance convergence at almost every quantile, first
+capping all variances at a fixed level greater than
+two, then use \eqref{timebound} to remove the cap
+with arbitrarily high probability. Along the almost
+sure subsequences above, include this convergence.
+The one-sample second moments thus converge to those
+of the limiting one-sample law. They are uniformly
+integrable in the sense that the expected integrals of
+$z^2\mathbf1_{\{|z|>K\}}$ vanish uniformly as $K\to\infty$.
+Clipping the value coordinate at $\pm K$ costs at
+most this integral in squared $W_2$. On the clipped
+compact space weak convergence gives $W_2$ convergence.
+Letting $K$ increase proves the asserted convergence
+of the conditional laws in the stronger topology.
+
+\paragraph{Fit and normalize.}
+The least squares coefficients of $z$ on $(1,x)$
+and the mean squared residual are continuous under
+$W_2$ convergence at every law with positive variance
+of $x$, since they depend only on moments through
+order two. The residual law after scaling is continuous
+there if the fitted variance is positive, by coupling
+in mean square. At \eqref{randommeasure} the coefficients
+are $(B,0)$ and the residual law with its location is
+$\nu\otimes\mathcal N$. At $P$ the coefficients are
+$(\widehat a/s,n(\widehat p-\pi_m)/s)$. This proves
+\eqref{fitstats}, \eqref{fitlaw} and the intercept
+assertion. The factor two for the terminal count
+follows from \eqref{vcommon}.
+
+\paragraph{Long complete lists.}
+It remains to consider the full list and $n>Y^2$.
+Now $s^2=\pi_m2^{\omega(m)}/12$. With $R=\rad(m)$ put
+$T(u)=\pi_m G_R(u)/s$, so $Z(h)=T(U+h)-T(U)$.
+The uniform-period law of $T$ tends to $\mathcal N$
+in $W_2$ in probability over $m$, by
+Corollary~\ref{ordinarynormal} and its variance
+formula, since $\E_U T(U)^2=1-2^{-\omega(m)}\pi_m$.
+On each complete consecutive block of $m$ indices,
+replace $h/n$ by a uniform position within that block
+on the unit interval, independent of the endpoint
+value. This moves the location by at most $m/n$ and
+gives the product law on the block. The final partial
+block has mass at most $m/n$, and its contribution
+to the second moment of $T(U+h)$ is at most $m/n$
+by comparison with a whole period. Replacing it by
+the product law there thus costs $O(m/n)$ in squared
+$W_2$. Subtract the common $T(U)$ and use the same
+fitting argument with $B$ replaced by $-T(U)$.
+\end{proof}
+
+The restriction on estimating the terminal variance
+has content. Taking $n$ a multiple of all integers
+up to $Y$ gives zero terminal variance, even though
+the full list of residuals still obeys \eqref{fitlaw}.
+Also, a line drawn through the two endpoints alone
+need not give the right slope at the stated precision.
+For polynomially bounded $n$ the normalized slope
+error for that line is $Z(n)$, with limiting variance
+two. The program \texttt{one\_trace.py} checks the
+normal equations, affine invariance and the exact
+mean square decomposition on $21\,777$ fits. At
+length 11 it finds $1\,316$ zero residual variances
+among $7\,259$ starts for $2\le m\le120$.
+
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
 numerical results are in the
@@ -4840,6 +5050,12 @@ Lemmas 1--2.
 \bibitem{pss} Y. Peres, K. Simon and B. Solomyak,
 \href{https://arxiv.org/abs/math/0502200}{Absolute continuity for random iterated function systems with overlaps},
 arXiv:math/0502200.
+\bibitem{ds} D. Dolgopyat and O. Sarig,
+\href{https://math.umd.edu/~dolgop/QARot13.pdf}{Quenched and annealed temporal limit theorems for circle rotations},
+\emph{Astérisque} \textbf{415} (2020), 59--85.
+\bibitem{pouly} B. Pouly,
+\href{https://hexagonmath.org/2612.09497v1}{A Brownian sheet for sifted integers in arithmetic progressions and short intervals},
+Hexagon preprint 2612.09497v1.
 \bibitem{ddt} G. Tenenbaum,
 \href{https://numdam.org/item/AST_1979__61__205_0/}{Lois de répartition des diviseurs},
 \emph{Astérisque} \textbf{61} (1979), 205--212.

@@ -1,0 +1,22 @@
+{
+  "runs": [
+    {
+      "length": 11,
+      "prefixes": 11,
+      "fits": 7259,
+      "zero_variance": 1316
+    },
+    {
+      "length": 37,
+      "prefixes": 7,
+      "fits": 7259,
+      "zero_variance": 749
+    },
+    {
+      "length": 64,
+      "prefixes": 64,
+      "fits": 7259,
+      "zero_variance": 336
+    }
+  ]
+}
