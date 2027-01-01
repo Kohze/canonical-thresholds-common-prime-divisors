@@ -61,55 +61,37 @@
 \maketitle
 
 \begin{abstract}
-Let $g$ be the gcd of the values of several fixed integer
-polynomials at a uniform point in a cube of side $X$.
-Record $g$ and the point modulo $g$. If the common zero
-set has codimension at least two and its defining ideal
-has canonical threshold $\gamma<1$, we obtain a total
-variation asymptotic $C X^{-\gamma}(\log X)^{b-1}$ for
-comparison with independent local points. The constant
-is strictly positive and $b$ counts the critical divisors
-over the ground field on a log resolution. The relevant
-numerator is the discrepancy, one less than the log
-discrepancy. We treat several gcds at once, allowing
-the revealed modulus to be their least common multiple,
-their product, or the result of a subadditive rule on
-their prime orders. The leading constant comes from
-counting the lifts of a residue that realize the prescribed
-local orders. For smooth sampling the equivalent extends
-to every $\gamma>0$ if the rule records at least one
-additional digit at each prime dividing a gcd. For cubes
-when $\gamma>1$ we give an expansion of the entire
-law through all integer orders below $\gamma$ with
-coefficients that are uniform limits of periodic functions.
-With the extra digit the remainder in variation has
-an exact equivalent. It gains one power of $\log X$
-at precisely the integral thresholds. At $\gamma=1$
-in codimension at least three we prove the logarithmic
-law $C X^{-1}(\log X)^b$ even for the gcd itself.
-Every positive integer $b$ occurs in three variables.
-After normalizing by the model mass, the coefficient
-attains its sharp lower bound exactly when every
-local set of allowed lifts has uniform coordinate
-projections. In each dimension at least three,
-squared gcds of three affine linear forms alone give
-a dense set of values from this bound to infinity.
-A normal limit for reduced residues with a random
-modulus gives growth of order $(\log Y)^{\sqrt2-1}$
-for a family indexed by the primorial up to $Y$.
-We also obtain a Gaussian limit for the counting error
-of reduced residues for almost all integer moduli,
-with relative tail estimates uniform over translates
-and their linear combinations of controlled variance.
-Across logarithmic interval scales the averaged error
-converges to Brownian motion run on a random time
-scale determined by the divisors. For uniform integer
-moduli this time change is singular and its measure
-has Hausdorff dimension $\log 2$. For a single
-interval of length $\lfloor c m^t\rfloor$ there is an
-additional independent normal term conditional on the
-time change. The square-root scale gives a standard
-normal limit with an explicit normalization.
+Let $g$ be the gcd of several fixed integer polynomials
+at a uniform point in a cube of side $X$. Record $g$
+and the point modulo $g$. For common zero sets of
+codimension at least two with canonical threshold
+$\gamma<1$, the total variation distance from the
+independent local model is asymptotic to
+$C X^{-\gamma}(\log X)^{b-1}$. Here $C>0$ and $b$
+counts critical divisors over the ground field.
+At $\gamma=1$ in codimension at least three, the
+logarithmic power increases to $b$. Every positive
+integer $b$ occurs in three variables. We characterize
+the least normalized coefficient by uniformity of
+local coordinate projections and prove density of
+the coefficients on a half-line. We also obtain
+periodic corrections for $\gamma>1$ and treat
+simultaneous gcds and smooth sampling.
+
+The coefficient problem leads to limit laws for counts
+of reduced residues in intervals. Averaging over
+lengths gives Brownian motion on a random time scale
+determined by the divisors of the modulus. Its measure
+has dimension $\log 2$ for the uniform-integer ensemble.
+Prescribing a power of the modulus as the length adds
+an independent normal fluctuation conditional on the
+time change. For a common length $H=H(Y)\to\infty$,
+$H\le Y^A$ with $A$ fixed, the count at a uniform
+starting point has variance asymptotic to
+$\varphi(m)/(6m)$ times the number of squarefree
+divisors of $m$ up to $H$ for almost all $m\le Y$.
+We give a joint normal approximation at any fixed
+number of such lengths.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -266,7 +248,9 @@ of moments. Section~\ref{clocksection} passes from
 a single observation to a continuous path.
 Section~\ref{unsmoothed} gives the law at prescribed
 interval lengths and shows why removing the averaging
-destroys tightness.
+destroys tightness. Section~\ref{commonlength}
+allows a common list of lengths growing at different
+rates and identifies the variance by a divisor count.
 
 \subsection{Two points and one logarithm}\label{points}
 
@@ -4317,6 +4301,462 @@ variance of the count at length $h<m$ is
 $(h/m)(1-h/m)$, since there is just one forbidden
 residue.
 
+\section{One prescribed length for all moduli}\label{commonlength}
+
+Suppose the interval length is chosen before the
+modulus. It can tend to infinity as slowly as desired.
+In this setting a simple count of divisors gives
+the leading variance, including for several lengths
+of very different sizes.
+
+For an integer $H\ge0$ let
+\[
+  C_m(H)=\#\{U\le l<U+H:\gcd(l,m)=1\},\qquad
+  D_m^*(H)=\#\{d\mid m:\ d\le H,\ d\text{ squarefree}\},
+\]
+with $U$ uniform modulo $m$. Use the same $U$ at all
+lengths. The star distinguishes the divisor count
+from the error $D_m(u)$ of Section~\ref{growth}.
+Write $\pi_m=\varphi(m)/m$ and
+\[
+     J_m^*(H)=\sum_{d\mid\rad(m)}\min(1,H/d).
+\]
+
+\begin{theorem}\label{jointlength}
+Fix $A>0$ and let $H=H(Y)$ be positive integers
+tending to infinity with $H\le Y^A$. For uniform $m$
+up to $Y$, in probability over $m$,
+\begin{align}
+  \operatorname{Var}_U C_m(H)&\sim
+            \frac{\pi_m}{6}D_m^*(H)=:b_m(H)^2,\label{vcommon}\\
+ \sup_{x\in\R}
+ \left|\Prob_U\left(\frac{C_m(H)-H\pi_m}{b_m(H)}\le x\right)
+                    -\Phi_{\rm G}(x)\right|&\longrightarrow0.
+                                              \label{cltcommon}
+\end{align}
+For any fixed finite number of such lengths $H_i$,
+the bounded Lipschitz distance between the conditional
+law of the vector in \eqref{cltcommon} and the centered
+Gaussian law with covariance matrix
+\begin{equation}\label{jointmatrix}
+   K_{ij}=
+    \frac{J_m^*(H_i)+J_m^*(H_j)-J_m^*(|H_i-H_j|)}
+         {2\sqrt{D_m^*(H_i)D_m^*(H_j)}}
+\end{equation}
+tends to zero in probability. Its actual conditional
+covariance differs entrywise from $K$ by $o_{\Prob}(1)$.
+In this last assertion one can also replace $J_m^*$
+by $D_m^*$ in the numerator.
+\end{theorem}
+
+The lengths may coincide. They may also exceed $m$,
+with counts taken along the full periodic sequence.
+The exceptional moduli may depend on the deterministic
+list of lengths. In particular \eqref{vcommon} does
+not assert a simultaneous estimate after choosing $H$
+from the factorization of $m$. The interpolation in
+\eqref{jointmatrix} ensures positive semidefiniteness.
+Indeed $(1-|h|/d)_+$ is the covariance of the moving
+window $(B(x+d)-B(x))/\sqrt d$ at separation $h$.
+Subtract its value at time zero from each window and
+divide by $\sqrt2$. Sum the resulting covariance
+matrices over $d\mid\rad(m)$ and rescale the coordinates.
+
+\subsection{Which primes and divisors matter?}
+
+Put $X=\min(H,Y)$ and $R_X=\prod_{p\le X,\ p\mid m}p$.
+We may replace the centered count by its analogue
+using $R_X$, keeping the same starting point, with
+conditional mean square error $o_{\Prob}(1)$. Indeed
+any omitted prime is larger than $H$ and can delete
+at most one integer. Conditional on $m$, the numbers
+of multiples in the interval for these primes are
+independent Bernoulli variables of means $H/p$.
+The sum of their means has expectation at most
+$H\sum_{p>H}p^{-2}=O(1/\log(2H))$ by the Chebyshev
+prime bound. If that sum is $u$ the mean square of
+the deletion count is at most $u+u^2$. Centering can
+only improve the bound. Also
+$\pi_{R_X}/\pi_m\to1$ in probability. Notice that
+$D_m^*(H)$ is unchanged by the removal.
+
+Use subsequences along which
+\[
+       \frac{\log X}{\log Y}\to\rho\in[0,1],\qquad
+       \frac{\log H}{\log X}\to\tau\in[1,\max(1,A)] .
+\]
+The decreasing list of $\log p/\log X$ for $p\mid R_X$
+converges in law in $\ell^1$ to a summable random
+list $V$ of infinitely many distinct positive entries.
+For $\rho>0$ keep only the entries of the
+Poisson--Dirichlet list of ensemble (i) at most $\rho$
+and divide them by $\rho$. There is almost surely
+no point at the cutoff, and the total repeated-factor
+logarithm has bounded expectation by
+$\sum_p(\log p)/(p(p-1))<\infty$.
+For $\rho=0$ the limit consists of the points of the
+Poisson process with intensity $\dd s/s$ on $(0,1]$.
+For clarity, on disjoint intervals bounded away from
+zero take any fixed joint factorial moment of the
+point counts. Each term corresponds to distinct
+primes of product $r$ and has probability
+$1/r+O(1/Y)$. At total order $k$ the summed errors
+are $O_k(X^k/Y)=o(1)$. The prime harmonic sum and
+negligibility of repeats give the independent Poisson
+factorial moments, which determine the joint law.
+The expected sum of the entries below $\epsilon$ is
+$O(\epsilon)+o(1)$ as in Section~\ref{clocksection}.
+These facts give the stated $\ell^1$ convergence.
+
+Write $F_V$ as in \eqref{clockdef}, allowing here
+a finite sum of weights other than one and using all
+real arguments. This distribution function is almost
+surely continuous by the antichain argument. In
+particular, under a coupling giving almost sure
+convergence of the lists,
+\begin{equation}\label{partialD}
+     D_m^*(H)/2^{\omega(R_X)}
+               \longrightarrow F_V(\tau)>0 .
+\end{equation}
+Indeed use independent fair bits to select each
+prime and note that primes of $m$ outside $R_X$ cannot
+occur in a divisor counted on the left. Positivity
+follows by setting a sufficiently long finite prefix
+of bits equal to zero. The same convergence of
+distribution functions holds if the bits for $p\mid R_X$
+have probabilities
+\[
+                      \alpha_p=\frac{p}{2(p-1)}
+\]
+of being one. Each fixed number of leading prime
+factors tends to infinity under the coupling, while
+the tail is bounded in absolute size by its total
+logarithmic weight. Finally $\omega(R_X)\sim\log\log X$
+in probability by the first two moment estimates of
+Corollary~\ref{ordinarynormal}, and $a_m$ is bounded
+in probability by the estimate for $\log A_R$ there.
+Thus $b_m(H)\to\infty$ in probability.
+
+\subsection{The weighted fractional parts}
+
+We use the classical mean square formula of Hausman
+and Shapiro \cite{hausman}. For squarefree $R$ it reads
+\begin{equation}\label{hausman}
+ \operatorname{Var}_U C_R(H)=
+    \sum_{d\mid R}
+          \prod_{p\mid R/d}(1-2/p)
+               \{H/d\}\big(1-\{H/d\}\big).
+\end{equation}
+Indeed the primitive frequency calculation at the
+end of Section~\ref{unsmoothed} gives
+\[
+  \pi_R^2\sum_{l\mid R}\frac1{\varphi(l)^2}
+       \sum_{d\mid l}\mu(l/d)d^2\{H/d\}(1-\{H/d\}).
+\]
+The term at $l=1$ vanishes. Summing over multiples
+of $d$ gives \eqref{hausman}. The weights in that
+formula sum to $2^{\omega(R)}\pi_R$. After division
+by this sum they are exactly the probabilities
+$P_R(d)$ of the divisors selected with the independent
+bits of probabilities $\alpha_p$.
+
+Take $R=R_X$. For each fixed nonzero integer $k$ and
+$0<\epsilon<\tau$ we claim
+\begin{equation}\label{divcancel}
+ \E_m\left|\sum_{\substack{d\mid R\\d\le X^{\tau-\epsilon}}}
+                      P_R(d)e(kH/d)\right|^2\longrightarrow0.
+\end{equation}
+We will use two primes in one denominator and absent
+from the other. In contrast to Lemma~\ref{detshift}
+the length here is independent of the variable modulus.
+
+Expand the square and view $d,d'$ as two independent
+draws given $m$. Except at a cost tending to zero
+as first $Y\to\infty$ then $\delta\downarrow0$, at
+least two primes exceeding $X^\delta$ divide $d$
+and do not divide $d'$. As in the two-prime argument
+of Lemma~\ref{detshift}, take a large fixed number
+of leading factors of $R$ in the preceding list
+limit. The probability of selection in the first
+draw only tends to $1/4$ independently on these factors.
+We may also discard cases where either of the largest
+two primes so obtained divides $m$ to order greater
+than one, at average cost at most $\sum_{p>X^\delta}p^{-2}$.
+Use the event of two such primes without further
+restrictions on the leading factors.
+
+Write $p>q$ for the largest two primes dividing $d$
+and absent from $d'$, $m=m_0pq$, $d=d_0pq$.
+Then $\gcd(pq,m_0)=1$ and the remaining conditions
+are exactly
+\[
+ \begin{gathered}
+    X^\delta<q<p\le X,\qquad
+    q>\max\{l:\ l\text{ prime},\ l\mid d_0,\ l\nmid d'\},\\
+    m_0 p q\le Y,\qquad d_0 p q\le X^{\tau-\epsilon},
+       \qquad d'\le X^{\tau-\epsilon},
+ \end{gathered}
+\]
+with empty maximum one and $d_0,d'$ divisors of
+$R_0=\prod_{l\le X,\ l\mid m_0,\ l\ {\rm prime}}l$.
+The weight for the pair is
+\[
+  P_{R_0}(d_0)P_{R_0}(d')
+       \alpha_p(1-\alpha_p)\alpha_q(1-\alpha_q).
+\]
+For fixed $m_0,d_0,d'$ the varying phase is $kH/(d_0pq)$
+up to a constant. For $p\asymp A_1$, $q\asymp A_2$
+in a nonempty dyadic rectangle its scale is
+\[
+        \frac{|k|H}{d_0 A_1 A_2}\gg X^{\epsilon/2},
+             \qquad \frac{|k|H}{d_0 A_1 A_2}\ll_k X^{\max(1,A)} .
+\]
+Both dyadic side lengths are $\gg X^\delta$. The bilinear
+derivative estimate in the proof of Lemma~\ref{phase},
+with power one, gives $O(A_1 A_2 X^{-\kappa})$
+for the sum in the two primes with their indicated
+weights, for some $\kappa>0$. To detail the uniformity,
+absorb primality and exclusion of divisors of $m_0$
+in the bounded coefficients. Cauchy--Schwarz removes
+the coefficient on $q$ before expansion in $p,p'$.
+The order and product inequalities leave an interval
+for $q$. Pairs with $|p-p'|\le A_1 X^{-\epsilon/4}$
+save a power by counting. Otherwise the phase in $q$
+has scale at least a constant times $X^{\epsilon/4}$
+and at most a fixed power of $X$, so the derivative
+order specified in that proof stays bounded and
+gives a power saving. No prime distribution estimate
+in short intervals is used.
+
+Sum first over the remaining divisor pair using total
+weight one, then over $m_0\ll Y/(A_1 A_2)$. After
+normalization this costs $O(X^{-\kappa})$ per rectangle,
+and there are $O((\log X)^2)$ rectangles. This order
+of summation avoids a loss of $\log Y$ when $H$ grows
+slowly. Letting $\delta\downarrow0$ proves
+\eqref{divcancel}.
+
+The continuous periodic function $\{x\}(1-\{x\})$
+has mean $1/6$. Uniform trigonometric approximation
+and \eqref{divcancel} therefore replace it by $1/6$
+below $X^{\tau-\epsilon}$ up to $o_{\Prob}(1)$ in
+the probability average. Above $X^{\tau+\epsilon}$
+its value tends uniformly to zero. The intervening
+band has limiting mass tending to zero as
+$\epsilon\downarrow0$ by continuity of $F_V$.
+By \eqref{partialD} and its biased-bit counterpart,
+\[
+ \frac{\operatorname{Var}_U C_{R_X}(H)}
+          {2^{\omega(R_X)}\pi_{R_X}}
+     -\frac16\,\frac{D_m^*(H)}{2^{\omega(R_X)}}
+                   \longrightarrow0
+                    \quad\text{in probability}.
+\]
+The strictly positive limit in \eqref{partialD} and
+the removal estimate prove \eqref{vcommon}.
+
+\subsection{Combining very different length scales}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{jointlength}]
+Write $X_i=\min(H_i,Y)$, $R_i=R_{X_i}$ and
+$D_i=D_m^*(H_i)$. We first identify the covariance
+and then prove joint normal approximation. The bound
+\[
+  \E_m\big(J_m^*(h)-D_m^*(h)\big)
+      \le\sum_{d>h}h/d^2\le 1
+\]
+for integer $h\ge1$ follows by counting multiples,
+and the difference is zero at $h=0$. Thus the two
+numerators in the theorem are interchangeable after
+normalization since $D_i\to\infty$ in probability.
+
+For a pair assume $H_i\le H_j$ along a subsequence
+and pass to a limit of $\log X_i/\log X_j$. When
+the limit is positive, $D_j/D_i$ is bounded in
+probability by \eqref{partialD}, since the expected
+number of prime factors of $m$ between $X_i$ and
+$X_j$ is bounded. Use stationarity of the starting
+point to express twice the unscaled covariance as
+the sum of the variances at $H_i,H_j$ minus the
+variance at $H_j-H_i$. Apply \eqref{vcommon} also
+at the difference whenever it tends to infinity,
+using $D_m^*(H_j-H_i)\le D_j$. For bounded differences
+both the variance and divisor count are bounded.
+These two cases suffice by extraction of subsequences,
+giving the claimed covariance.
+
+If the log ratio tends to zero, the number of prime
+factors in $(X_i,X_j]$ tends to infinity in probability
+by the same first two moment estimates, now with
+diverging mean. Thus $D_i/D_j\to0$ in probability.
+With probability tending to one no divisor of $m$
+lies in $(H_j-H_i,H_j]$ by the bound
+$\sum_{H_j-H_i<d\le H_j}1/d=o(1)$.
+So $K_{ij}\to0$ in probability. For the actual
+covariance use the centered counts at $R_i,R_j$
+by the removal estimate. Since $R_i\mid R_j$,
+conditional expectation of $G_{R_j}(U+h)$ given
+$U\bmod R_i$ is $G_{R_i}(U+h)$, by keeping just
+the denominators dividing $R_i$ in \eqref{freqcoef}.
+The projection of the longer centered count has
+standard deviation at most $2\pi_{R_j}\sigma_{R_i}$.
+After division by $b_m(H_j)$ this tends to zero
+in probability, since $\sigma_{R_i}^2\ll
+2^{\omega(R_i)}a_m$ and $2^{\omega(R_i)}/D_j\to0$.
+This proves the covariance assertion by Cauchy--Schwarz.
+
+\paragraph{Separate the largest scales first.}
+The different $X_i$ need not allow a common truncation
+of the Fourier series. Here we explain why this does
+not obstruct joint Gaussian comparison.
+Write $L_i=\log\log X_i$. Pass to any subsequence
+on which the ordering and all the ratios of smaller
+to larger $L_i$ have limits. Group indices for which
+the ratios tend to strictly positive numbers.
+There are boundedly many groups. In each, write $L$
+for the largest $L_i$, $X_*$ for its corresponding
+$X_i$, and $L_-$ for the largest $L_i$ in strictly
+smaller groups, or zero if none. Thus $L_-=o(L)$.
+
+Work with the centered counts at $R_i$ divided by
+$b_m(H_i)$ and truncate each Fourier series at
+numerator size $\lceil\exp(L_i^2)\rceil$.
+The conditional squared errors tend to zero in
+probability by \eqref{cuterror} and \eqref{partialD},
+since $\sigma_{R_i}/b_m(H_i)$ is bounded in probability.
+Use the following cutoff at the current group:
+\[
+          \log T=\exp\big(\sqrt{L(1+L_-)}\big).
+\]
+It exceeds every $\log X_i$ of a strictly smaller
+group for large $Y$, and $\log\log T=o(L)$.
+The number of prime factors of $m$ below $T$ is
+$o_{\Prob}(L)$ by the first moment bound.
+For each fixed moment order $k$, separation in
+\eqref{relation} holds with probability tending to
+one for the union of all retained frequencies in
+this and the smaller groups. Indeed all denominator
+primes are at most $X_*$, all numerators are at most
+$\lceil\exp(L^2)\rceil$, and the exceptional bound
+in Corollary~\ref{ordinarynormal} now uses
+\[
+   \frac{O_k(\exp(k L^2))}{T}
+          \prod_{p\le X_*}(1+2^k/p)=o(1).
+\]
+The product cutoff here is $X_*$ even if $Y$ is
+much larger, because the least common multiple of
+the remaining denominators uses only these primes.
+
+For a fixed linear combination, group its terms at
+the current scale by $D=d/\gcd(d,P_T)$ as before.
+Each such component has supremum bounded by
+\[
+  O\left(2^{\omega(\gcd(m,P_T))} a_m^2
+               \sum_{i\ {\rm in\ current\ group}} b_m(H_i)^{-1}
+    \right)=o_{\Prob}(1).
+\]
+This follows from the per-denominator estimate of
+Section~\ref{tails} for differences of two translates
+and $\log b_m(H_i)=(\log 2)L_i/2+o_{\Prob}(L_i)$
+by \eqref{partialD}. Remove the component $D=1$
+at this scale. Its supremum tends to zero in
+probability. All lower scales have $D=1$ relative
+to the present cutoff. Repeat the removal within
+each lower group with its own cutoff.
+
+For clarity, after these removals the moments through
+any fixed order $k$ of the resulting sum match those
+of independent copies of all its surviving components
+on the separation events. At the largest scale the
+character relation splits separately for each $D>1$
+and for the entire sum of lower groups with $D=1$.
+Within this last relation split again at the next
+scale. Iteration proves the assertion. Removing
+frequencies does not invalidate any separation event.
+The variances of the independent components add
+to the actual variance of the retained sum, by the
+order-two case.
+
+Finally, from any subsequence extract a further one
+and couple the covariance matrices $K$ so that they
+converge almost surely. They are tight by their
+diagonals and positive semidefiniteness. Take the
+vanishing errors above to zero almost surely along
+a further subsequence and impose separation eventually
+for all fixed orders by diagonalization. Conditional
+on such a sequence, the pairing argument of
+Theorem~\ref{randommod} applies to every fixed linear
+combination, with limiting variance given by the
+limiting matrix. The discarded terms vanish in
+conditional mean square. The Cramér--Wold theorem
+and continuity of centered Gaussian laws in the
+covariance matrix give the claimed bounded Lipschitz
+comparison. This also proves \eqref{cltcommon} since
+$K_{ii}\to1$ and the normal distribution is continuous.
+\end{proof}
+
+\subsection{Two normalizations and independent limits}
+
+There is an additional fluctuation as the modulus
+varies. Let $L=\log\log\min(H,Y)$.
+
+\begin{corollary}\label{normalpair}
+Under the hypotheses of Theorem~\ref{jointlength},
+the two coordinates below converge jointly to independent
+standard normals.
+\[
+  \left(
+  \frac{\log\operatorname{Var}_U C_m(H)-(\log 2)L}
+       {(\log 2)\sqrt L},
+  \quad \frac{C_m(H)-H\pi_m}{b_m(H)}
+  \right).
+\]
+The first coordinate may be set to zero when its
+logarithm is undefined.
+\end{corollary}
+
+\begin{proof}
+By \eqref{vcommon} and \eqref{partialD}, the variance
+is positive with probability tending to one and its
+logarithm is $(\log 2)\omega(R_X)+O_{\Prob}(1)$.
+Here boundedness in probability of the logarithmic
+remainder follows on every subsequence by extracting
+one with the positive limit in \eqref{partialD}.
+We recall the elementary moment proof of the required
+Erdős--Kac estimate. Keep just primes up to
+$Z=X^{1/L}$. The expected number removed is
+$O(1+\log L)=o(\sqrt L)$. For any fixed $k$ the
+$k$th moment of the remaining sum centered by
+$\sum_{p\le Z}1/p$ differs from that for independent
+Bernoulli variables of means $1/p$ by
+$O_k(Z^k/Y)=o(1)$, by expanding and counting multiples
+of the distinct primes in each term. Their total
+variance is $L+O(1+\log L)$, as is the mean of
+the uncentered sum. The independent moments after
+normalization converge by the pairing argument of
+Theorem~\ref{randommod}. This proves the first marginal.
+The conditional characteristic functions of the
+second coordinate tend in probability to the standard
+normal one by \eqref{cltcommon}. They are bounded
+by one, so multiplication by the first coordinate's
+character and averaging gives the product limit.
+\end{proof}
+
+\paragraph{Finite departures from the equivalent.}
+The check \texttt{common\_lengths.py} uses all
+$2\le m\le1000$ at the seven lengths
+$1,3,11,30,31,100,1000$. It checks 6,993 exact
+variances from \eqref{hausman}, 20,979 covariances
+by the difference identity, and positive semidefiniteness
+of the corresponding triangular matrices by rational
+elimination. For example, 85 of the 999 variances
+at length 30 are zero. The median of the ratio in
+\eqref{vcommon} there is $189/260$. Even the change
+to length 31 gives a median of $27407/19306$.
+The requirement $H\to\infty$ cannot simply be dropped.
+At length one the ratio is $6(1-\pi_m)$, at least
+three for every even modulus.
+
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
 numerical results are in the
@@ -4367,6 +4807,10 @@ companion manuscript, 2027.
 \bibitem{hk} T. Haddad and D. Koukoulopoulos,
 \href{https://arxiv.org/abs/2406.09360}{On Arratia's coupling and the Dirichlet law for the factors of a random integer},
 arXiv:2406.09360.
+\bibitem{hausman} M. Hausman and H. N. Shapiro,
+\href{https://doi.org/10.1002/cpa.3160260407}{On the mean square distribution of primitive roots of unity},
+\emph{Comm. Pure Appl. Math.} \textbf{26} (1973), 539--547,
+doi:10.1002/cpa.3160260407.
 \bibitem{hb} D. R. Heath-Brown,
 \href{https://arxiv.org/abs/1601.04493v3}{A new $k$-th
 derivative estimate for exponential sums via Vinogradov's

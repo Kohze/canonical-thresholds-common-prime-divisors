@@ -1,0 +1,49 @@
+{
+  "moduli": 999,
+  "variances": 6993,
+  "covariances": 20979,
+  "finite_ratios": [
+    {
+      "H": 1,
+      "zero": 0,
+      "median": "1464/487",
+      "median_abs_error": "977/487"
+    },
+    {
+      "H": 3,
+      "zero": 6,
+      "median": "1189/728",
+      "median_abs_error": "14143/14770"
+    },
+    {
+      "H": 11,
+      "zero": 2,
+      "median": "89/60",
+      "median_abs_error": "4298/6567"
+    },
+    {
+      "H": 30,
+      "zero": 85,
+      "median": "189/260",
+      "median_abs_error": "541/1365"
+    },
+    {
+      "H": 31,
+      "zero": 2,
+      "median": "27407/19306",
+      "median_abs_error": "73/136"
+    },
+    {
+      "H": 100,
+      "zero": 28,
+      "median": "1",
+      "median_abs_error": "73/253"
+    },
+    {
+      "H": 1000,
+      "zero": 28,
+      "median": "14/19",
+      "median_abs_error": "5/19"
+    }
+  ]
+}
