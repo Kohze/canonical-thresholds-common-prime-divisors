@@ -98,7 +98,9 @@ A normal limit for reduced residues with a random
 modulus gives growth of order $(\log Y)^{\sqrt2-1}$
 for a family indexed by the primorial up to $Y$.
 We also obtain a Gaussian limit for the counting error
-of reduced residues for almost all integer moduli.
+of reduced residues for almost all integer moduli,
+with relative tail estimates uniform over translates
+and their linear combinations of controlled variance.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -249,7 +251,9 @@ the resulting coefficient. Section~\ref{range} determines
 the closure of its normalized range. A conditional
 central limit theorem for reduced residues with a
 random modulus gives a growth law for the coefficient
-in Section~\ref{growth}.
+in Section~\ref{growth}. Section~\ref{tails} obtains
+quantitative bounds by separating a growing number
+of moments.
 
 \subsection{Two points and one logarithm}\label{points}
 
@@ -3271,6 +3275,267 @@ version by using a fixed finite grid of normal
 quantiles and monotonicity.
 \end{proof}
 
+\section{Uniform normal approximation and growing tails}\label{tails}
+
+The exceptional set of moduli in Corollary~\ref{ordinarynormal}
+can be chosen independently of a large class of observations.
+We also give relative estimates for events whose Gaussian
+probabilities tend to zero. Use $R=\rad(m)$ and a uniform
+residue $U$ modulo $R$. For real $a=(a_j)_{j\bmod R}$ write
+\[
+  Z_a=\sum_{j\bmod R} a_j G_R(U+j),\qquad
+  v_a^2=\E_U Z_a^2,\qquad \|a\|_1=\sum_j|a_j|.
+\]
+These definitions use only the last section. The results
+below do not require a resolution of singularities or the
+cube phase estimate.
+
+\begin{theorem}\label{moddev}
+Fix $\eta>0$. Outside a set of $o(Y)$ integers $2\le m\le Y$,
+simultaneously for all $a$ with $\|a\|_1\le1$ and
+$v_a\ge\eta\sigma_R$, one has
+\begin{align}
+ \sup_{x\in\R}\left|\Prob_U(Z_a\le x v_a)-\Phi_{\rm G}(x)\right|
+       &\ll_\eta(\log Y)^{-1/7},\label{rateG}\\
+ \Prob_U(Z_a\ge x v_a)
+       &=(1+o(1))(1-\Phi_{\rm G}(x))
+                   \quad (0\le x\le(\log Y)^{1/20}).\label{relativeG}
+\end{align}
+The second estimate is uniform, and either strict or
+weak inequalities can be used. The left tail follows by
+changing the sign of $a$.
+\end{theorem}
+
+For example, the centered count of reduced residues in
+a cyclic interval of length $h$ starting at a uniform
+point is $(G_R(U+h)-G_R(U))/a_m$. Thus the estimates
+apply simultaneously to all lengths whose standard
+deviation is at least a fixed positive multiple of
+$\sigma_R/a_m$, after rescaling the two coefficients.
+For a single endpoint they give
+\[
+ \max_{0\le u<m}\big|D_m(u)-1/(2a_m)\big|
+        \ge s_m(\log m)^{1/20}
+\]
+for almost all $m$. The variance restriction is important,
+since an interval of length one gives a two-point law.
+
+\subsection{How many moments can be separated?}
+
+Write $N=\log Y$, $L=\log N$. Let $k$ be the largest
+even integer at most $N^\alpha$, take
+$T=\exp(N^\beta)$, and retain numerators $|h|\le H$
+in \eqref{freqcoef}. We use two choices
+\[
+ \begin{array}{c|ccc}
+ &\alpha&\beta&H\\ \midrule
+ \text{distribution functions}&2/7&29/100&\lceil N^{10}\rceil\\
+ \text{relative tails}&1/9&1/4&\lceil\exp(k L^2)\rceil .
+ \end{array}
+\]
+In each case, outside $o(Y)$ moduli,
+\begin{equation}\label{usual2}
+ \omega(R)=(1+o(1))L,\quad
+ \omega(\gcd(R,P_T))=(\beta+o(1))L,\quad A_R=N^{o(1)}.
+\end{equation}
+Use the factorial moment estimate of
+Corollary~\ref{ordinarynormal} also at $T$, with mean
+$\log\log T+O(1)$. Again errors $L^{3/4}$ suffice for
+the two counts and for $\log A_R$.
+
+The separation of \eqref{relation} holds simultaneously
+up to length $k$ outside a further $o(Y)$ moduli.
+In the integer-modulus argument restrict the least
+common multiple $r$ to $\omega(r)\le2L$ by
+\eqref{usual2}. For each $r$ and each length at most
+$k$, each position permits at most $4H\,2^{2L}$
+choices of numerator, denominator with one prime
+removed and membership of that prime. There are at
+most $2k+1$ possible integer sums. The total exceptional
+proportion is therefore bounded, apart from the
+exception in \eqref{usual2}, by
+\[
+     \frac{k(2k+1)}{T}(4H\,2^{2L})^k
+              \sum_{r\le Y}\frac1r=o(1).
+\]
+Indeed $k(L+\log H)=o(N^\beta)$ in both rows.
+The same separation works for arbitrary multipliers
+on these frequencies since it concerns only the
+relations. In particular multiplication of a coefficient
+at $h/d$ by $\sum_j a_j\exp(2\pi i jh/d)$ gives a real
+sum after pairing conjugates and has multiplier
+modulus at most one.
+
+Let $Z'_a$ be this truncated observation and
+$v'_a$ its standard deviation. Orthogonality gives
+\begin{equation}\label{cuterror}
+ (v_a^2-(v'_a)^2)/\sigma_R^2
+     =\E_U|Z_a-Z'_a|^2/\sigma_R^2\ll A_R/H .
+\end{equation}
+By separation, $V=Z'_a/v'_a$ matches through order
+$k$ the moments of a sum of independent centered
+real variables of total variance one, one variable
+for each large-prime part $D$ of the denominator.
+The absolute value of each normalized variable is at most
+\begin{equation}\label{smallblock}
+                g=N^{-(1/2-\beta)\log 2+o(1)} .
+\end{equation}
+
+Here it matters that a single denominator contributes
+$O(A_R^2)$ in supremum norm even for the larger $H$.
+Before taking translates, use
+\[
+    \frac1{\exp(2\pi i h/d)-1}
+          =\frac{d}{2\pi i h}+O(1)
+                  \qquad(0<|h|\le d/2).
+\]
+The bounded remainders cost $O(d/\varphi(d))$.
+Pairing the leading terms reduces the estimate to a
+sine sum with weights $1/h$ over positive $h$ coprime
+to $d$, with $d=2$ treated directly. The unrestricted
+partial sums $\sum_{l\le u}\sin(2\pi l t)/l$ are
+uniformly bounded by splitting at the reciprocal
+distance to the nearest integer and using partial
+summation thereafter. Removing noncoprime terms by
+Möbius inversion costs at most
+$\sum_{b\mid d}1/b\le A_R$. Taking translates with
+total absolute coefficient at most one preserves the
+bound. Each group has at most $2^{\omega(\gcd(R,P_T))}$
+denominators. Dividing by $v'_a\gg_\eta\sigma_R$
+proves \eqref{smallblock}.
+
+\subsection{A moment comparison for small probabilities}
+
+\begin{lemma}\label{transferG}
+Let a real variable $V$ match the moments through even
+order $k\to\infty$ of $S=\sum_j X_j$, with independent
+centered summands of total variance one and $|X_j|\le g$.
+If $g\sqrt{k}=o(1)$ the distance between the distribution
+function of $V$ and $\Phi_{\rm G}$ in supremum norm is
+$O(k^{-1/2})$. If $g k^{3/2}=o(1)$, then uniformly for
+$0\le x\le x_k=o(\sqrt{k})$,
+\[
+   \Prob(V\ge x)=(1+o(1))(1-\Phi_{\rm G}(x)).
+\]
+The strict inequality has the same estimate.
+\end{lemma}
+
+\begin{proof}
+For complex $z$ with $|z|g$ sufficiently small, the
+logarithm $\psi(z)=\log\E\exp(zS)$, continued from zero,
+satisfies
+\[
+        \psi'(z)=z+O(g|z|^2),\qquad
+        \psi(z)=z^2/2+O(g|z|^3).
+\]
+Expand each factor and its derivative, using
+$\E |X_j|^l\le g^{l-2}\E X_j^2$ for $l\ge2$.
+In particular $\E|S|^k\le(C\sqrt k)^k$ by comparison
+with $\exp(\sqrt k S)+\exp(-\sqrt k S)$, and the same
+bound holds for $V$.
+
+For a sufficiently large fixed $B$ and a sufficiently
+small fixed $c>0$, put
+\[
+   F(z)=\E[\exp(zV)\mathbf1_{\{|V|\le B\sqrt k\}}].
+\]
+Uniformly for $|z|\le 2c\sqrt k$,
+\begin{equation}\label{matchedmgf}
+          F(z)=\exp(\psi(z))+O(\exp(-c_1 k))
+\end{equation}
+with $c_1>0$. To see this compare the Taylor polynomials
+through degree $k-1$ on both sides. On the central
+interval each remainder is at most
+$\exp(2c B k)(2c B k)^k/k!$. Outside it the expected
+absolute polynomial under either law is at most
+$(C/B)^k\exp(2c B k)$ by the moment bound.
+For the exponential itself under $S$ outside the
+interval use $\E\exp(\sqrt k |S|)\le 2\exp(O(k))$
+and the factor $\exp(-(1-2c)Bk)$. Choose $B$ first
+and then $c$. The discarded probability for $V$ is
+exponentially small. Cauchy's estimate gives the same
+exponential error for the derivative on $|z|\le c\sqrt k$,
+decreasing $c_1$ if necessary.
+
+At $x=0$, the characteristic function $F(it)/F(0)$
+differs from $\exp(-t^2/2)$ for $|t|\le c\sqrt k/2$
+by at most
+\[
+   O\big(g|t|^3\exp(-t^2/4)+|t|\exp(-c_2 k)\big).
+\]
+Here $g\sqrt k=o(1)$, and the factor $|t|$ in the
+exponential error follows by subtracting at zero
+and using the derivative bound for $|t|\le1$.
+Esseen's smoothing inequality \cite{esseen}, integrating
+the error divided by $|t|$ and adding $O(1/\sqrt k)$,
+proves the first assertion.
+
+Now use $g k^{3/2}=o(1)$. On the central interval
+tilt the law by $\exp(xV)/F(x)$. The characteristic
+function of $V-x$ under this probability is
+$\exp(-itx)F(x+it)/F(x)$. Since
+\[
+   \psi(x+it)-\psi(x)-itx=-t^2/2+
+                           O(g|t|(x+|t|)^2),
+\]
+the same smoothing argument gives distance
+$O(k^{-1/2}+g(1+x^2))=O(k^{-1/2})$ from the standard
+normal law. Indeed the last error in the exponent is
+uniformly $o(1)$ on the integration interval. In the
+ratio from \eqref{matchedmgf} the error is again
+$O(|t|\exp(-c_2 k))$, since $\exp(\psi(x))\ge1$ and
+the normalized characteristic function for the tilt
+of $S$ has derivative bounded by $O(1+x)$ near zero
+by the formula for $\psi'$.
+
+Integrating $\exp(-xy)\mathbf1_{\{y\ge0\}}$ under
+the tilted law of $V-x$ thus gives
+\[
+  \exp(x^2/2)(1-\Phi_{\rm G}(x))+O(k^{-1/2}),
+\]
+by bounded variation. The main term is $\gg1/(1+x)$
+by integrating over $0\le y\le1/(1+x)$.
+Multiply by $F(x)\exp(-x^2)=\exp(-x^2/2)(1+o(1))$.
+The discarded probability is negligible relative
+to the tail, and the same proof works with $y>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{moddev}]
+In the first row of the parameter table
+$(1/2-\beta)\log 2>1/7$. Thus $g\sqrt k=o(1)$.
+Apply Lemma~\ref{transferG} and use \eqref{cuterror}
+with Chebyshev's inequality at tolerance $N^{-1}$ in
+standardized units. Since $v'_a/v_a=1+O_\eta(A_R/H)$,
+the change in the Gaussian distribution function is
+$O_\eta(N^{-1}+A_R/H)$ uniformly. This gives
+\eqref{rateG}. In the second row
+$(1/2-\beta)\log 2>1/6$, so $g k^{3/2}=o(1)$.
+The same tolerance costs probability
+$O_\eta(N^2 A_R/H)=o(1-\Phi_{\rm G}(N^{1/20}))$.
+The induced shift of either standardized threshold
+is $O_\eta(N^{-1})$ in the stated range and changes
+the normal tail by a relative $o(1)$, by the lower
+bound in the lemma. Use the distribution function
+estimate near zero if the shifted threshold is negative.
+Since $N^{1/20}=o(\sqrt k)$ the second conclusion follows.
+\end{proof}
+
+As a finite test, \texttt{shift\_laws.py} checks the
+normalization on 75,638 cyclic intervals. It also
+counts relations on truncated frequency sets with
+all weights equal to one. For small prime set $\{2\}$,
+large primes $11,101$ and $H=1$, the ordered relation
+counts of orders three and four are $18,469$ both
+before and after imposing separate relations in each
+group. With small primes $2,3$, large primes $101,1009$
+and $H=2$, the third counts agree at $200$, whereas
+the fourth counts are $6141$ and $6045$. Thus even
+a successful third-order test need not license the
+fourth-order comparison.
+
+
+
+
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
 numerical results are in the
@@ -3299,6 +3564,9 @@ arXiv:2312.09021.
 \href{https://arxiv.org/abs/math/0011267}{Analytic properties
 of zeta functions and subgroup growth},
 \emph{Ann. of Math.} \textbf{152} (2000), 793--833.
+\bibitem{esseen} R. Vershynin,
+\href{https://arxiv.org/abs/2602.06234}{A friendly proof of the Berry--Esseen theorem},
+arXiv:2602.06234.
 \bibitem{ff} J. L. Fernández and P. Fernández,
 \href{https://arxiv.org/abs/1305.0536}{On the probability
 distribution of the gcd and lcm of $r$-tuples of integers},
