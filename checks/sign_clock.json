@@ -1,0 +1,20 @@
+{
+  "binary_lists": 1022,
+  "moduli": 99,
+  "starts": 5049,
+  "comparisons": 35343,
+  "ties": 20489,
+  "covariance_entries": 10395,
+  "example": {
+    "n": 8,
+    "moduli": [
+      2042,
+      2294
+    ],
+    "quarter_masses": [
+      "1/2",
+      "1/4"
+    ],
+    "tv": "256788/1171087"
+  }
+}

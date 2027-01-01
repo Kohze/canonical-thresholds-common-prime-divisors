@@ -94,7 +94,11 @@ We give a joint normal approximation at any fixed
 number of such lengths. On one record, fitting the
 cumulative counts by a line gives asymptotically
 standard normal studentized residuals and estimates
-half the terminal variance.
+half the terminal variance. From one binary record
+of coprimality indicators, the whole divisor distribution
+is consistently estimable precisely at length exponent
+at least $1/2$. An arbitrarily slowly diverging number
+of sign comparisons suffices.
 \end{abstract}
 
 \section{The gcd and an observable residue}
@@ -4967,6 +4971,317 @@ mean square decomposition on $21\,777$ fits. At
 length 11 it finds $1\,316$ zero residual variances
 among $7\,259$ starts for $2\le m\le120$.
 
+\section{How long a record determines the divisor distribution?}\label{recover}
+
+The variance across different lengths contains information
+about the individual modulus. We show that the entire
+time change of Section~\ref{clocksection} can be estimated
+uniformly from one record once its length reaches exponent
+$1/2$. We give a converse even for estimators using the
+entire binary word. The threshold is on logarithmic scale.
+
+The question of how little data to retain was suggested
+by Rudd's working notes \cite{rudd} on one-bit observations
+of power traces and on pooled signs. Our measurements are
+comparisons of counts in neighboring intervals. We use
+the classical Gaussian sign identity, also used in one-bit
+covariance estimation \cite{dmr}. Here the comparison
+pairs are taken from one arithmetic sequence, overlap,
+and have different limiting correlations.
+
+Keep the sampling of $(m,U)$ from Section~\ref{temporal}.
+The encoder sees only the $n$ binary observations, and
+its output is a string of $k$ bits. The decoder knows the
+design, including $n,k,Y$, but receives only the string.
+Recall that $F_m(t)$ is the fraction of \emph{all}
+positive divisors of $m$ at most $m^t$. We use any fixed
+convention at $m=1$.
+
+\begin{theorem}\label{sharpbits}
+Let $n=n(Y),k=k(Y)$ be positive integers. There are
+encoders and decoders giving continuous distribution
+functions $\widehat F$ on $[0,1]$ with
+\begin{equation}\label{uniformclock}
+            \|\widehat F-F_m\|_\infty\to0
+                       \quad\text{in probability}
+\end{equation}
+if and only if
+\[
+  \liminf_{Y\to\infty}\frac{\log n}{\log Y}\ge\frac12,
+              \qquad k\longrightarrow\infty .
+\]
+The construction works after arbitrary changes to
+$o(k)$ output bits. The necessities allow independent
+randomization, including shared randomness.
+More generally, if $\log n/\log Y\to a\in(0,1/2]$
+and $k\to\infty$, the same measurements recover
+\begin{equation}\label{normalizedclock}
+              R_{m,a}(u)=F_m(au)/F_m(a),\qquad 0\le u\le1,
+\end{equation}
+uniformly in probability. For $a<1/2$ even the single
+value $F_m(a)$ cannot be consistently estimated from the
+whole word.
+\end{theorem}
+
+The bit count concerns the retained data. The encoder
+has access to the full input record. In particular this
+does not assert that $k$ isolated entries of the word
+suffice.
+
+\subsection{Two contrasts at a common center}
+
+Set $L=\lfloor n/5\rfloor$ and take $n\ge5$. For
+$1\le j\le k$ put
+\[
+     u_j=\frac{j-1/2}{k},\quad
+     x_j=2L+\lfloor L u_j\rfloor,\quad
+     h_j=\lfloor L^{u_j}\rfloor .
+\]
+For a center $x$ and width $h$ define
+\[
+    A(x,h)=C_m(x+h)-2C_m(x)+C_m(x-h).
+\]
+This is the count to the right of $x$ minus the count
+to its left, at equal widths. Send the one bit
+\[
+        B_j=\mathbf1_{\{\operatorname{sgn}_+ A(x_j,h_j)
+                      =\operatorname{sgn}_+ A(x_j,L)\}},
+\]
+where the sign at zero is positive. Define
+\[
+      g(r)=\frac12+\frac1\pi\arcsin\!\left(\frac23\sqrt r\right)
+                    \quad(0\le r\le1).
+\]
+
+\begin{lemma}\label{bitlaw}
+For $u_j\to u\in(0,1)$, where the index may depend
+on $Y$, and $\log n/\log Y\to a\in(0,1/2]$,
+\[
+       \E_U B_j-g(R_{m,a}(u_j))\to0
+                         \quad\text{in probability over }m.
+\]
+For two indices approaching distinct interior locations
+their conditional covariance tends to zero in probability.
+\end{lemma}
+
+\begin{proof}
+Put $S^2=\pi_m2^{\omega(m)}/12$. For any deterministic
+$d$ with $\log d/\log Y\to t\in(0,1)$,
+\begin{equation}\label{allscale}
+ \frac{\operatorname{Var}_U C_m(d)}{2S^2}
+       =\frac{D_m^*(d)}{2^{\omega(m)}}+o_{\Prob}(1)
+       =F_m(t)+o_{\Prob}(1).
+\end{equation}
+The first equality uses Theorem~\ref{jointlength}.
+For the second, both divisor laws converge to the
+same continuous limit along the prime-list coupling
+of Section~\ref{clocksection}. Each fixed number of
+leading prime factors eventually has multiplicity one
+and the other factors have arbitrarily small total
+logarithmic weight in the iterated limit. Also
+$\log m/\log Y\to1$ in probability. This proves the
+same comparison at moving thresholds tending to $t$.
+For any finite list of endpoints with exponents in
+$(0,1)$ the centered counts divided by $S$ admit
+joint conditional Gaussian approximation with their
+actual covariance matrices, by the same theorem.
+The rescaling factors $b_m(d)/S$ are bounded by $\sqrt2$.
+
+For coefficient lists summing separately to zero,
+stationarity gives the exact identity
+\begin{equation}\label{contrast}
+ \operatorname{Cov}_U\left(\sum_i c_i C_m(y_i),
+                            \sum_j d_j C_m(z_j)\right)
+       =-\frac12\sum_{i,j}c_i d_j
+                       \operatorname{Var}_U C_m(|y_i-z_j|).
+\end{equation}
+In a single pair, all nonzero distances among the
+three narrow endpoints have exponent $au$.
+Distances to the two outer wide endpoints have
+exponent $a$. The central endpoint is shared.
+Thus the conditional covariance matrix of
+$(A(x_j,h_j),A(x_j,L))/S$ differs by $o_{\Prob}(1)$
+entrywise from
+\[
+     \begin{pmatrix}
+       6F_m(au)&4F_m(au)\\
+       4F_m(au)&6F_m(a)
+     \end{pmatrix}.
+\]
+Indeed the two outer columns of the cross term
+cancel, and the central coefficient $-2$ multiplies
+the two narrow outer coefficients $1,1$. Between
+distinct limiting locations every distance has
+exponent $a$, since the center difference divided
+by $L$ tends to a nonzero number strictly between
+$-1$ and $1$. All cross terms therefore vanish in
+the limit by the two zero sums.
+
+Along subsequences couple the divisor distributions
+to converge uniformly to $F_Q$ and the comparison
+errors to vanish almost surely, extracting further
+as needed. Both limiting diagonal entries are
+strictly positive since $F_Q(t)>0$ for every $t>0$.
+There is no mass on a sign boundary, and different
+pairs are independent in the Gaussian limit. For
+two centered normals of correlation $\rho$, the
+angle between their projection directions in an
+isotropic normal plane is $\arccos\rho$. The
+probability of equal signs is $1-\arccos(\rho)/\pi$.
+This gives the two conclusions, including the
+factor $2/3$ in $g$.
+\end{proof}
+
+\subsection{Uniform reconstruction from one bit at each location}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{sharpbits}]
+Let $G_m(u)=g(R_{m,a}(u))$. By Lemma~\ref{bitlaw},
+\begin{equation}\label{primitive}
+       e_k=\max_{0\le i\le k}
+       \left|\frac1k\sum_{j=1}^i(B_j-G_m(u_j))\right|
+                                  \to0\quad\text{in probability}.
+\end{equation}
+Indeed, for each fixed $z$ express the sum up to
+$\lfloor kz\rfloor$ as the integral of a step function
+with cells of length $1/k$. In its second moment the
+conditional expectations of the products of the two
+errors tend to zero in probability off the diagonal
+of the integration square, by the two conclusions of
+the lemma. Boundedness permits taking expectations
+and integrating. A fixed fine grid and the bound one
+on each error give the maximum assertion. Changing
+$o(k)$ bits costs $o(1)$ in \eqref{primitive}.
+
+Use the isotonic regression formula
+\[
+  \widehat G_j=
+  \left[\max_{l\le j}\ \min_{r\ge j}
+             \frac1{r-l+1}\sum_{i=l}^r B_i
+  \right]_{g(0)}^{g(1)}
+\]
+where the brackets denote clipping to the indicated
+interval. The usual algorithm pools adjacent blocks
+whose means decrease, as in \cite{iso}. For completeness
+each final block has all prefix means at least its
+mean, and all suffix means at most its mean, by
+induction on mergers. Choosing $l$ at the start of
+the block of $j$ gives the lower bound by its mean,
+and choosing $r$ at its end gives the upper bound.
+This proves the formula for the pooled values.
+
+For $d=\lceil\delta k\rceil$ take $l=j-d$ to get a
+lower bound and $r=j+d$ to get an upper bound whenever
+these indices exist. Monotonicity then gives
+\[
+   G_m(u_{j-d})-2e_k/\delta
+         \ \le\ \widehat G_j\ \le\
+   G_m(u_{j+d})+2e_k/\delta ,
+\]
+using $g(0)$ or $g(1)$ for missing indices.
+On the prime-list coupling, $G_m$ converges uniformly
+almost surely to a continuous nondecreasing
+function with endpoints $g(0),g(1)$, by the divisor
+limit and $F_Q(a)>0$. Thus the modulus of continuity
+at $2\delta$, including the two prescribed end values,
+vanishes in probability as first $Y\to\infty$ then
+$\delta\downarrow0$. Apply the continuous inverse
+\[
+                  g^{-1}(z)=\frac94\sin^2(\pi(z-1/2))
+\]
+and interpolate linearly through the estimates at
+$u_j$ and the endpoints $(0,0),(1,1)$. The resulting
+$\widehat R$ satisfies the assertion for \eqref{normalizedclock}.
+
+When the length condition in the theorem holds, keep
+only the first $\min(n,\lfloor\sqrt Y\rfloor)$ entries.
+Their length has exponent $1/2$. For $t\le1/2$ set
+$\widehat F(t)=\widehat R(2t)/2$ and for $t>1/2$
+set $\widehat F(t)=1-\widehat F(1-t)$. The symmetry
+$d\mapsto m/d$ gives $F_m(1/2)=1/2+o_{\Prob}(1)$
+and the same reflection identity up to the largest
+atom, which vanishes in probability. This proves
+\eqref{uniformclock}.
+\end{proof}
+
+\subsection{Two obstructions}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{sharpbits}]
+Suppose on a subsequence $n\le Y^{b}$ for a fixed
+$0<b<1/2$. Choose $0<\beta_1<\beta_2<b$ and
+$b<c_1<c_2$ with $\beta_2+2c_2<1$. For each integer
+$Y^{\beta_1}\le r\le Y^{\beta_2}$ consider the two
+families of integers in $(Y/2,Y]$
+\begin{equation}\label{invisible}
+    m=rp,\qquad
+    m=rpq\quad\text{with }Y^{c_1}<p\le Y^{c_2},
+\end{equation}
+where $p,q$ are prime. In the first family $p>Y^{c_2}$
+and in the second $q>Y^{c_2}$ for large $Y$.
+All the integers counted are different, since $r$
+is exactly the part supported on primes at most
+$Y^b$ and in the second family $p<q$. The prime
+number theorem gives at least a constant times
+$Y/(r\log Y)$ integers in each family for every
+$r$ in the range. For the second, sum the bound
+for $q$ over $p$, using
+$\sum_{Y^{c_1}<p\le Y^{c_2}}1/p\to\log(c_2/c_1)>0$.
+The prime intervals for the remaining factor have
+upper endpoints tending to infinity uniformly.
+
+For any fixed $t\in(\beta_2,c_1)$ the two values
+of $F_m(t)$ are exactly $1/2$ and $1/4$. Yet in
+both families the record law has total variation
+distance at most $2nY^{-c_1}$ from the law at
+$r$. Indeed reduce the same uniform start modulo
+$r$. Only a multiple of an extra prime can change
+a symbol. Even if given $r$, no procedure can have
+error at most $1/10$ with probability tending to
+one in both families, since the two success intervals
+are disjoint. More precisely, the two failure
+probabilities averaged separately at each $r$ sum
+to at least $1-4nY^{-c_1}$. Weighting by the smaller
+family size and summing over $r$ gives a positive
+lower bound on the overall failure probability,
+since $\sum_r 1/r\sim(\beta_2-\beta_1)\log Y$ in
+this range. This proves the length necessity.
+For $\log n/\log Y\to a\in(0,1/2)$ choose $b>a$
+close enough to $a$ and $\beta_2<a$, so that
+$t=a$ is allowed.
+
+Finally suppose $k$ is bounded along a subsequence.
+The limiting law of $F_m(1/4)$ has infinite support.
+For each $l\ge1$ put $v=4l+2$. With positive probability
+the first $v$ stick lengths before rearrangement in
+Section~\ref{clocksection} are sufficiently close to
+$1/v$ with sufficiently small remaining mass that
+the sum of selected lengths is at most $1/4$
+exactly when at most $l$ of these $v$ are selected.
+This event has positive probability by choosing the
+first $v$ independent uniform variables in open
+intervals. Consequently each number
+$2^{-v}\sum_{j=0}^l\binom vj$ is an atom of the limit.
+They are positive and tend to zero. Choose more
+separated atoms than available messages, and small
+disjoint neighborhoods of them with positive limiting
+lower probabilities. Conditional on the independent
+random seed, the decoder has too few possible outputs
+to be within a sufficiently small fixed tolerance of
+every neighborhood. This bounds its error probability
+away from zero uniformly in the seed.
+\end{proof}
+
+The program \texttt{sign\_clock.py} implements the encoder
+and inversion at the grid points. It checks pooling
+against the displayed formula on all $1\,022$ nonempty
+binary lists through length nine and \eqref{contrast}
+on $10\,395$ covariance entries. At length 65 on
+$2\le m\le100$, $20\,489$ of $35\,343$ comparisons
+involve a zero. The result gives no small-sample
+accuracy guarantee. For the two moduli $2042$ and
+$2294$ the quarter masses are $1/2$ and $1/4$,
+while the length-eight word laws have total variation
+distance $256788/1171087$.
+
 \paragraph{Data and code.}
 The \LaTeX{} source, verification files, programs and
 numerical results are in the
@@ -5056,6 +5371,18 @@ arXiv:math/0502200.
 \bibitem{pouly} B. Pouly,
 \href{https://hexagonmath.org/2612.09497v1}{A Brownian sheet for sifted integers in arithmetic progressions and short intervals},
 Hexagon preprint 2612.09497v1.
+\bibitem{iso} R. Dai, H. Song, R. Foygel Barber and G. Raskutti,
+\href{https://arxiv.org/abs/1908.04462}{The bias of isotonic regression},
+arXiv:1908.04462.
+\bibitem{dmr} S. Dirksen, J. Maly and H. Rauhut,
+\href{https://arxiv.org/abs/2104.01280}{Covariance estimation under one-bit quantization},
+arXiv:2104.01280.
+\bibitem{rudd} T. Rudd,
+\href{https://github.com/tavisrudd/init-working-notes/tree/341da3f1d3211990c907aac048d789441f11d678}{Working Notes in Mathematics and Statistics},
+version 0.224.0, January 2027, chapters
+\emph{One-Bit Recovery of Zeros and Prime-Square Poles from One Block}
+and \emph{Dependence and Time Reversal in Pooled Cosine Signs on a Haar Subtorus},
+\href{https://doi.org/10.5281/zenodo.25574602}{doi:10.5281/zenodo.25574602} (collection).
 \bibitem{ddt} G. Tenenbaum,
 \href{https://numdam.org/item/AST_1979__61__205_0/}{Lois de répartition des diviseurs},
 \emph{Astérisque} \textbf{61} (1979), 205--212.
